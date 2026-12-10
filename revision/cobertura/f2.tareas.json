@@ -1,0 +1,1376 @@
+[
+ {
+  "id": "f2-001",
+  "titulo": "Parámetros forales de Bizkaia: escalas, mínimo y deducciones",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/Parametros.lean",
+  "citas": [
+   "[NFB 75.1]",
+   "[NFB 76.1]",
+   "[NFB 77]",
+   "[NFB 79.1]",
+   "[NFB 81.1]",
+   "[NFB 82.1]",
+   "[NFB 83.1]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [],
+  "descripcion": "Estructura `ParametrosIRPFBizkaia` con la escala general de 8 tramos (hasta 17.720 € al 23 %, 28 %, 35 %, 40 %, 45 %, 46 %, 47 % y 49 % en adelante, última base 204.270 €), la escala del ahorro (20 % hasta 2.500 €, 21 % hasta 10.000 €, 22 % hasta 15.000 €, 23 % hasta 30.000 €, 25 % en adelante), la minoración de cuota de 1.583 € del art. 77 y las cuantías de los arts. 79, 81, 82 y 83, y una `parametrosIRPFBizkaia : RegimenesForales.ParametrosIRPF` que las empaquete. Casos con `decide`: `aplicarEscala escalaGeneralBizkaia (euros 30000) = euros 7514` (4.075,60 + 28 % de 12.280); `aplicarEscala escalaAhorroBizkaia (euros 30000) = euros 6625` (500 + 1.575 + 1.100 + 3.450); `aplicarEscala` de 0 € da 0 €, y `escalaCoherente` es `true` para las dos escalas. No transcribir la cifra de 7.496,00 € que da `revision/contraste-legalitas-territorial-internacional.md` para 30.000 €: no cuadra con la tabla vigente en 2025.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-002",
+  "titulo": "Sujeción: naturaleza, ámbito, residencia habitual y supuestos especiales",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/Sujecion.lean",
+  "citas": [
+   "[NFB 1]",
+   "[NFB 2.1]",
+   "[NFB 2.2]",
+   "[NFB 3.1]",
+   "[NFB 3.2]",
+   "[NFB 4.1]",
+   "[NFB 4.2]",
+   "[NFB 4.3]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Impuesto directo y personal (art. 1); ámbito subjetivo del art. 2 con las letras a) y b) del apartado 1 (residencia habitual y desplazamiento de la Administración) y el apartado 2; residencia habitual del art. 3 con el cómputo de 183 días, el centro de intereses vitales y la presunción de permanencia; supuestos especiales del art. 4 (familiares, miembros de misiones diplomáticas, navegantes, paraiso fiscal y cuatro ejercicios siguientes). Casos: 183 días exactos no bastan si son 182; un residente en Madrid con esposa e hijos en Bilbao computa como residente foral si su centro de intereses está en Bizkaia; el cambio a un paraíso fiscal mantiene la condición cuatro ejercicios.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-003",
+  "titulo": "Hecho imponible, rentas no sujetas y determinación de la base",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/HechoImponible.lean",
+  "citas": [
+   "[NFB 6.1]",
+   "[NFB 6.2]",
+   "[NFB 6.3]",
+   "[NFB 6.4]",
+   "[NFB 8]",
+   "[NFB 13]",
+   "[NFB 14.1]",
+   "[NFB 14.3]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Hecho imponible del art. 6 con su apartado 4 (rentas obtenidas en Bizkaia: criterios de sujeción) y rentas no sujetas del art. 8; concepto de base imponible del art. 13 y apartado 1 del art. 14 (estimación directa con la simplificada como modalidad, e indirecta subsidiaria). Los arts. 7 y 14.2 no se formalizan aquí: remiten a la NF 7/2002 y a la aplicación por la Administración. Casos: una renta por trabajo prestado en Madrid a una empresa de Bilbao no sujeta en Bizkaia si el trabajo se presta fuera; la base imponible es la renta obtenida menos las reducciones del Título V.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-004",
+  "titulo": "Rentas exentas I: art. 9.1 a 9.9 (indemnizaciones, prestaciones y becas)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ExencionesI.lean",
+  "citas": [
+   "[NFB 9.1]",
+   "[NFB 9.2]",
+   "[NFB 9.3]",
+   "[NFB 9.4]",
+   "[NFB 9.5]",
+   "[NFB 9.6]",
+   "[NFB 9.7]",
+   "[NFB 9.8]",
+   "[NFB 9.9]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Primeras letras del catálogo de rentas exentas: prestaciones por actos de terrorismo, ayudas a afectados por el VIH, pensiones de la Guerra Civil, indemnizaciones por daños personales, por despido o cese (tope de 180.000 € y desvinculación efectiva) y becas. Casos: indemnización por despido de 200.000 € exenta en 180.000 €; una beca de investigación exenta hasta el importe de las dotaciones reglamentarias; la indemnización por fallecimiento en acto de servicio es exenta en su totalidad.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-005",
+  "titulo": "Rentas exentas II: art. 9.10 a 9.20 (seguros, anualidades y ayudas públicas)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ExencionesII.lean",
+  "citas": [
+   "[NFB 9.10]",
+   "[NFB 9.11]",
+   "[NFB 9.12]",
+   "[NFB 9.13]",
+   "[NFB 9.14]",
+   "[NFB 9.15]",
+   "[NFB 9.16]",
+   "[NFB 9.17]",
+   "[NFB 9.18]",
+   "[NFB 9.19]",
+   "[NFB 9.20]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Exenciones de rendimientos del trabajo en especie, anualidades por alimentos a los hijos (con el límite del art. 80), prestaciones de la Seguridad Social, ayudas públicas a trabajadores, rendimientos de los planes individuales de ahorro sistemático y ayudas a dependientes. Casos: anualidad por alimentos de 12.000 € exenta en su totalidad cuando no excede de la deducción del art. 79.1; la prestación por desempleo en pago único exenta con el límite de la normativa laboral; la ayuda a un dependiente exenta hasta el tope del apartado.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-006",
+  "titulo": "Rentas exentas III: art. 9.21 a 9.37 (plusvalías, discapacidad y límites)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ExencionesIII.lean",
+  "citas": [
+   "[NFB 9.21]",
+   "[NFB 9.22]",
+   "[NFB 9.23]",
+   "[NFB 9.24]",
+   "[NFB 9.25]",
+   "[NFB 9.26]",
+   "[NFB 9.27]",
+   "[NFB 9.28]",
+   "[NFB 9.29]",
+   "[NFB 9.30]",
+   "[NFB 9.31]",
+   "[NFB 9.32]",
+   "[NFB 9.33]",
+   "[NFB 9.34]",
+   "[NFB 9.35]",
+   "[NFB 9.36]",
+   "[NFB 9.37]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Resto del catálogo: ganancia por transmisión de vivienda habitual de mayores de 65 años y por reinversión, dación en pago, ayudas a personas con discapacidad, indemnizaciones por responsabilidad civil y el límite conjunto de las exenciones con cláusula antiabuso. Casos: venta de vivienda habitual por 300.000 € a los 66 años exenta; la misma venta a los 60 años no exenta salvo reinversión; el límite conjunto impide que dos letras eximan el mismo euro.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-007",
+  "titulo": "Contribuyentes, atribución e individualización de rentas",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ContribuyentesYAtribucion.lean",
+  "citas": [
+   "[NFB 10.1]",
+   "[NFB 10.2]",
+   "[NFB 11.1]",
+   "[NFB 11.2]",
+   "[NFB 11.3]",
+   "[NFB 11.4]",
+   "[NFB 12.1]",
+   "[NFB 12.2]",
+   "[NFB 12.3]",
+   "[NFB 12.4]",
+   "[NFB 12.5]",
+   "[NFB 12.6]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-002"
+  ],
+  "descripcion": "Contribuyentes del art. 10 (con el mantenimiento de la condición tras el cambio a paraíso fiscal), atribución de rentas de sociedades civiles, herencias yacentes y comunidades de bienes, y las seis reglas de individualización del art. 12 (trabajo, actividades, capital, ganancias y titularidad por mitades). Casos: un matrimonio en gananciales imputa por mitad el alquiler salvo prueba de otra cuota; el usufructuario imputa el rendimiento del capital y el nudo propietario no; una herencia yacente no es sujeto pasivo y sus rentas se atribuyen a los herederos.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-008",
+  "titulo": "Rendimientos del trabajo: concepto, dinerarios, especie y otros",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/TrabajoConcepto.lean",
+  "citas": [
+   "[NFB 15]",
+   "[NFB 16]",
+   "[NFB 17.1]",
+   "[NFB 17.2]",
+   "[NFB 18.1]",
+   "[NFB 18.2]",
+   "[NFB 18.3]",
+   "[NFB 18.4]",
+   "[NFB 18.5]",
+   "[NFB 18.6]",
+   "[NFB 18.7]",
+   "[NFB 18.8]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Concepto de rendimiento del trabajo (art. 15), retribuciones dinerarias con las seis letras del art. 16, rentas en especie del art. 17 con sus valoraciones y los porcentajes de ingreso a cuenta, y el elenco de rentas del art. 18 (pensiones, prestaciones de EPSV, seguros colectivos y prestaciones en forma de capital con sus porcentajes). Casos: el uso de un vehículo de empresa se valora por el coste de adquisición y no por lo que pagaría el trabajador; la prestación de una EPSV en forma de capital tiene un tratamiento distinto de la renta; el premio de jubilación satisfecho por la empresa es rendimiento del trabajo y no ganancia patrimonial.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-009",
+  "titulo": "Rendimiento íntegro irregular: art. 19 y opciones sobre acciones",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/TrabajoIrregulares.lean",
+  "citas": [
+   "[NFB 19.1]",
+   "[NFB 19.2]",
+   "[NFB 19.3]",
+   "[NFB 20.1]",
+   "[NFB 20.2]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-008"
+  ],
+  "descripcion": "Porcentajes de integración reducida del art. 19.2 (60 % hasta cinco años, 50 % o 30 % en los supuestos de las letras b) y c)) con el tope de 300.000 € anuales del párrafo final, y las especificidades del art. 20 para opciones sobre acciones (período de generación, límite de la letra b) del apartado 1 y duplicación del apartado 2). Casos: 100.000 € irregulares con 60 % integran 60.000 € y 40.000 € quedan sin integrar; con 400.000 € el exceso sobre 300.000 € se integra al 100 %; la opción ejercida a los dos años y un día no es irregular.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-010",
+  "titulo": "Rendimiento neto del trabajo: gastos deducibles",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/TrabajoNeto.lean",
+  "citas": [
+   "[NFB 21]",
+   "[NFB 22.a)]",
+   "[NFB 22.b)]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-009"
+  ],
+  "descripcion": "Rendimiento neto como rendimiento íntegro menos gastos deducibles y menos la bonificación (art. 21), con los dos gastos del art. 22: cotizaciones a la Seguridad Social y mutualidades (letra a) y cuotas a partidos políticos con el límite del 25 % (letra b). Casos: cotizaciones de 3.000 € sobre 30.000 € dejan el neto en 27.000 €; una cuota de partido de 500 € con 1.000 € de rendimiento solo deduce 250 €; sin cotizaciones el gasto es cero.",
+  "tamano": "S"
+ },
+ {
+  "id": "f2-011",
+  "titulo": "Bonificación del rendimiento del trabajo: art. 23",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/TrabajoBonificacion.lean",
+  "citas": [
+   "[NFB 23.1]",
+   "[NFB 23.2]",
+   "[NFB 23.3]",
+   "[NFB 23.4]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-010"
+  ],
+  "descripcion": "Tramos de la bonificación: 8.000 € si la diferencia es de hasta 14.800 €; 8.000 − 0,6098 × (diferencia − 14.800) entre 14.800,01 € y 23.000 €; 3.000 € por encima de 23.000 €; 3.000 € cuando hay rentas no del trabajo por más de 7.500 €; incrementos del 100 % y del 250 % por discapacidad y el límite de que el neto no sea negativo. Casos: 12.000 € de diferencia dan 8.000 €; 20.000 € dan 8.000 − 0,6098 × 5.200 = 4.829,04 €; 25.000 € dan 3.000 €; con 8.000 € de rentas ajenas al trabajo la bonificación cae a 3.000 €.",
+  "tamano": "S"
+ },
+ {
+  "id": "f2-012",
+  "titulo": "Actividades económicas: concepto, reglas generales y elementos afectos",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ActividadesConcepto.lean",
+  "citas": [
+   "[NFB 24.1]",
+   "[NFB 24.2]",
+   "[NFB 24.3]",
+   "[NFB 25.1]",
+   "[NFB 25.2]",
+   "[NFB 26.1]",
+   "[NFB 26.2]",
+   "[NFB 26.3]",
+   "[NFB 26.4]",
+   "[NFB 26.5]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Concepto de rendimiento de actividades económicas con el arrendamiento de inmuebles como actividad (persona empleada a jornada completa) y la nota de que en Bizkaia la estimación objetiva se suprimió en 2014; reglas generales del art. 25 (ingresos, gastos, arrendamiento de negocio) y elementos patrimoniales afectos del art. 26 (afectación, desafectación y reglas de uso mixto). Casos: 3 pisos alquilados sin empleado no son actividad económica; un local afecto al 60 % solo deduce el 60 % de sus gastos.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-013",
+  "titulo": "Actividades económicas: estimación directa normal (art. 27, reglas 1.ª a 9.ª)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ActividadesNormal.lean",
+  "citas": [
+   "[NFB 27.1]",
+   "[NFB 27.2]",
+   "[NFB 27.3]",
+   "[NFB 27.4]",
+   "[NFB 27.5]",
+   "[NFB 27.6]",
+   "[NFB 27.7]",
+   "[NFB 27.8]",
+   "[NFB 27.9]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-012"
+  ],
+  "descripcion": "Reglas de la modalidad normal: amortizaciones, provisiones, gastos no deducibles, arrendamiento de bienes de negocio, reglas de valoración y el límite de la deducibilidad de las retribuciones del cónyuge y familiares. Casos: el gasto de un vehículo afecto al 50 % se deduce a la mitad; la retribución al cónyuge no deducible si no hay contrato; el exceso de amortización no se traslada, se pierde.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-014",
+  "titulo": "Actividades económicas: estimación directa simplificada (art. 28)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ActividadesSimplificada.lean",
+  "citas": [
+   "[NFB 28.1]",
+   "[NFB 28.2]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-013"
+  ],
+  "descripcion": "Minoración por amortizaciones, deterioro y gastos de difícil justificación del 20 %, 15 % o 10 % según que la diferencia ingresos−gastos del año anterior no supere 35.000 €, no supere 85.000 € o los exceda, con el orden de las letras a), b) y c) y las reglas especiales del apartado 2. Casos: 40.000 € de diferencia el año anterior → 15 %; 20.000 € → 20 %; 90.000 € → 10 %; la minoración se aplica antes de sumar las ganancias de los elementos afectos.",
+  "tamano": "S"
+ },
+ {
+  "id": "f2-015",
+  "titulo": "Capital inmobiliario: concepto, rendimiento neto y bonificación",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/CapitalInmobiliario.lean",
+  "citas": [
+   "[NFB 29.1]",
+   "[NFB 29.2]",
+   "[NFB 30.1]",
+   "[NFB 30.2]",
+   "[NFB 31]",
+   "[NFB 32.1]",
+   "[NFB 32.2]",
+   "[NFB 32.3]",
+   "[NFB 32.4]",
+   "[NFB 32.5]",
+   "[NFB 32.6]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Rendimientos del capital inmobiliario: concepto y presunción de onerosidad del art. 29, rendimientos íntegros del art. 30 (incluido el subarrendamiento), rendimiento neto del art. 31 y gastos deducibles del art. 32 con la bonificación del 20 % para viviendas distintas de la habitual, el límite conjunto de gastos e intereses y las reglas del arrendamiento de vivienda habitual. Casos: alquiler de 12.000 € con 2.000 € de gastos da neto 10.000 €; con la bonificación del 20 % sobre el íntegro el neto cae a 7.600 €; el subarrendamiento limita el gasto al 20 % del ingreso.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-016",
+  "titulo": "Capital mobiliario: concepto y rendimientos (arts. 33 a 39)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/CapitalMobiliario.lean",
+  "citas": [
+   "[NFB 33.1]",
+   "[NFB 33.2]",
+   "[NFB 34]",
+   "[NFB 35.1]",
+   "[NFB 35.2]",
+   "[NFB 36.1]",
+   "[NFB 36.2]",
+   "[NFB 37]",
+   "[NFB 38]",
+   "[NFB 39.1]",
+   "[NFB 39.2]",
+   "[NFB 39.3]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Rendimientos del capital mobiliario: participación en fondos propios (art. 34), cesión a terceros (art. 35), operaciones de capitalización y seguros (art. 36), otros (art. 37), rendimiento íntegro (art. 38) y neto con los gastos de administración y depósito (art. 39). Casos: dividendo de 1.000 € con 100 € de gasto de custodia → neto 900 €; prima de emisión que no es rendimiento; el rescate parcial de un seguro imputa la rentabilidad generada.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-017",
+  "titulo": "Ganancias y pérdidas patrimoniales: concepto, supuestos y exenciones",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/GananciasConcepto.lean",
+  "citas": [
+   "[NFB 40]",
+   "[NFB 41.1]",
+   "[NFB 41.2]",
+   "[NFB 42]",
+   "[NFB 43]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Concepto de ganancia y pérdida (art. 40), supuestos especiales del art. 41 (transmisiones, incorporaciones, segregaciones, permutas, extinción de condominio), ganancias exentas del art. 42 (donaciones a entidades del art. 91, dación en pago de vivienda por dependencia severa, reafiliación y las demás letras) y pérdidas no computables del art. 43 (consumo, juego, donaciones). Casos: vender un coche por 5.000 € que costó 12.000 € no genera pérdida computable; la permuta de solares sí genera ganancia; la donación a una ONG exime del art. 42.a).",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-018",
+  "titulo": "Ganancias y pérdidas patrimoniales: importe y valoración (arts. 44 a 47)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/GananciasValoracion.lean",
+  "citas": [
+   "[NFB 44.1]",
+   "[NFB 44.2]",
+   "[NFB 45.1]",
+   "[NFB 45.2]",
+   "[NFB 45.3]",
+   "[NFB 46]",
+   "[NFB 47.1]",
+   "[NFB 47.2]",
+   "[NFB 47.3]",
+   "[NFB 47.4]",
+   "[NFB 47.5]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-017"
+  ],
+  "descripcion": "Norma general de cálculo (art. 44), transmisiones onerosas y lucrativas (arts. 45 y 46) y las dieciséis letras de normas específicas del art. 47: valores admitidos a negociación, valores no admitidos, acciones de empresas emergentes, inmuebles con coeficientes de actualización del Decreto Foral 125/2024, seguros y rentas vitalicias. Casos: la venta de acciones admitidas se valora por cotización del día; un inmueble adquirido en 2015 aplica el coeficiente del ejercicio; la transmisión lucrativa se valora por el art. 47 y no por el valor declarado.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-019",
+  "titulo": "Reinversión y ganancias no justificadas (arts. 48 a 50)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/GananciasReinversion.lean",
+  "citas": [
+   "[NFB 48.1]",
+   "[NFB 48.2]",
+   "[NFB 48.3]",
+   "[NFB 48.4]",
+   "[NFB 49.1]",
+   "[NFB 49.2]",
+   "[NFB 49.3]",
+   "[NFB 50.1]",
+   "[NFB 50.2]",
+   "[NFB 50.3]",
+   "[NFB 50.4]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-018"
+  ],
+  "descripcion": "Exención por reinversión en acciones de nuevas empresas (art. 48) y en vivienda habitual (art. 49), con la regla de la reinversión parcial y los plazos; ganancias no justificadas del art. 50 y su plazo de prescripción. Casos: reinvertir 40.000 € de 100.000 € de venta exime el 40 % de la ganancia; la reinversión en vivienda fuera de dos años pierde la exención; el dinero sin justificar se imputa al ejercicio en que se descubre.",
+  "tamano": "S"
+ },
+ {
+  "id": "f2-020",
+  "titulo": "Transparencia fiscal, IIC y entidades en atribución (arts. 51 a 56)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/TransparenciaYAtribucion.lean",
+  "citas": [
+   "[NFB 51.1]",
+   "[NFB 51.2]",
+   "[NFB 51.3]",
+   "[NFB 51.4]",
+   "[NFB 52.1]",
+   "[NFB 52.2]",
+   "[NFB 53.1]",
+   "[NFB 54.1]",
+   "[NFB 55.1]",
+   "[NFB 55.2]",
+   "[NFB 56.1]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Imputación de rentas en transparencia fiscal internacional (art. 51), tributación de socios de IIC constituidas en paraísos fiscales (art. 52), régimen de atribución de rentas (arts. 53 a 55) y obligaciones de información (art. 56). Casos: una IIC en un paraíso fiscal imputa la renta anual al socio; la entidad en atribución no tributa por el IS y traslada la renta con su naturaleza; los pagos a cuenta se imputan a los partícipes en proporción.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-021",
+  "titulo": "Regímenes especiales: desplazados y emprendimiento (arts. 56 bis y 56 quater)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/RegimenesEspecialesTrabajo.lean",
+  "citas": [
+   "[NFB 56 bis.1]",
+   "[NFB 56 bis.2]",
+   "[NFB 56 bis.3]",
+   "[NFB 56 bis.4]",
+   "[NFB 56 bis.5]",
+   "[NFB 56 quater.1]",
+   "[NFB 56 quater.2]",
+   "[NFB 56 quater.3]",
+   "[NFB 56 quater.4]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Régimen de trabajadores desplazadas a Bizkaia: condiciones del art. 56 bis.1 (trabajos especialmente cualificados, cinco años sin residencia fiscal en España, contrato de trabajo, trabajo efectivo en España con el límite del 15 % o del 30 % de retribuciones en el extranjero) y especialidades del apartado 2: exención del 30 % de los rendimientos íntegros de la relación laboral (letra a), sin el tope de 600.000 € que el régimen común pone en la LIRPF, y gastos de desplazamiento del 20 % (letra b), que tampoco son retribución en especie cuando los paga la empresa. Más el régimen del emprendimiento del art. 56 quater. Casos: 200.000 € de retribución eximen 60.000 €; si el contribuyente fue residente en España hace tres años no aplica el régimen; el límite de retribuciones en el extranjero es del 15 % y sube al 30 % si asume funciones en otra empresa del grupo.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-022",
+  "titulo": "Imputación temporal, rentas estimadas, vinculadas y rentas en especie",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ImputacionYValoracion.lean",
+  "citas": [
+   "[NFB 57.1]",
+   "[NFB 57.2]",
+   "[NFB 57.3]",
+   "[NFB 57.4]",
+   "[NFB 58.1]",
+   "[NFB 58.2]",
+   "[NFB 59]",
+   "[NFB 60.1]",
+   "[NFB 60.2]",
+   "[NFB 60.3]",
+   "[NFB 60.4]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Reglas de imputación temporal del art. 57 (devengo, presupuesto, operaciones a plazos, imputación de ayudas), valoración de rentas estimadas del art. 58 (presunción de onerosidad y porcentajes), operaciones vinculadas del art. 59 y rentas en especie del art. 60 con sus exclusiones. Casos: la venta a plazos imputa la ganancia en proporción a los cobros; el uso de una vivienda de la empresa se valora por el 5 % del valor catastral; el préstamo al interés legal no genera renta estimada.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-023",
+  "titulo": "Clases de renta e integración: arts. 61 a 66",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ClasesDeRenta.lean",
+  "citas": [
+   "[NFB 61]",
+   "[NFB 62]",
+   "[NFB 63]",
+   "[NFB 64.1]",
+   "[NFB 64.2]",
+   "[NFB 65]",
+   "[NFB 66.1]",
+   "[NFB 66.2]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Renta general (art. 62) y renta del ahorro (art. 63) con las tres letras de ésta, reglas de integración y compensación (art. 64), base imponible general (art. 65) y del ahorro (art. 66). Casos: el alquiler de un piso va a la base general y el dividendo a la del ahorro; una pérdida patrimonial de la base del ahorro no compensa un rendimiento del trabajo; la compensación entre rentas del ahorro es solo dentro de esa base.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-024",
+  "titulo": "Base liquidable y compensación de bases negativas (arts. 67 a 69)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/BaseLiquidable.lean",
+  "citas": [
+   "[NFB 67.1]",
+   "[NFB 67.2]",
+   "[NFB 67.3]",
+   "[NFB 68]",
+   "[NFB 69]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-023"
+  ],
+  "descripcion": "Orden de reducciones del art. 67.2 (pensiones compensatorias, previsión social, tributación conjunta) y su aplicación exclusiva a la base general; compensación de bases liquidables generales negativas de los cuatro ejercicios siguientes (art. 68); reducción por pensiones compensatorias y anualidades por alimentos del art. 69. Casos: una base general de 30.000 € con una reducción de 5.000 € y otra de 3.000 € se reduce en ese orden; una base negativa de 10.000 € se compensa en los cuatro ejercicios siguientes y lo no compensado se pierde; la pensión compensatoria no puede dejar la base en negativo.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-025",
+  "titulo": "Previsión social: reducciones y límites (arts. 70 a 72)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/PrevisionSocial.lean",
+  "citas": [
+   "[NFB 70.1]",
+   "[NFB 70.2]",
+   "[NFB 70.3]",
+   "[NFB 71.1]",
+   "[NFB 71.2]",
+   "[NFB 72.1]",
+   "[NFB 72.2]",
+   "[NFB 72.3]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-024"
+  ],
+  "descripcion": "Aportaciones reducibles a EPSV, planes de pensiones y seguros (art. 70), límites del art. 71 (5.000 € anuales para las aportaciones individuales, 8.000 € para las contribuciones empresariales y los tramos adicionales que fija el artículo) y régimen de las aportaciones a favor de personas con discapacidad y de quienes están sujetos a curatela (art. 72), con sus límites propios. Casos: 6.000 € de aportación individual solo reducen 5.000 €; el exceso no consumido se traslada cinco ejercicios; la aportación a favor de una persona con discapacidad del 65 % aplica el límite del art. 72 y no el del art. 71.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-026",
+  "titulo": "Reducción por tributación conjunta (art. 73)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReduccionConjunta.lean",
+  "citas": [
+   "[NFB 73]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-025"
+  ],
+  "descripcion": "Reducción de 4.800 € anuales por declaración cuando se opta por la tributación conjunta. Caso: una unidad familiar de dos cónyuges con 60.000 € de base imponible general reduce 4.800 € y tributa por 55.200 €; si opta por individual, ninguno de los dos reduce. Cita y enlace con el art. 98 (modalidades) y el art. 99 (reglas).",
+  "tamano": "S"
+ },
+ {
+  "id": "f2-027",
+  "titulo": "Cuota íntegra: arts. 74 a 77",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/CuotaIntegra.lean",
+  "citas": [
+   "[NFB 74]",
+   "[NFB 75.1]",
+   "[NFB 75.2]",
+   "[NFB 75.3]",
+   "[NFB 76.1]",
+   "[NFB 76.2]",
+   "[NFB 77]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001",
+   "f2-023"
+  ],
+  "descripcion": "Cuota íntegra como suma de la cuota general (con la minoración del art. 77 y sin poder ser negativa), la cuota del ahorro y la de la DA 24; tipo medio general y del ahorro con dos decimales; límite del tipo medio general frente al tipo general del Impuesto sobre Sociedades sobre las ganancias de actividades económicas; minoración de 1.583 €. Casos: base general de 30.000 € → 7.514 € de cuota y la minoración la deja en 5.931 €; base del ahorro de 30.000 € → 6.625 €; con tipo medio del 25 % y tipo del IS del 24 % la cuota se reduce un 1 % de las ganancias integradas.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-028",
+  "titulo": "Cuota líquida y reglas de las deducciones (arts. 78, 93 ter y 94)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/CuotaLiquida.lean",
+  "citas": [
+   "[NFB 78.1]",
+   "[NFB 78.2]",
+   "[NFB 93 ter.1]",
+   "[NFB 93 ter.2]",
+   "[NFB 93 ter.3]",
+   "[NFB 94]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-027"
+  ],
+  "descripcion": "Cuota líquida como cuota íntegra menos deducciones, sin poder ser negativa (art. 78), y las normas comunes del art. 93 ter: límite de la cuota líquida, prorrateo entre contribuyentes, justificación y comprobación. Casos: cuota íntegra de 500 € con deducciones de 800 € da cuota líquida 0 € y los 300 € no se trasladan; dos contribuyentes con derecho a la misma deducción de 1.000 € deducen 500 € cada uno.",
+  "tamano": "S"
+ },
+ {
+  "id": "f2-029",
+  "titulo": "Deducción por descendientes y anualidades por alimentos (arts. 79 y 80)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DeduccionesDescendientes.lean",
+  "citas": [
+   "[NFB 79.1]",
+   "[NFB 79.2]",
+   "[NFB 79.3]",
+   "[NFB 79.4]",
+   "[NFB 79.5]",
+   "[NFB 79.6]",
+   "[NFB 80]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Cuantías por descendiente (668, 827, 1.393, 1.647 y 2.151 €) con el complemento de 386 € por menor de seis años, las exclusiones del apartado 3 (más de 30 años, rentas por encima del SMI, autoliquidación propia), el prorrateo entre ascendientes y las reglas judiciales del apartado 5; deducción del 15 % por anualidades por alimentos con el límite del 30 % de la deducción del art. 79.1. Casos: tres hijos (uno de 4 años) dan 668 + 827 + 1.393 + 386 = 3.274 €; el hijo de 31 años sin discapacidad no da deducción; la anualidad de 10.000 € con deducción base de 668 € solo deduce 200,40 €.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-030",
+  "titulo": "Deducción por ascendientes y por discapacidad o dependencia (arts. 81 y 82)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DeduccionesAscendientes.lean",
+  "citas": [
+   "[NFB 81.1]",
+   "[NFB 81.2]",
+   "[NFB 81.3]",
+   "[NFB 81.4]",
+   "[NFB 82.1]",
+   "[NFB 82.2]",
+   "[NFB 82.3]",
+   "[NFB 82.4]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-029"
+  ],
+  "descripcion": "Deducción de 321 € por ascendiente conviviente todo el año, con la asimilación de la residencia y los requisitos de rentas; y la tabla del art. 82 por grado de discapacidad o dependencia (888 € del 33 % al 65 %, 1.268 € con dependencia moderada, 1.521 € con dependencia severa y el importe de gran dependencia). Casos: dos ascendientes convivientes dan 642 €; el ascendiente con rentas por encima del SMI no da derecho; un contribuyente con gran dependencia aplica el tramo superior y no acumula el del 33 %.",
+  "tamano": "S"
+ },
+ {
+  "id": "f2-031",
+  "titulo": "Deducción por edad, cuidado de menores y reincorporación (arts. 83, 83 bis y 83 ter)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DeduccionesEdadYCuidados.lean",
+  "citas": [
+   "[NFB 83.1]",
+   "[NFB 83.2]",
+   "[NFB 83.3]",
+   "[NFB 83.4]",
+   "[NFB 83 bis.1]",
+   "[NFB 83 bis.2]",
+   "[NFB 83 bis.3]",
+   "[NFB 83 bis.4]",
+   "[NFB 83 ter.1]",
+   "[NFB 83 ter.2]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Deducción por edad de 385 € a partir de 65 años y 700 € a partir de 75, con la reducción lineal entre 20.000 € y 30.000 € de base imponible y la base computable del apartado 4; deducción de 250 € por alta indefinida en el Sistema Especial para Empleados de Hogar y su prorrateo; deducción por reincorporación tras el cuidado de menores. Casos: 66 años y base de 25.000 € dan 385 − 0,0385 × 5.000 = 192,50 €; 76 años y base de 35.000 € dan 0 €; dos contribuyentes con derecho a los 250 € deducen 125 € cada uno.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-032",
+  "titulo": "Deducción por cese, viudedad y determinación de la situación personal (arts. 83 quater, 83 quinquies y 84)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DeduccionesCeseYViudedad.lean",
+  "citas": [
+   "[NFB 83 quater.1]",
+   "[NFB 83 quater.2]",
+   "[NFB 83 quater.3]",
+   "[NFB 83 quinquies.1]",
+   "[NFB 83 quinquies.2]",
+   "[NFB 84.1]",
+   "[NFB 84.2]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-031"
+  ],
+  "descripcion": "Deducción por paralización, cese o reducción de la actividad laboral con sus porcentajes y límites; deducción por viudedad y su base; y las reglas del art. 84 sobre determinación de la situación personal y familiar a la fecha de devengo, con la equiparación de la pareja de hecho. Casos: la viudedad se acredita al devengo y no al presentar; la situación cambia si el cónyuge fallece en el año; el cese parcial da la deducción proporcional.",
+  "tamano": "S"
+ },
+ {
+  "id": "f2-033",
+  "titulo": "Deducción por vivienda habitual y por alquiler (arts. 86, 87 y 87 bis)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DeduccionesVivienda.lean",
+  "citas": [
+   "[NFB 86.1]",
+   "[NFB 86.2]",
+   "[NFB 86.3]",
+   "[NFB 86.6]",
+   "[NFB 87.1]",
+   "[NFB 87.2]",
+   "[NFB 87.3]",
+   "[NFB 87.4]",
+   "[NFB 87 bis]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Alquiler de vivienda habitual: 20 % con límite de 1.600 € y 35 % con límite de 2.800 € para familia numerosa, unidades familiares de las letras B) y C) del art. 98.1, menores de 36 años, discapacidad del 65 % o dependencia y víctimas de violencia de género, con la resta de subvenciones y el prorrateo; compra de vivienda habitual: 18 % con límite de 1.530 € y, para menores de 36 años, 23 % con 1.955 € y tope acumulado de 36.000 €; y la deducción por rehabilitación protegida. Casos: alquiler de 9.000 € al 20 % da 1.600 € (tope); el mismo alquiler a los 30 años da 2.800 €; compra con 20.000 € invertidos al 18 % da 1.530 € (tope).",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-034",
+  "titulo": "Deducciones por inversiones y participación de los trabajadores (arts. 88, 89 y 90)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DeduccionesEconomicas.lean",
+  "citas": [
+   "[NFB 88.1]",
+   "[NFB 88.2]",
+   "[NFB 89.1]",
+   "[NFB 89.2]",
+   "[NFB 90.1]",
+   "[NFB 90.2]",
+   "[NFB 90.3]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Remisión del art. 88 a las deducciones del Capítulo III del Título V de la NF del Impuesto sobre Sociedades con igualdad de porcentajes y límites, incluida la regla de los arts. 64 bis, 65 bis y 66 quinquies; deducción del 10 % con 1.200 € y del 15 % con 1.800 € para mujeres por participación de los trabajadores (art. 89) con sus requisitos; y deducción del 25 % y del 30 % para mujeres por inversión en microempresas (art. 90). Casos: una trabajadora que suscribe 10.000 € deduce 1.500 € con el tope de 1.800 €; un hombre en el mismo supuesto deduce 1.000 € con tope de 1.200 €; la aportación a una sociedad que no es microempresa no deducible por el art. 90.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-035",
+  "titulo": "Deducciones por fondos europeos, mecenazgo y previsión preferente (arts. 90 bis, 91, 91 bis y 91 ter)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DeduccionesFondosYMecenazgo.lean",
+  "citas": [
+   "[NFB 90 bis.1]",
+   "[NFB 90 bis.2]",
+   "[NFB 91.1]",
+   "[NFB 91.2]",
+   "[NFB 91.3]",
+   "[NFB 91 bis.1]",
+   "[NFB 91 bis.2]",
+   "[NFB 91 ter.1]",
+   "[NFB 91 ter.2]",
+   "[NFB 91 ter.3]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Deducción por inversión en Fondos Europeos (art. 90 bis), deducciones por mecenazgo del art. 91 con sus porcentajes y límites sobre la base liquidable, y los regímenes de los arts. 91 bis y 91 ter para planes de previsión social preferentes y de empleo. Casos: un donativo de 1.000 € a una entidad del art. 91 aplica el porcentaje del apartado 1 y el límite del apartado 3; la aportación al plan preferente reduce en el límite del art. 71; la aportación al plan de empleo no se acumula a la individual.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-036",
+  "titulo": "Deducciones por eficiencia energética, vehículos y puntos de recarga (arts. 91 quater a 91 sexies)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DeduccionesEficienciaYVehiculos.lean",
+  "citas": [
+   "[NFB 91 quater.1]",
+   "[NFB 91 quater.2]",
+   "[NFB 91 quater.3]",
+   "[NFB 91 quinquies.1]",
+   "[NFB 91 quinquies.2]",
+   "[NFB 91 sexies.1]",
+   "[NFB 91 sexies.2]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Deducción del 15 % de las cantidades satisfechas en obras e instalaciones de mejora de la eficiencia energética y energías renovables de la vivienda, con la base máxima anual de 20.000 € y el arrastre de cinco años de la deducción no aplicada por insuficiencia de cuota (art. 91 quater); deducción del 5 % del valor de adquisición de vehículos respetuosos, que sube al 10 % si hay achatarramiento, con bases máximas de 10.000 € para motocicletas L3e, L4e y L5e y de 40.000 € para el resto (art. 91 quinquies); y deducción del 15 % por instalación de puntos de recarga (art. 91 sexies). Casos: 30.000 € de obra solo deducen sobre 20.000 € (3.000 €); el coche de 45.000 € sin achatarramiento deduce 5 % sobre 40.000 € = 2.000 €; el mismo coche con achatarramiento deduce el 10 % sobre la base máxima.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-037",
+  "titulo": "Deducción por doble imposición internacional y cuotas a sindicatos y partidos (arts. 92 y 93)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DeduccionesGenerales.lean",
+  "citas": [
+   "[NFB 92.1]",
+   "[NFB 92.2]",
+   "[NFB 93.1]",
+   "[NFB 93.2]",
+   "[NFB 93.3]",
+   "[NFB 93 bis]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Deducción por doble imposición internacional: la menor de lo satisfecho en el extranjero o el tipo medio aplicado a la renta extranjera, con la regla del exceso y su arrastre; deducción del 20 % de cuotas sindicales y del 20 % de cuotas y aportaciones a partidos, sin incluir lo deducido como gasto por el art. 22.b), y el régimen especial del art. 93 bis para determinadas deducciones. Casos: renta extranjera de 10.000 € con 2.000 € de impuesto extranjero y tipo medio del 30 % deduce 2.000 €; con 4.000 € pagados solo deduce 3.000 €; una cuota sindical de 300 € deduce 60 €.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-038",
+  "titulo": "Gestión: obligación de declarar, periodo impositivo y opciones (arts. 100 a 107)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/GestionYObligacion.lean",
+  "citas": [
+   "[NFB 100.1]",
+   "[NFB 100.2]",
+   "[NFB 101.1]",
+   "[NFB 101.2]",
+   "[NFB 102.1]",
+   "[NFB 102.2]",
+   "[NFB 103.1]",
+   "[NFB 103.2]",
+   "[NFB 104.1]",
+   "[NFB 105]",
+   "[NFB 106.1]",
+   "[NFB 106.2]",
+   "[NFB 106.3]",
+   "[NFB 107.1]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Período impositivo y devengo del art. 100 (31 de diciembre, y el devengo en caso de fallecimiento), período inferior al año del art. 101, obligación de declarar del art. 102 con sus límites cuantitativos (los que fija el reglamento: 73 y 73 bis), declaración e ingreso del art. 103, procedimiento del art. 104, catálogo de opciones del art. 105, pagos a cuenta del art. 106 y obligación de retener del art. 107. Casos: el fallecido el 1 de marzo declara del 1 de enero al 1 de marzo; quien solo tiene rentas del trabajo exentas no está obligado; ejercitar la tributación conjunta vincula en los ejercicios siguientes.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-039",
+  "titulo": "Retenciones y pagos fraccionados: tipos y cuantías (arts. 108 a 110)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/Retenciones.lean",
+  "citas": [
+   "[NFB 108.1]",
+   "[NFB 108.2]",
+   "[NFB 108.3]",
+   "[NFB 109.1]",
+   "[NFB 109.2]",
+   "[NFB 110.1]",
+   "[NFB 110.2]",
+   "[NFB 110.3]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001",
+   "f2-038"
+  ],
+  "descripcion": "El art. 108 no fija porcentajes: manda aplicar «el porcentaje que reglamentariamente se establezca» a la cuantía íntegra (apartado 1), el mismo criterio a las retribuciones en especie (apartado 2) y la unidad de retención cuando se pagan rentas dinerarias y en especie al mismo perceptor (apartado 3). El cómputo del art. 109 y los pagos fraccionados del art. 110 (porcentaje sobre el rendimiento del trimestre) completan la tarea. Los porcentajes reales están en el Reglamento (RFB 87 a 100) y en la norma anual de retenciones, que es fuente externa. Casos: la retención del trabajo se calcula con la tabla del art. 88 del Reglamento y no con un tipo fijo; el pago fraccionado del primer trimestre es el porcentaje del art. 110 aplicado al rendimiento del trimestre; el ingreso a cuenta de una retribución en especie se suma a la base y no se resta del rendimiento.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-040",
+  "titulo": "Cuota diferencial y deuda tributaria (arts. 95 y 96)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/CuotaDiferencialYDeuda.lean",
+  "citas": [
+   "[NFB 95.1]",
+   "[NFB 95.2]",
+   "[NFB 96.1]",
+   "[NFB 96.2]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-028",
+   "f2-026"
+  ],
+  "descripcion": "Cuota diferencial como cuota líquida menos retenciones, ingresos a cuenta y pagos fraccionados, con las letras a) a c) del art. 95 y la regla del art. 95.2 sobre el resultado; deuda tributaria del art. 96 con los intereses de demora y los recargos que remite a la NF 7/2002. Casos: cuota líquida de 4.000 € con 5.000 € de retenciones da −1.000 €, a devolver; con 1.000 € de retenciones da 3.000 € a ingresar; la cuota diferencial negativa no genera intereses a favor del contribuyente.",
+  "tamano": "S"
+ },
+ {
+  "id": "f2-041",
+  "titulo": "Tributación conjunta: opción, modalidades y reglas (arts. 97 a 99)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/TributacionConjunta.lean",
+  "citas": [
+   "[NFB 97.1]",
+   "[NFB 97.2]",
+   "[NFB 98.1]",
+   "[NFB 98.2]",
+   "[NFB 98.3]",
+   "[NFB 99.1]",
+   "[NFB 99.2]",
+   "[NFB 99.3]",
+   "[NFB 99.4]",
+   "[NFB 99.5]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-024"
+  ],
+  "descripcion": "Opción por la tributación conjunta del art. 97 (plazo y vinculación para los tres ejercicios siguientes), modalidades de unidad familiar del art. 98.1 letras A), B) y C) con la regla de la renta del hijo y la del cónyuge no separado, y las reglas del art. 99 (mismos límites que en individual, sin elevación por el número de miembros, período impositivo y régimen de los miembros). Casos: la unidad familiar de la letra A) exige matrimonio no separado; un hijo con rentas de 2.000 € sigue formando parte de la unidad; la opción ejercitada en 2025 vincula en 2026 y 2027; los límites de las deducciones no se multiplican por dos cónyuges.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-042",
+  "titulo": "Disposiciones adicionales I (1 a 10)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DisposicionesAdicionalesI.lean",
+  "citas": [
+   "[NFB DA1]",
+   "[NFB DA2]",
+   "[NFB DA3]",
+   "[NFB DA4]",
+   "[NFB DA5]",
+   "[NFB DA6]",
+   "[NFB DA7]",
+   "[NFB DA8]",
+   "[NFB DA9]",
+   "[NFB DA10]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Parejas de hecho (DA 1), exenciones de los participantes en operaciones de reforma del sistema financiero (DA 2) y de los tripulantes de buques (DA 3), planes individuales de ahorro sistemático con el límite de 9.000 € anuales (DA 4), retención sobre rendimientos de actividades (DA 5), remisiones normativas (DA 6), ganancias patrimoniales exentas (DA 7), mutualidades de trabajo por cuenta ajena (DA 8), régimen de aportaciones y prestaciones de EPSV (DA 9) y obligaciones de información (DA 10). Casos: el límite del PIA es de 9.000 € y el patrimonio máximo de 100.000 €; la exención de los tripulantes tiene tope; la pareja de hecho se equipara al cónyuge a estos efectos.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-043",
+  "titulo": "Disposiciones adicionales II (11 a 19 y 23 a 29)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DisposicionesAdicionalesII.lean",
+  "citas": [
+   "[NFB DA11]",
+   "[NFB DA12]",
+   "[NFB DA13]",
+   "[NFB DA14]",
+   "[NFB DA15]",
+   "[NFB DA16]",
+   "[NFB DA17]",
+   "[NFB DA18]",
+   "[NFB DA19]",
+   "[NFB DA23]",
+   "[NFB DA24]",
+   "[NFB DA25]",
+   "[NFB DA26]",
+   "[NFB DA27]",
+   "[NFB DA28]",
+   "[NFB DA29]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Régimen de las personas sujetas a curatela (DA 11), derecho de rescate en los contratos de seguro (DA 12), disposición de la vivienda habitual por mayores de 65 años y dependientes como renta no computable (DA 13), retribuciones en especie (DA 14), transmisiones de valores no admitidos (DA 15), movilización de derechos económicos entre EPSV (DA 16), reducciones de capital con devolución de aportaciones (DA 17), gravamen especial sobre premios de loterías con el tipo y la cuantía exenta (DA 18), retribuciones en especie de la DA 19, capital inmobiliario en la DA 23, el régimen opcional de la DA 24 al que remite el art. 74, reembolso de derechos consolidados (DA 25), tripulantes de buques de pesca (DA 26), aportaciones financieras subordinadas de cooperativas de Euskadi como rendimientos del art. 35 (DA 27), integración de sus saldos negativos (DA 28) y estimación directa de la DA 29. Casos: la DA 13 excluye de renta lo percibido por la venta de la nuda propiedad a los 66 años; la DA 18 grava el premio de 20.000 € solo por el exceso sobre la cuantía exenta; la DA 27 califica la aportación subordinada como rendimiento del capital mobiliario y no como dividendo; la DA 24 da una cuota distinta de la del art. 75.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-044",
+  "titulo": "Disposiciones adicionales III (30 a 35 y 37 a 44)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DisposicionesAdicionalesIII.lean",
+  "citas": [
+   "[NFB DA30]",
+   "[NFB DA31]",
+   "[NFB DA32]",
+   "[NFB DA33]",
+   "[NFB DA34]",
+   "[NFB DA35]",
+   "[NFB DA37]",
+   "[NFB DA38]",
+   "[NFB DA39]",
+   "[NFB DA40]",
+   "[NFB DA41]",
+   "[NFB DA43]",
+   "[NFB DA44]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Exención de rentas de la persona deudora hipotecaria (DA 30), rendimientos de seguros cuya prima se satisfizo con anterioridad a 1999 (DA 31), pérdidas por créditos vencidos (DA 32), planes de ahorro a largo plazo con su límite (DA 33), sociedades civiles sujetas al IS (DA 34), cantidades percibidas por el cónyuge (DA 35), productos paneuropeos de pensiones (DA 37), socios de AIE (DA 38), ampliación del plazo de materialización de la reinversión (DA 39), aportaciones a planes de previsión social (DA 40), régimen de determinadas aportaciones (DA 41), tensionamiento del mercado de la vivienda (DA 43) y abono por insuficiencia de cuota (DA 44). Casos: el PIALP de 5.000 € anuales no reduce la base; el límite de la DA 40 es de 5.000 €; la DA 44 devuelve a 0 si no hay cuota íntegra.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-045",
+  "titulo": "Disposiciones transitorias I (1 a 9)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DisposicionesTransitoriasI.lean",
+  "citas": [
+   "[NFB DT1]",
+   "[NFB DT2]",
+   "[NFB DT3]",
+   "[NFB DT4]",
+   "[NFB DT5]",
+   "[NFB DT6]",
+   "[NFB DT7]",
+   "[NFB DT8]",
+   "[NFB DT9]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Determinación de ganancias patrimoniales de ejercicios anteriores (DT 1), arrendamientos anteriores a 9 de mayo de 1985 (DT 2), deducciones por inversión en vivienda (DT 3 y DT 4), valor fiscal de las IIC (DT 5), prestaciones de expedientes de regulación de empleo (DT 6), mutualidades de trabajadores (DT 7), contratos de seguro de vida anteriores a 1999 (DT 8) y rentas vitalicias y temporales (DT 9). Casos: el alquiler de 1980 no aplica la bonificación del art. 32; la DT 9 grava el 50 % o el 46 % del rendimiento según la fecha; la DT 7 reduce la prestación en las primas anteriores a 1967.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-046",
+  "titulo": "Disposiciones transitorias II (10 a 20)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DisposicionesTransitoriasII.lean",
+  "citas": [
+   "[NFB DT10]",
+   "[NFB DT11]",
+   "[NFB DT12]",
+   "[NFB DT13]",
+   "[NFB DT14]",
+   "[NFB DT15]",
+   "[NFB DT16]",
+   "[NFB DT17]",
+   "[NFB DT18]",
+   "[NFB DT19]",
+   "[NFB DT20]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Contratos de seguros (DT 10 a DT 12 y DT 14), apoyo a personas con discapacidad (DT 13), entrega de acciones a trabajadores (DT 15), imputación de ganancias no justificadas (DT 16), indemnizaciones por despido exentas (DT 17) y los regímenes transitorios de excesos y porcentajes de integración (DT 18 a DT 20). Casos: la indemnización de un despido anterior a 2014 aplica la DT 17 con sus propias cuantías; la entrega de acciones de la DT 15 no imputa si concurren sus requisitos; el exceso de aportación de la DT 18 se reduce con el límite del ejercicio.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-047",
+  "titulo": "Disposiciones transitorias III (21 a 36)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/DisposicionesTransitoriasIII.lean",
+  "citas": [
+   "[NFB DT21]",
+   "[NFB DT22]",
+   "[NFB DT23]",
+   "[NFB DT24]",
+   "[NFB DT25]",
+   "[NFB DT26]",
+   "[NFB DT27]",
+   "[NFB DT28]",
+   "[NFB DT29]",
+   "[NFB DT31]",
+   "[NFB DT33]",
+   "[NFB DT34]",
+   "[NFB DT35]",
+   "[NFB DT36]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/27501802/ca_13_2013.pdf/99c24b02-2b3e-821f-a6c5-5a62df447e32?t=1770098453680",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Régimen transitorio de la deducción por depósitos en entidades de crédito para iniciar una actividad, con las cuentas abiertas antes de 2014 (DT 21), del segundo párrafo del art. 81.2 de la NF 6/2006, aplicable solo al ejercicio 2013 (DT 22), obligaciones contables de quien queda excluido del libro de operaciones económicas (DT 23), socios de sociedades (DT 24), requisito de antigüedad (DT 25), socios de sociedades civiles (DT 26), inversiones en la DT 27, cuantía exenta del gravamen sobre premios de 2018 y 2019 (DT 28), deducción por el sistema informático de los ejercicios 2020 a 2025, que sí alcanza a 2025 (DT 29), diferimiento (DT 31), compensación de los ejercicios 2024 y 2025, también aplicable (DT 32), acreditación del grado de discapacidad (DT 33), aplicación de la disposición (DT 34), deducciones del art. 66 quater de la NF del IS para aportaciones a AIE anteriores a 2025 (DT 35) y límites de previsión social con vigencia exclusiva para 2024 (DT 36). Casos: la DT 29 permite deducir en 2025 el sistema informático, pero no en 2026; la DT 32 compensa en 2025 y no en 2026; las DT 22, 28 y 36 ya no producen efecto en la declaración de 2025 y se citan solo para descartarlas.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-048",
+  "titulo": "Reglamento foral: exenciones y régimen de desplazados (RFB 1 a 12 bis)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoExenciones.lean",
+  "citas": [
+   "[RFB 1]",
+   "[RFB 2]",
+   "[RFB 3]",
+   "[RFB 4]",
+   "[RFB 7]",
+   "[RFB 8]",
+   "[RFB 9]",
+   "[RFB 10]",
+   "[RFB 11]",
+   "[RFB 12]",
+   "[RFB 12 bis]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-021",
+   "f2-004"
+  ],
+  "descripcion": "Desarrollo del régimen de trabajadores desplazadas: contenido de la exención, acreditación y opción (arts. 1 a 4) y de las exenciones del art. 9 de la NF: indemnización por despido con la presunción de no desvinculación en tres años y el tope único de 180.000 € (art. 7), premios relevantes (art. 8), ayudas a deportistas (art. 9), gratificaciones extraordinarias (art. 10), trabajos en el extranjero (art. 11), ayudas públicas (art. 12) y prestaciones por desempleo (art. 12 bis). Casos: volver a la empresa a los dos años hace tributar la indemnización exenta; la ayuda a un deportista olímpico exenta con su límite; el tope de 180.000 € es único por despido.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-049",
+  "titulo": "Reglamento foral: trabajo, dietas e irregularidad (RFB 13 a 17)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoTrabajo.lean",
+  "citas": [
+   "[RFB 13]",
+   "[RFB 14]",
+   "[RFB 15]",
+   "[RFB 16]",
+   "[RFB 17]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-009",
+   "f2-011"
+  ],
+  "descripcion": "Dietas y asignaciones para gastos de locomoción y gastos normales de manutención con sus importes y requisitos (art. 13), rendimientos notoriamente irregulares (art. 14), porcentajes de integración aplicables a determinados rendimientos (art. 15), límite de rendimientos irregulares (art. 16) y límite de las opciones sobre acciones (art. 17). Casos: la dieta con pernoctación exenta sin justificante hasta el importe reglamentario; la ayuda de 20.000 € de una beca irregular integra al 60 %; el límite del art. 16 se computa por separado para cada tipo de rendimiento.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-050",
+  "titulo": "Reglamento foral: actividades económicas (RFB 18 a 31)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoActividades.lean",
+  "citas": [
+   "[RFB 18]",
+   "[RFB 19]",
+   "[RFB 20]",
+   "[RFB 21]",
+   "[RFB 22]",
+   "[RFB 23]",
+   "[RFB 24]",
+   "[RFB 25]",
+   "[RFB 26]",
+   "[RFB 27]",
+   "[RFB 28]",
+   "[RFB 29]",
+   "[RFB 30]",
+   "[RFB 31]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-012",
+   "f2-013"
+  ],
+  "descripcion": "Elementos patrimoniales afectos y desafectación (art. 18), libertad de amortización y amortización acelerada (art. 19), volumen de operaciones (art. 20), cálculo de ganancias de elementos afectos (art. 21), reinversión de beneficios extraordinarios (art. 22), concepto de microempresa y pyme (art. 23), rendimientos obtenidos de forma notoriamente irregular (art. 24), gastos financieros de vivienda (art. 25), gastos no deducibles (art. 26), modalidades (art. 27), simplificada (art. 28), opción (art. 29), entidades en atribución (art. 30) e incompatibilidades (art. 31). Casos: el volumen de operaciones se eleva al año si la actividad duró seis meses; la amortización acelerada no puede superar el coeficiente; la opción por la simplificada se formaliza en el primer trimestre.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-051",
+  "titulo": "Reglamento foral: reglas especiales por sectores (RFB 32 a 35)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoSectores.lean",
+  "citas": [
+   "[RFB 32]",
+   "[RFB 33]",
+   "[RFB 34]",
+   "[RFB 35]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-014"
+  ],
+  "descripcion": "Reglas especiales de la modalidad simplificada para actividades agrícolas y ganaderas, forestales y de pesca de bajura, y para el transporte de mercancías por carretera, con los porcentajes de gastos deducibles que fija cada artículo. Casos: una explotación agrícola aplica el porcentaje de gastos de su epígrafe en lugar del 20 % general; el transportista autónomo aplica su porcentaje propio; el porcentaje no se acumula con la minoración del art. 28.1.b).",
+  "tamano": "S"
+ },
+ {
+  "id": "f2-052",
+  "titulo": "Reglamento foral: capital inmobiliario y mobiliario (RFB 36 a 45)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoCapital.lean",
+  "citas": [
+   "[RFB 36]",
+   "[RFB 37]",
+   "[RFB 38]",
+   "[RFB 39]",
+   "[RFB 40]",
+   "[RFB 41]",
+   "[RFB 42]",
+   "[RFB 43]",
+   "[RFB 44]",
+   "[RFB 45]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-015",
+   "f2-016"
+  ],
+  "descripcion": "Rendimiento del capital inmobiliario en caso de inmuebles adquiridos (art. 36), gastos deducibles (art. 37), amortización (art. 38) y el apartado del art. 30 sobre rendimientos (art. 39); disposición parcial en seguros (art. 40), tributación de la rentabilidad hasta el rescate (art. 41), requisitos de los contratos de seguro (art. 42), gastos deducibles del capital mobiliario (art. 43), rendimientos del art. 36 (art. 44) y cesión a terceros (art. 45). Casos: la amortización del inmueble se calcula sobre el mayor del coste o el valor catastral sin suelo al 3 %; el rescate parcial imputa la rentabilidad en proporción; los gastos de custodia solo deducen en los rendimientos del art. 39.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-053",
+  "titulo": "Reglamento foral: pérdidas, valoración y homogeneidad de valores (RFB 46 a 51)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoPatrimoniales.lean",
+  "citas": [
+   "[RFB 46]",
+   "[RFB 47]",
+   "[RFB 48]",
+   "[RFB 49]",
+   "[RFB 49 bis]",
+   "[RFB 49 ter]",
+   "[RFB 50]",
+   "[RFB 51]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-018",
+   "f2-019"
+  ],
+  "descripcion": "Pérdidas patrimoniales no computables (art. 46), determinación del valor de adquisición (art. 47), régimen opcional de las ganancias por transmisión de inmuebles (art. 48), exención por reinversión en vivienda habitual (art. 49), exención por transmisión de elementos patrimoniales (art. 49 bis), exención por transmisión de acciones de empresas emergentes (art. 49 ter), acreditación de socios y patrimonio (art. 50) y concepto de valores homogéneos (art. 51). Casos: el valor de adquisición incluye los gastos de notaría y el impuesto; la reinversión en vivienda exige dos años; los valores homogéneos se agrupan para el FIFO.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-054",
+  "titulo": "Reglamento foral: imputación, rentas en especie y previsión social (RFB 52 a 66)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoImputacionYEspecie.lean",
+  "citas": [
+   "[RFB 52]",
+   "[RFB 53]",
+   "[RFB 54]",
+   "[RFB 55]",
+   "[RFB 56]",
+   "[RFB 57]",
+   "[RFB 58]",
+   "[RFB 58 bis]",
+   "[RFB 59]",
+   "[RFB 60]",
+   "[RFB 61]",
+   "[RFB 62]",
+   "[RFB 63]",
+   "[RFB 64]",
+   "[RFB 65]",
+   "[RFB 66]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-022",
+   "f2-025"
+  ],
+  "descripcion": "Imputación temporal (art. 52), gastos por comedores de empresa (art. 53), primer ciclo de educación (art. 54), actualización y capacitación (art. 55), derechos de fundadores (art. 56), habituar al personal en el uso de bienes (art. 57), seguros colectivos de riesgo (art. 58), fórmulas indirectas de pago del transporte (art. 58 bis), entidades no sometidas a atribución (art. 59), rentas imputadas (art. 60), renta del ahorro en la cesión (art. 61), situación de jubilación (art. 62), planes de previsión asegurados (art. 63), autoliquidaciones complementarias (art. 64), excesos de aportaciones (art. 65) y acreditación de discapacidad (art. 66). Casos: el seguro colectivo de riesgo imputa la prima; el comedor de empresa no es retribución si cumple requisitos; el exceso de aportación se traslada cinco años.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-055",
+  "titulo": "Reglamento foral: vivienda habitual y gestión (RFB 67 a 77)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoViviendaYGestion.lean",
+  "citas": [
+   "[RFB 67]",
+   "[RFB 68]",
+   "[RFB 69]",
+   "[RFB 70]",
+   "[RFB 71]",
+   "[RFB 71 bis]",
+   "[RFB 72]",
+   "[RFB 72 bis]",
+   "[RFB 73]",
+   "[RFB 73 bis]",
+   "[RFB 73 ter]",
+   "[RFB 73 quater]",
+   "[RFB 76]",
+   "[RFB 77]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-033",
+   "f2-038"
+  ],
+  "descripcion": "Concepto de vivienda habitual (art. 67) con el plazo de doce meses de ocupación, adquisición (art. 68), cuentas vivienda (art. 69), deducción y exención por reinversión (art. 70), obligación de satisfacer cantidades (art. 71), deducción por inversión en microempresas (art. 71 bis), deducciones por inversiones (art. 72 y 72 bis), obligación de declarar con sus límites cuantitativos (art. 73), exclusiones (art. 73 bis) y supuestos especiales (art. 73 ter), medios de presentación y representación (art. 73 quater), plazos de ingreso y domiciliación (art. 76) y rectificación de opciones (art. 77). Casos: la vivienda ocupada nueve meses no es habitual; la declaración con 15.000 € de un solo pagador no obliga; el borrador aceptado equivale a declaración.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-056",
+  "titulo": "Reglamento foral: opción por la conjunta y obligación de retener (RFB 78 a 86)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoRetencionesBase.lean",
+  "citas": [
+   "[RFB 78]",
+   "[RFB 79]",
+   "[RFB 80]",
+   "[RFB 81]",
+   "[RFB 82]",
+   "[RFB 83]",
+   "[RFB 84]",
+   "[RFB 85]",
+   "[RFB 86]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-038"
+  ],
+  "descripcion": "Procedimiento y plazos para ejercitar la opción por la tributación conjunta (art. 78), y el esqueleto de las retenciones: ámbito (art. 79), obligación de practicar retención con el catálogo de rentas sujetas (arts. 80 y 81), excepciones (art. 82), obligados a retener (art. 83), importe como porcentaje sobre la cuantía íntegra (art. 84), nacimiento de la obligación (art. 85) e imputación temporal (art. 86). Casos: un arrendador persona física con rentas de capital inmobiliario está sujeto a retención; el pagador que satisface una renta sujeta y no retiene responde de la cantidad no retenida; la opción por la conjunta se ejerce en el plazo de la declaración.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-057",
+  "titulo": "Reglamento foral: retenciones del trabajo y tabla de porcentajes (RFB 87 y 88)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoRetencionesTrabajo.lean",
+  "citas": [
+   "[RFB 87]",
+   "[RFB 88]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-056"
+  ],
+  "descripcion": "Importe de las retenciones sobre rendimientos del trabajo (art. 87) con el procedimiento general de retención y la tabla de porcentajes del art. 88 y sus reglas de aplicación, incluidos los tipos mínimos, los límites por circunstancias personales y familiares y la regularización. Casos: con 20.000 € de retribución y dos hijos la tabla da un tipo inferior al de un soltero con la misma retribución; el tipo de retención nunca es negativo; el cambio de circunstancias personales a mitad de año obliga a recalcular el porcentaje.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-058",
+  "titulo": "Reglamento foral: retenciones por tipo de renta (RFB 89 a 100)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoRetencionesRentas.lean",
+  "citas": [
+   "[RFB 89]",
+   "[RFB 90]",
+   "[RFB 91]",
+   "[RFB 92]",
+   "[RFB 93]",
+   "[RFB 94]",
+   "[RFB 95]",
+   "[RFB 96]",
+   "[RFB 97]",
+   "[RFB 98]",
+   "[RFB 99]",
+   "[RFB 100]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-057"
+  ],
+  "descripcion": "Retenciones del capital mobiliario y sus bases (arts. 89 a 93), de las actividades económicas (art. 94), de las ganancias patrimoniales (arts. 95 a 97), de los premios (art. 98), de los arrendamientos y subarrendamientos (art. 99) y de otras rentas (art. 100), con los porcentajes que fija cada artículo. Casos: el dividendo de 1.000 € soporta la retención del art. 89 y el rendimiento neto declarado es 1.000 €; el arrendamiento de 12.000 € soporta la retención del art. 99 sobre el importe íntegro; la ganancia de la venta de un inmueble con retención del 5 % se declara por su importe completo sin restar la retención.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-059",
+  "titulo": "Reglamento foral: ingresos a cuenta y obligaciones del retenedor (RFB 101 a 108)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoIngresosACuenta.lean",
+  "citas": [
+   "[RFB 101]",
+   "[RFB 102]",
+   "[RFB 103]",
+   "[RFB 104]",
+   "[RFB 105]",
+   "[RFB 106]",
+   "[RFB 107]",
+   "[RFB 108]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-057"
+  ],
+  "descripcion": "Ingresos a cuenta sobre retribuciones en especie del trabajo (art. 101), del capital mobiliario (art. 102), de actividades económicas (art. 103), de premios (art. 104) y de otras rentas (art. 105); obligaciones formales del retenedor (art. 106), comunicación de datos del perceptor (art. 107) y procedimiento especial de determinación de retenciones (art. 108). Casos: la retribución en especie del 20 % obliga al ingreso a cuenta aunque no haya retención dineraria; el perceptor puede pedir la comunicación de datos a su pagador; el ingreso a cuenta se declara como pago a cuenta en la autoliquidación.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-060",
+  "titulo": "Reglamento foral: pagos fraccionados y obligaciones formales (RFB 109 a 119)",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/ReglamentoPagosFraccionados.lean",
+  "citas": [
+   "[RFB 109]",
+   "[RFB 110]",
+   "[RFB 111]",
+   "[RFB 112]",
+   "[RFB 113]",
+   "[RFB 113 bis]",
+   "[RFB 114]",
+   "[RFB 115]",
+   "[RFB 116]",
+   "[RFB 117]",
+   "[RFB 118]",
+   "[RFB 119]"
+  ],
+  "fuente": "https://www.bizkaia.eus/documents/880307/23669548/ca_47_2014.pdf/7c06112a-6ded-4890-51cd-1eab97fc7ab5?t=1741872100931",
+  "depende_de": [
+   "f2-039"
+  ],
+  "descripcion": "Obligados al pago fraccionado (art. 109), importe con carácter general (art. 110), declaración e ingreso (art. 111), entidades en atribución (art. 112), obligaciones formales en general (art. 113), sistema garante de trazabilidad del art. 113 bis, obligaciones de quienes ejercen actividades (art. 114) y de los acogidos a la modalidad normal (art. 115), otros obligados (art. 116), otras obligaciones de información (art. 117), obligaciones de las entidades en atribución (art. 118) y de los titulares de bienes (art. 119). Casos: el pago fraccionado se presenta aunque el resultado anual sea a devolver; quien solo tiene rentas del trabajo no presenta pago fraccionado; el libro registro del art. 114 se lleva en la sede electrónica.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-061",
+  "titulo": "Modelo 100 de Bizkaia: bloques de rentas y bases",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/Modelo100Rentas.lean",
+  "citas": [
+   "[NFB 102]",
+   "[RFB 73]"
+  ],
+  "fuente": "https://www.bizkaia.eus/fitxategiak/05/ogasuna/ereduak/Argitaratu/10015EurCasInst.PDF",
+  "depende_de": [
+   "f2-001",
+   "f2-023"
+  ],
+  "descripcion": "Formalizar el mapa del modelo 100 de Bizkaia para los bloques de rentas: trabajo, capital inmobiliario, capital mobiliario (ahorro y general), actividades económicas y ganancias y pérdidas patrimoniales, con las hojas y anexos oficiales (hojas 5, 9, 10, 11 y 12 y anexo de transmisiones). Como Bizkaia no publica un diccionario de casillas, el modelo se construye por bloques con el importe del bloque y la comprobación de que la suma de bloques coincide con la base imponible. Casos: la suma de rendimientos del trabajo de la hoja A es igual a la casilla de total del bloque; el anexo de transmisiones cuadra con el bloque de ganancias del ahorro; el bloque de actividades cuadra con las hojas 9 a 12.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-062",
+  "titulo": "Modelo 100 de Bizkaia: bloques de deducciones y resultado",
+  "fichero": "LeyEspanola/Territorial/IRPFBizkaia/Modelo100Deducciones.lean",
+  "citas": [
+   "[NFB 78]",
+   "[NFB 87]",
+   "[NFB 95]"
+  ],
+  "fuente": "https://www.bizkaia.eus/fitxategiak/05/ogasuna/ereduak/Argitaratu/10015EurCasInst.PDF",
+  "depende_de": [
+   "f2-030",
+   "f2-061"
+  ],
+  "descripcion": "Mapa del modelo 100 para mínimo personal y familiar, cuota íntegra (escala general, escala del ahorro y minoración), deducciones familiares y personales, deducción por vivienda habitual con el anexo de casillas 900 a 962 del impreso, cuota líquida, pagos a cuenta, cuota diferencial y resultado (ingreso o devolución). Casos: la cuota líquida del modelo coincide con la calculada por `CuotaLiquida`; la deducción del anexo de vivienda no supera 1.530 € ni 1.955 € para menores de 36 años; si las retenciones superan la cuota líquida el resultado es a devolver.",
+  "tamano": "M"
+ },
+ {
+  "id": "f2-063",
+  "titulo": "Conectar los parámetros de Bizkaia con `RegimenesForales`",
+  "fichero": "LeyEspanola/Territorial/RegimenesForales.lean",
+  "citas": [
+   "[CEPV 6.Uno]",
+   "[CEPV 14.Uno]"
+  ],
+  "fuente": "https://www.bizkaia.eus/es/normativa-tributaria/normativa-vigente/irpf",
+  "depende_de": [
+   "f2-001"
+  ],
+  "descripcion": "Sustituir el `none` de `ParametrosForales.irpf` para Bizkaia por la escala y el mínimo de `ParametrosIRPFBizkaia`, y actualizar la lista de simplificaciones del módulo, que hoy dice que las escalas forales del IRPF son parámetros abiertos. OJO: es un fichero compartido con las otras unidades forales (Álava, Gipuzkoa y Navarra); coordinarlo antes de tocarlo. Casos: `(parametrosDe {} .bizkaia).irpf` deja de ser `none`; `aplicarEscala` sobre esa escala da 7.514 € para 30.000 €; los tres territorios del Concierto siguen compartiendo los parámetros del IS.",
+  "tamano": "S"
+ }
+]

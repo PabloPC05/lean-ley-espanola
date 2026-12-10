@@ -1,0 +1,469 @@
+[
+  {
+    "id": "r1-001",
+    "titulo": "Becas y premios: requisitos de la convocatoria y cuantías exentas (arts. 2 y 3)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFExenciones.lean",
+    "nota_fichero": "nuevo, sección 1",
+    "citas": [
+      "RIRPF 2.1",
+      "RIRPF 2.1.a",
+      "RIRPF 2.1.b",
+      "RIRPF 2.1.c",
+      "RIRPF 2.2.1.º",
+      "RIRPF 2.2.2.º",
+      "RIRPF 2.2.3.º",
+      "RIRPF 3.1",
+      "RIRPF 3.2.1.º",
+      "RIRPF 3.2.2.º",
+      "RIRPF 3.2.3.º",
+      "RIRPF 3.2.3.a",
+      "RIRPF 3.2.3.b",
+      "RIRPF 3.2.3.c",
+      "RIRPF 3.2.4.º",
+      "RIRPF 3.2.4.a",
+      "RIRPF 3.2.4.b",
+      "RIRPF 3.3"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a2",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a3"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.Tipos",
+      "LeyEspanola.IRPF.Exenciones"
+    ],
+    "orden": 1,
+    "descripcion": "Importe exento de una beca por clase: estudios reglados 6.000 € más matrícula y seguro; máster o equivalente 18.000 €; estudios en el extranjero 21.000 €; doctorado 21.000 € (24.600 € en el extranjero); becas de investigación, la dotación íntegra del programa (2.2.2.º) y sus ayudas complementarias (2.2.3.º). Prorrateo por días si la beca dura menos del año natural. Requisitos de la convocatoria como predicados: colectividades genéricas (2.1.a), publicación en BOE o boletín autonómico y periódico o web (2.1.b) y concurrencia competitiva (2.1.c); becas de entidades del título II de la Ley 49/2002 y de fundaciones bancarias del título II de la Ley 26/2013; exclusión de las ayudas a trabajadores, cónyuges o parientes hasta tercer grado. Premios: condición de premio (3.1), que el concedente no explote la obra (3.2.1.º), obra ya ejecutada (3.2.2.º), requisitos de la convocatoria (3.2.3.º y sus letras a-c) y declaración previa de la Administración (3.2.4.º, con las letras a-b sobre quién la solicita); efecto del 3.3 sobre el concedente.\nCasos para `decide`: beca reglada de 9.000 → 6.000 exentos y 3.000 sujetos; beca de máster con transporte y alojamiento de 20.000 → 18.000; estudios en el extranjero de 22.000 → 21.000; doctorado en el extranjero de 25.000 → 24.600; beca de cuatro meses con dotación anual de 6.000 → 2.000; convocatoria sin concurrencia competitiva → 0; beca de una entidad del título II cuyo anuncio no se publicó en el BOE → 0; ayuda a la hija de un empleado de la entidad concedente → 0; premio sin declaración previa → no exento.",
+    "tamano": "M"
+  },
+  {
+    "id": "r1-002",
+    "titulo": "Ayudas a deportistas de alto nivel y gratificaciones por misiones de paz (arts. 4 y 5)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFExenciones.lean",
+    "nota_fichero": "sección 2",
+    "citas": [
+      "RIRPF 4",
+      "RIRPF 4.a",
+      "RIRPF 4.b",
+      "RIRPF 5",
+      "RIRPF 5.a",
+      "RIRPF 5.b"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a4",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a5"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "tras": [
+      "r1-001"
+    ],
+    "orden": 2,
+    "descripcion": "Art. 4: exención con el límite de 60.100 € anuales de las ayudas de formación y tecnificación deportiva, con los requisitos 4.a (condición de deportista de alto nivel reconocida conforme al RD 1467/1997, que se recibe como dato) y 4.b (financiación por el CSD, la Asociación de Deportes Olímpicos, el COE o el CPE). Art. 5: exención íntegra de las cantidades satisfechas por el Estado a los miembros de misiones internacionales de paz o humanitarias por gratificaciones extraordinarias (5.a) y por indemnizaciones o prestaciones por daños personales (5.b).\nCasos para `decide`: ayuda de 70.000 a un deportista de alto nivel financiada por el CSD → 60.100 exentos y 9.900 sujetos; la misma ayuda sin reconocimiento de alto nivel → 0; financiada por un club privado → 0; gratificación de 3.000 por una misión de paz → exenta íntegra; 5.000 de indemnización por daños personales sufridos en la misión → exentos; indemnización por daños abonada por una ONG y no por el Estado → fuera del art. 5.",
+    "tamano": "S"
+  },
+  {
+    "id": "r1-003",
+    "titulo": "Trabajos realizados en el extranjero: requisitos, reparto por días e incompatibilidad (art. 6)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFExenciones.lean",
+    "nota_fichero": "sección 3",
+    "citas": [
+      "RIRPF 6.1.1.º",
+      "RIRPF 6.1.2.º",
+      "RIRPF 6.2",
+      "RIRPF 6.3"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a6"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.Exenciones",
+      "LeyEspanola.IRPF.ReglamentoIRPF"
+    ],
+    "tras": [
+      "r1-002"
+    ],
+    "orden": 3,
+    "descripcion": "Completar el tope de 60.100 € que hoy vive suelto en `Exenciones.lean` (allí se supone hecho el reparto) con las tres piezas que faltan: 6.1.1.º (trabajos para una entidad no residente o un establecimiento permanente en el extranjero, con la regla del servicio intragrupo del art. 16.5 del texto refundido del IS), 6.1.2.º (impuesto de naturaleza idéntica o análoga y país no calificado como paraíso fiscal, con la presunción por convenio con cláusula de intercambio de información), 6.2 (el reparto proporcional: retribuciones específicas de los días en el extranjero más la parte no específica por días sobre el total del año) y 6.3 (incompatibilidad con el régimen de excesos del 9.A.3.b, con opción del contribuyente).\nCasos para `decide`: 120.000 € anuales, 100 días de 365 en el extranjero y sin retribuciones específicas → rendimiento computable 32.877 € y exención 32.877 €; los mismos 100 días con 45.000 € de retribuciones específicas → 45.000 + 32.877, con la exención limitada a 60.100; país sin convenio y sin impuesto análogo → 0; entidad destinataria vinculada que no presta un servicio intragrupo → 0; contribuyente que opta por el 9.A.3.b → 0 por el art. 6.",
+    "tamano": "M"
+  },
+  {
+    "id": "r1-004",
+    "titulo": "Imputación temporal: remisión al IS e invariante de cómputo (art. 7.1 y 7.4)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFImputacion.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 7.1",
+      "RIRPF 7.4"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a7"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.Tipos",
+      "LeyEspanola.IRPF.ImputacionTemporal",
+      "LeyEspanola.IRPF.ReglamentoIRPF"
+    ],
+    "orden": 4,
+    "descripcion": "7.1: el criterio de imputación de las rentas de actividades económicas es el del texto refundido del IS y sus normas de desarrollo (se recibe como tabla de reglas, sin reproducir el IS), con la salvedad de los apartados 3 y 4 del art. 14 de la Ley. 7.4: invariante de que un cambio de criterio o de método no deja ningún ingreso o gasto sin computar ni lo imputa dos veces, comprobable sobre la suma de todos los ejercicios.\nCasos para `decide`: cambio de criterio en el segundo año que dejaría un gasto de 4.000 € sin computar → el predicado devuelve `false`; el cambio que solo lo desplaza de ejercicio → `true`; cambio de método con un ingreso de 12.000 € ya imputado en el año anterior → `false`; comprobación de que la suma de los tres ejercicios coincide con la del criterio anterior.\nNota: el 7.3 (anticipo de derechos de autor) lo tiene c1-004 en `AnticipoDerechosAutor.lean`; aquí no se duplica.",
+    "tamano": "S"
+  },
+  {
+    "id": "r1-005",
+    "titulo": "Valores o participaciones homogéneos (art. 8)",
+    "fichero": "LeyEspanola/IRPF/ValoresHomogeneos.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 8"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a8"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.Tipos",
+      "LeyEspanola.IRPF.GananciasPatrimoniales"
+    ],
+    "orden": 5,
+    "descripcion": "Definición ejecutable de valores homogéneos: los de un mismo emisor que forman parte de una misma operación financiera o responden a una unidad de propósito, incluida la obtención sistemática de títulos con un mismo diseño; y, sobre todo, la regla del párrafo segundo: la homogeneidad no se rompe por diferencias de importe unitario, fechas de puesta en circulación, entrega o fijación de precios, ni por los procedimientos de colocación. Es la pieza que necesitan la regla antiaplicación del art. 33.5.f) y g) y el orden de antigüedad del art. 37.2.\nCasos para `decide`: dos compras del mismo valor con importe unitario y fecha distintos → homogéneos; dos valores de la misma operación financiera con emisores distintos → no homogéneos; el mismo valor adquirido por suscripción y por compra en mercado secundario → homogéneos; dos clases de acciones de la misma sociedad con derechos económicos distintos → no homogéneos. Comprobar que el predicado alimenta la antiaplicación: transmitir con pérdida y recomprar 100 de los 300 homogéneos → la pérdida no computa en esa proporción.",
+    "tamano": "S"
+  },
+  {
+    "id": "r1-006",
+    "titulo": "Cita del art. 10 y atribución del incremento por movilidad geográfica (arts. 10 y 11.2)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFGastosTrabajo.lean",
+    "nota_fichero": "nuevo, sección 1",
+    "citas": [
+      "RIRPF 10",
+      "RIRPF 11.1",
+      "RIRPF 11.2"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a10",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a11"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.RendimientosTrabajo",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "orden": 6,
+    "descripcion": "Dos cosas pequeñas y una regla: (a) añadir `[RIRPF 10]` a `gastosLetraD` en `RendimientosTrabajo.lean:1017`, que ya implementa el tope de 500 € de los colegios profesionales y la ausencia de tope para los sindicatos (hoy solo se cita la Ley); (b) formalizar 11.2: cuando en el mismo período coinciden rendimientos del trabajo con derecho al incremento de 2.000 € del art. 19.2.f) párrafo segundo y otros sin él, el incremento se atribuye exclusivamente a los primeros.\nCasos para `decide`: 40.000 € con derecho al incremento y 10.000 € sin derecho → los 2.000 € van íntegros a los 40.000 y 0 a los otros; sin ningún rendimiento con derecho → 0 aunque haya traslado; el total de «otros gastos» del 19.2.f) no cambia al reordenar los rendimientos; con un solo pagador y traslado → 2.000 en el año del cambio y en el siguiente.",
+    "tamano": "S"
+  },
+  {
+    "id": "r1-007",
+    "titulo": "Rendimientos del trabajo notoriamente irregulares y reducción del 30 % fraccionada (art. 12)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFGastosTrabajo.lean",
+    "nota_fichero": "sección 2",
+    "citas": [
+      "RIRPF 12.1",
+      "RIRPF 12.1.a",
+      "RIRPF 12.1.b",
+      "RIRPF 12.1.c",
+      "RIRPF 12.1.d",
+      "RIRPF 12.1.e",
+      "RIRPF 12.1.f",
+      "RIRPF 12.1.g",
+      "RIRPF 12.2",
+      "RIRPF 12.3"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a12"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.RendimientosTrabajo",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "tras": [
+      "r1-006"
+    ],
+    "orden": 7,
+    "descripcion": "Catálogo cerrado de las letras a) a g) del 12.1 como tipo inductivo, y la regla del 12.2: con indemnizaciones por extinción con período de generación superior a dos años percibidas de forma fraccionada, la reducción del 30 % solo procede si el cociente entre los años de generación (computados de fecha a fecha) y el número de períodos impositivos de fraccionamiento es superior a dos. 12.3: alcance de la reducción del art. 18.3 de la Ley sobre las prestaciones que enumera.\nCasos para `decide`: indemnización con 4 años de generación percibida en 2 períodos → cociente 2 → no supera 2 → sin reducción; 5 años en 2 períodos → 2,5 → reducción; 5 años en 3 períodos → 1,67 → sin reducción; 12.1.a: cantidad por traslado que excede en 1.500 € del art. 9 → irregular, y dentro del art. 9 → no; 12.1.f: cantidad por resolución de mutuo acuerdo → irregular; 12.1.g: premio literario no exento → irregular; 12.1.d: prestación por fallecimiento que excede del límite del 7.r) → irregular por el exceso.",
+    "tamano": "M"
+  },
+  {
+    "id": "r1-008",
+    "titulo": "Rentas notoriamente irregulares del capital inmobiliario y del capital mobiliario (arts. 15 y 21)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFRentasIrregulares.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 15",
+      "RIRPF 15.a",
+      "RIRPF 15.b",
+      "RIRPF 15.c",
+      "RIRPF 21",
+      "RIRPF 21.a",
+      "RIRPF 21.b",
+      "RIRPF 21.c"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a15",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a21",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a25"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "orden": 8,
+    "descripcion": "Dos catálogos cerrados y su condición de imputación en un único período impositivo: 15.a-c (traspaso o cesión del contrato de arrendamiento de locales de negocio, indemnizaciones por daños o desperfectos en el inmueble y derechos de uso o disfrute de carácter vitalicio) y 21.a-c (traspaso o cesión del contrato de arrendamiento sin la limitación a locales, indemnizaciones del arrendatario por desperfectos y derechos vitalicios). `CapitalInmobiliario.lean` formaliza hoy [LIRPF 23.3] y [LIRPF 26.2] sin la calificación reglamentaria.\nCasos para `decide`: traspaso de un local de negocio → irregular (15.a); traspaso de una vivienda arrendada → no por el 15, sí por el 21.a si el rendimiento es del capital mobiliario; indemnización del arrendatario por desperfectos → irregular por el 15.b y por el 21.b; constitución de un derecho de uso vitalicio → irregular por el 15.c y por el 21.c; el mismo importe imputado en dos períodos impositivos → el catálogo no se aplica.\nNota: el art. 25 (irregulares de actividades económicas) lo tiene c3-007 en `ReglamentoActividadesEconomicas.lean`; aquí no se duplica.",
+    "tamano": "M"
+  },
+  {
+    "id": "r1-009",
+    "titulo": "Seguros: disposición parcial, rentabilidad de las rentas diferidas y requisitos de las rentas (arts. 17, 18.1 y 19)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFSeguros.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 17",
+      "RIRPF 18.1",
+      "RIRPF 18.2",
+      "RIRPF 19",
+      "RIRPF 19.1.º",
+      "RIRPF 19.2.º"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a17",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a18",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a19"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.CapitalMobiliario",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "orden": 9,
+    "descripcion": "17: en la disposición parcial de un contrato de seguro, la cantidad recuperada corresponde a las primas satisfechas en primer lugar, de modo que solo el exceso sobre ellas es rendimiento del capital mobiliario. 18.1: la rentabilidad obtenida hasta la constitución de las rentas diferidas es la diferencia entre el valor actual financiero-actuarial de la renta que se constituye y las primas satisfechas (hoy se recibe como dato); 18.2 ya está implementado en `CapitalMobiliario.lean:1004` — bautizarlo con la cita `[RIRPF 18.2]`. 19: para aplicar el régimen de las rentas percibidas en forma de renta hacen falta las contingencias del art. 8.6 del Reglamento de planes y fondos de pensiones (19.1.º) y que no haya movilización de provisiones (19.2.º).\nCasos para `decide`: primas de 10.000 y rescate parcial de 4.000 → rendimiento 0; rescate de 12.000 → rendimiento 2.000; valor actual financiero-actuarial de 50.000 con 40.000 de primas → rentabilidad 10.000, repartida en 10 cuotas anuales de 1.000 (18.2) o entre la duración de la renta si es temporal; contrato cuyas contingencias no son las del art. 8.6 → no se aplica el régimen del 25.3.a).4.º; contrato con movilización de provisiones → tampoco.",
+    "tamano": "M"
+  },
+  {
+    "id": "r1-010",
+    "titulo": "Gastos del capital: límite del 13.a) y gastos del art. 25.4 (arts. 13.a y 20)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFGastosCapital.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 13.a",
+      "RIRPF 20"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a13",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a20"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.ArrendamientoDetallado",
+      "LeyEspanola.IRPF.CapitalMobiliario"
+    ],
+    "orden": 10,
+    "descripcion": "13.a): los intereses de capitales ajenos y los gastos de reparación y conservación tienen como límite, para cada bien o derecho, la cuantía de los rendimientos íntegros, y el exceso se deduce en los cuatro años siguientes sin que, junto con los del año, supere los ingresos de cada uno; quedan fuera las cantidades destinadas a ampliación o mejora. 20: los gastos deducibles de los rendimientos del art. 25.4 son los de los arts. 13 y 14, sin aplicar el límite de intereses y reparación y conservación ni, por tanto, el arrastre del 13.a).\nNota: las letras 13.b) a 13.d) ya están formalizadas en `ArrendamientoDetallado.lean` y c2-011 las completa; esta tarea solo añade el 13.a) y el art. 20.\nCasos para `decide`: intereses y reparaciones de 1.000 con 800 de rendimientos íntegros → 800 deducibles y 200 de exceso; al año siguiente, con 500 de ingresos y 100 de gastos del año, el arrastre deducible es 400 (no 500); ampliación de la calefacción por 5.000 → 0 deducible; rendimiento de asistencia técnica de 3.000 con gastos del art. 13 de 300 y 900 de intereses → 1.200 deducibles, sin tope; el mismo supuesto como arrendamiento de vivienda → 1.200 limitado a 3.000, sin exceso.",
+    "tamano": "M"
+  },
+  {
+    "id": "r1-011",
+    "titulo": "Valor de adquisición del elemento transmitido minorado en amortizaciones (art. 40.1)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFGanancias.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 40.1",
+      "RIRPF 40.2"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a40"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.GananciasPatrimoniales",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "orden": 11,
+    "descripcion": "40.1: el valor de adquisición de los elementos patrimoniales transmitidos se minora en el importe de las amortizaciones fiscalmente deducibles, cualquiera que sea el ejercicio en que se hubieran practicado, sin que pueda resultar negativo; se conecta con el valor de adquisición del art. 35.1 de la Ley y con el 40.2 que ya vive en `GananciasPatrimoniales.lean:1782`.\nCasos para `decide`: piso alquilado adquirido por 150.000 con 9.000 de amortizaciones deducibles → 141.000 de valor y ganancia de 20.000 si se transmite por 161.000; sin amortizaciones → 150.000; amortizaciones de 160.000 sobre un valor de 150.000 → 0 (no negativo); elemento afecto transmitido por su valor contable → coincide con el 40.2.",
+    "tamano": "S"
+  },
+  {
+    "id": "r1-012",
+    "titulo": "Rentas en especie: entrega de acciones, gastos de estudio, vales, seguro de enfermedad, transporte y derechos de fundador (arts. 43.1, 44, 45.2.2.º, 46, 46 bis y 47)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFEspecie.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 43.1",
+      "RIRPF 43.1.1.º",
+      "RIRPF 43.1.2.º",
+      "RIRPF 44",
+      "RIRPF 45.2.2.º",
+      "RIRPF 45.2.2.º.a",
+      "RIRPF 45.2.2.º.b",
+      "RIRPF 45.2.2.º.c",
+      "RIRPF 45.2.2.º.d",
+      "RIRPF 45.2.2.º.e",
+      "RIRPF 46",
+      "RIRPF 46 bis",
+      "RIRPF 47"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a43",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a44",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a45",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a46",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a46bis",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a47"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.RentasEnEspecie",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "orden": 12,
+    "descripcion": "Lo que falta en `RentasEnEspecie.lean`: 43.1 (definición y supuestos de la entrega de acciones, incluidas 43.1.1.º y 43.1.2.º para grupos de sociedades), 44 párrafo segundo (los estudios se entienden dispuestos y financiados indirectamente por el empleador cuando los financian empresas que comercializan los productos, si el empleador lo autoriza), 45.2.2.º.a-e (vales numerados, nominativos, con empresa emisora e importe, intransmisibles, sin acumulación ni reembolso, solo para hostelería, con relación de entregados), 46 (requisitos del seguro de enfermedad por persona cubierta), 46 bis.1.1.º y 1.3.º-1.6.º (tarjetas de transporte: uso exclusivo, numeración, intransmisibilidad, no reembolso y relación) y 47 (valoración mínima de los derechos de fundador: el 35 % del valor equivalente del capital social).\nCasos para `decide`: entrega de acciones por 12.000 € → exenta; 15.000 € → 3.000 € gravados; curso de una empresa proveedora sin autorización del empleador → retribución en especie (44); vale de comida reembolsable en efectivo → no exento (45.2.2.º.c); vale acumulable de un día a otro → no exento (45.2.2.º.b); dos personas cubiertas por el seguro de enfermedad con 600 € cada una → 500 exentos y 100 gravados por persona (46); tarjeta de transporte de 150 €/mes → 136,36 exentos y 13,64 gravados (46 bis); derechos de fundador del 10 % de los beneficios con capital equivalente de 100.000 € → valoración mínima 35.000 € (47).",
+    "tamano": "M"
+  },
+  {
+    "id": "r1-013",
+    "titulo": "Planes de previsión asegurados y excesos de aportaciones a sistemas de previsión social (arts. 49 y 51)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFPrevisionSocial.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 49.1",
+      "RIRPF 49.2",
+      "RIRPF 49.3",
+      "RIRPF 51"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a49",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a51"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.BaseImponibleYLiquidable",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "orden": 13,
+    "descripcion": "49.1: definición del plan de previsión asegurado (seguro de vida con los requisitos del art. 51.3 de la Ley, tomador, asegurado y beneficiario coincidentes, y aportaciones con el límite del 51.4); 49.2: la disposición anticipada solo procede en los supuestos tasados y, en su defecto, el derecho se valora por la provisión matemática sin penalizaciones ni gastos, o por el valor de mercado de los activos asignados si hay inversiones afectas; 49.3: movilización de la provisión a otro PPA o a un plan de pensiones, con los plazos de dos y cinco días hábiles. 51: excesos de aportaciones no reducibles —solicitud en la declaración del ejercicio, imputación en los cinco ejercicios siguientes respetando el límite conjunto del art. 52.1 de la Ley y orden de antigüedad cuando concurren ejercicios.\nCasos para `decide`: PPA rescatado fuera de los supuestos del 49.2 → tributa como rendimiento del capital mobiliario; movilización de 8.000 € de provisión a otro PPA → sin tributación; aportación de 5.000 € no reducible por insuficiencia de base → 5.000 imputables en los cinco ejercicios siguientes; excesos de 2024 (3.000) y 2025 (2.000) con base disponible de 4.000 → se aplica primero el de 2024; sin solicitud en la declaración → no hay imputación diferida.",
+    "tamano": "M"
+  },
+  {
+    "id": "r1-014",
+    "titulo": "Incremento del mínimo por descendientes en la adopción y el cambio de acogimiento (art. 53)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFMinimos.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 53.1",
+      "RIRPF 53.2"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a53"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.Minimos",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "orden": 14,
+    "descripcion": "53.1: cuando se adopta a un menor que estaba en acogimiento, o cambia la situación del acogimiento, el incremento de 2.800 € del art. 58.2 de la Ley se practica en los períodos impositivos restantes hasta agotar el plazo máximo que fija ese artículo, sin reiniciar el cómputo. 53.2: se asimilan a los descendientes las personas vinculadas por tutela o acogimiento en los términos de la legislación civil y, fuera de esos casos, quienes tengan la guarda y custodia por resolución judicial (hoy solo consta la primera parte en `Minimos.lean:795`).\nCasos para `decide`: menor en acogimiento permanente desde 2021 y adoptado en julio de 2025 → 2.800 € en 2025 y en los ejercicios que resten hasta agotar el plazo del art. 58.2, sin empezar de nuevo; cambio de acogimiento simple a permanente en 2025 → mismo efecto; guarda y custodia por sentencia de un sobrino → se asimila a descendiente y suma 2.400 € por ser el primero; menor acogido sin resolución judicial ni acogimiento formal → no se asimila.",
+    "tamano": "S"
+  },
+  {
+    "id": "r1-015",
+    "titulo": "Rentas efectivamente realizadas en Ceuta y Melilla y pérdida del derecho a deducir (arts. 58 y 59)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFDeducciones.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 58.1",
+      "RIRPF 58.1.a",
+      "RIRPF 58.1.b",
+      "RIRPF 58.1.c",
+      "RIRPF 58.1.d",
+      "RIRPF 58.2",
+      "RIRPF 58.2.a",
+      "RIRPF 58.2.b",
+      "RIRPF 58.2.c",
+      "RIRPF 58.2.d",
+      "RIRPF 59.1",
+      "RIRPF 59.2.a",
+      "RIRPF 59.2.b",
+      "RIRPF 59.2.c"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a58",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a59"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.Deducciones",
+      "LeyEspanola.IRPF.CuotaYEscalas",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "orden": 15,
+    "descripcion": "58.1: qué rentas se entienden realizadas efectivamente en Ceuta o Melilla —prestaciones por desempleo y las que sustituyen a retribuciones (a), actividades económicas con establecimiento permanente y operaciones efectivamente realizadas allí (b), reglas de las actividades pesqueras y marítimas (c) y capital mobiliario del arrendamiento de bienes muebles, negocios o minas (d)—; 58.2: la información de beneficios aplicados a reservas y de dividendos con cargo a reservas (a-d). 59: pérdida del derecho a deducir con la adición a la cuota líquida y su reparto según la deducción (59.2.a-c) más los intereses de demora.\nCasos para `decide`: prestación por desempleo percibida residiendo en Melilla → renta con derecho (58.1.a); sociedad con establecimiento permanente en Ceuta que factura el 70 % a la península → solo el 30 % con derecho (58.1.b); alquiler de un local de negocios en Ceuta → con derecho por el 58.1.d; beneficios de 30.000 aplicados a reservas procedentes de rentas con derecho → 30.000 en el 58.2.a; deducción de 1.000 € aplicada en 2020 cuyo requisito se incumple en 2022 → adición de 1.000 € a la cuota líquida de 2022 más intereses de demora (59.1 y 59.2.a); la misma pérdida en una deducción autonómica → 59.2.c.",
+    "tamano": "M"
+  },
+  {
+    "id": "r1-016",
+    "titulo": "Deducción por maternidad y por familia numerosa o personas con discapacidad: procedimiento y concurrencia (arts. 60 y 60 bis)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFDeduccionesFamilia.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 60.1",
+      "RIRPF 60.2",
+      "RIRPF 60.3",
+      "RIRPF 60.4",
+      "RIRPF 60.5",
+      "RIRPF 60 bis.1",
+      "RIRPF 60 bis.2",
+      "RIRPF 60 bis.3.a",
+      "RIRPF 60 bis.3.b",
+      "RIRPF 60 bis.3.c",
+      "RIRPF 60 bis.3.d",
+      "RIRPF 60 bis.5.a",
+      "RIRPF 60 bis.5.b",
+      "RIRPF 60 bis.5.c",
+      "RIRPF 60 bis.5.d",
+      "RIRPF 60 bis.6"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a60",
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a60bis"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.Deducciones",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "tras": [
+      "r1-015"
+    ],
+    "orden": 16,
+    "descripcion": "60.1-60.4: derecho mes a mes de la deducción por maternidad (alta en la Seguridad Social, adopción y acogimiento, y concurrencia de varios contribuyentes con derecho); 60.5: el abono anticipado —solicitud, tramitación, transferencia, deber de comunicar variaciones y devolución de lo indebido—, cuyo contenido se remite a la orden y al modelo de la AEAT (parámetro declarado, no formalizable). 60 bis.1-2: meses con derecho y límite de las cotizaciones; 60 bis.3.a-d: requisitos del abono anticipado según el tipo de alta (jornada completa, tiempo parcial del 50 %, sistema especial agrario y restantes regímenes); 60 bis.5.a-d: reglas de concurrencia (no prorrateo, cómputo conjunto de meses y cotizaciones, importes percibidos anticipadamente); 60 bis.6: suministro de información por las CCAA y el IMSERSO, como deber de tercero.\nCasos para `decide`: alta durante 4 meses con hijo menor de tres años → 400 € de deducción (60.1-60.2); adopción en marzo → 10 meses con derecho (60.3); dos progenitores con derecho → la deducción no se prorratea y se computan los meses de ambos (60 bis.5.a-b); cotizaciones de 300 € con deducción de 1.200 € → la deducción se limita a 300 € (60 bis.2); solicitante con contrato a tiempo parcial del 40 % → no procede el abono anticipado (60 bis.3.b); abono anticipado de 1.200 € y deducción anual de 1.000 € → 200 € a devolver (60.5.c.3.º).",
+    "tamano": "M"
+  },
+  {
+    "id": "r1-017",
+    "titulo": "Vivienda habitual: las dos redacciones del art. 41 bis.3 aplicables a 2025 y a 2026",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPFViviendaHabitual.lean",
+    "nota_fichero": "nuevo",
+    "citas": [
+      "RIRPF 41 bis.3"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a41bis"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.GananciasPatrimoniales",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "orden": 17,
+    "descripcion": "El texto consolidado (25/11/2026) trae en el 41 bis.3 la redacción que introdujo el art. 3, disposición final tercera, del RDL 26/2026 (BOE-A-2026-20266), «con efectos desde la entrada en vigor de este real decreto-ley»: añade la transmisión por personas mayores de 65 años y por personas en situación de dependencia severa o gran dependencia a la regla de los dos años anteriores. Para el ejercicio 2025 rige la redacción anterior. El módulo debe poder declarar las dos como dos `Criterios`/parámetros y decir cuál aplica a cada ejercicio, y `GananciasPatrimoniales.lean:604` debe citar la que usa.\nCasos para `decide`: transmisión en 2025 de una vivienda que fue habitual hasta 2023 y desocupada en 2024 → exenta por la regla de los dos años y por el 41 bis.3 de 2025; la misma transmisión en 2026 por un contribuyente de 70 años que ya no la ocupaba → exenta por la redacción nueva; separación matrimonial con cónyuge que permanece → el requisito de ocupación se entiende cumplido en él; vivienda que dejó de ser habitual hace tres años → no exenta en ninguna de las dos redacciones.",
+    "tamano": "S"
+  },
+  {
+    "id": "r1-018",
+    "titulo": "Tabla de amortización simplificada como parámetro explícito y cita del art. 30.1.ª",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPF.lean",
+    "nota_fichero": "edición, sección del art. 30",
+    "citas": [
+      "RIRPF 30.1.ª",
+      "RIRPF 30.2.ª"
+    ],
+    "fuente": [
+      "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a30"
+    ],
+    "depende_de": [
+      "LeyEspanola.IRPF.ReglamentoIRPF",
+      "LeyEspanola.IRPF.ArrendamientoDetallado",
+      "LeyEspanola.IRPF.LiquidacionAutonomo"
+    ],
+    "orden": 18,
+    "descripcion": "Hoy el 30.1.ª está citado dieciséis veces como «no formalizado en parte»: la tabla de amortización simplificada se recibe como dato suelto (`vidaUtil`, `coeficiente`) y cada módulo la rellena a mano. Formalizar la tabla como una estructura explícita (`GrupoAmortizacion` con grupo, coeficiente máximo y período máximo) y una función `amortizacionSimplificada`, de modo que el coeficiente aplicado nunca supere el de la tabla y la vida útil elegida esté entre el período máximo y su mitad; el contenido de la tabla se recibe como parámetro (la aprueba el Ministro), pero la regla de aplicación es ejecutable.\nCasos para `decide`: mobiliario del grupo 2.º (10 % y 10 años) adquirido por 10.000 → 1.000 al año; coeficiente declarado del 15 % → se limita al 10 %; vida útil de 4 años con período máximo de 10 → admitida; vida útil de 3 años → por debajo de la mitad del período máximo, rechazada; comprobar que los defs de `ArrendamientoDetallado` y `LiquidacionAutonomo` que usan el 5 % y el tope de 2.000 € dan el mismo importe a través de la función nueva.",
+    "tamano": "S"
+  }
+]

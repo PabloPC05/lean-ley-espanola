@@ -1,0 +1,96 @@
+[
+  {
+    "id": "l2-001",
+    "titulo": "Art. 18.2: cablear el cobro fraccionado en el cómputo del período de generación",
+    "fichero": "LeyEspanola/IRPF/RendimientosTrabajo.lean",
+    "citas": [
+      "LIRPF 18.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a18",
+    "depende_de": [],
+    "descripcion": "El párrafo 2.º del art. 18.2 dice: «En caso de que estos rendimientos se cobren de forma fraccionada, el cómputo del período de generación deberá tener en cuenta el número de años de fraccionamiento, en los términos que reglamentariamente se establezcan». Hoy existe `cocienteDeFraccionamientoSuperaDos` (RendimientosTrabajo.lean:880) con tres ejemplos, pero no lo usa nadie: `RendimientoIrregular` (l. 619-646) no tiene campo de fraccionamiento y `tienePeriodoDeGeneracionLargo` (l. 658) solo mira `aniosDeGeneracion`. Añadir el campo `periodosDeFraccionamiento : Nat := 0` y hacer que el período de generación largo se decida con el cociente cuando haya fraccionamiento, sin tocar la regla de los cinco períodos ni el límite de 300.000. Casos a probar con decide: (a) 7 años de generación cobrados en 3 plazos → la reducción procede; (b) 6 años en 3 plazos → cociente 2, no supera dos años → no procede; (c) indemnización con 20 años de servicio cobrada en 8 anualidades → 20/8 = 2,5 > 2 → procede; (d) la misma indemnización en 12 anualidades → 20/12 < 2 → no procede; (e) sin fraccionamiento el resultado no cambia respecto de hoy (no regresión sobre los veinte `example` existentes del módulo).",
+    "tamano": "S"
+  },
+  {
+    "id": "l2-002",
+    "titulo": "Art. 18: llevar las reducciones del 30 % de 18.2 y 18.3 al flujo de liquidación",
+    "fichero": "LeyEspanola/IRPF/Liquidacion.lean",
+    "citas": [
+      "LIRPF 18.1",
+      "LIRPF 18.2",
+      "LIRPF 18.3",
+      "LIRPF 18.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a18",
+    "depende_de": [
+      "l2-001"
+    ],
+    "descripcion": "Las reducciones del art. 18 están formalizadas con teoremas (`reduccion18_2`, `RendimientosTrabajo.lean:711`; `reduccion18_3`, l. 914) y no llegan a ninguna declaración: `Liquidacion.Datos` (l. 170-186) solo tiene `trabajoIntegro` y `trabajoGastos`, y `rendimientoTrabajo` (l. 307) resta el art. 20 sobre el neto sin pasar por el art. 18. Añadir a `Datos` los campos `trabajoIrregular : Option RendimientosTrabajo.RendimientoIrregular` y `trabajoPrestacionEnCapital : Option RendimientosTrabajo.PrestacionEnCapital`, y aplicar en `rendimientoTrabajo` la secuencia del texto: íntegro − reducción del 18.2/18.3 = íntegro computable; − gastos del 19.2 = neto; − art. 20 = neto reducido. Criterio: la reducción del art. 18 minora el rendimiento íntegro antes de los gastos, no el neto (art. 18.1, «los rendimientos íntegros se computarán en su totalidad, salvo…»). La emisión en la casilla [0011] NO es de esta tarea: corresponde a `c1-009` (otro agente), que debe consumir los campos nuevos. Casos a probar con decide: (a) íntegro 120.000 con 6 años de generación y sin gastos → reducción 36.000 y neto reducido 84.000; (b) los mismos 120.000 con 2 años → 0; (c) prestación de plan de pensiones de 100.000 en forma de capital con 3 años desde la primera aportación → 30.000; (d) la misma prestación percibida en forma de renta → 0 y el art. 20 no se altera; (e) la reducción no puede hacer negativo el íntegro computable.",
+    "tamano": "M"
+  },
+  {
+    "id": "l2-003",
+    "titulo": "Art. 23.3: aplicar la reducción del 30 % por irregularidad en la liquidación inmobiliaria",
+    "fichero": "LeyEspanola/IRPF/Liquidacion.lean",
+    "citas": [
+      "LIRPF 23.3"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a23",
+    "depende_de": [],
+    "descripcion": "`CapitalInmobiliario.reduccionPorIrregularidad` (l. 1101) está completa, con tope de 300.000 euros y teorema de acotación, y no se usa: `Liquidacion.rendimientoInmobiliario` (l. 326) es `rendimientoInmobiliarioNeto - reduccionInmobiliaria`, sin el art. 23.3. Añadir a `Datos` los datos de irregularidad del inmobiliario (años de generación, notoriedad, imputación en un único período), aplicar la reducción sobre el neto positivo del art. 23.1 respetando el orden que el módulo ya declara en su `Criterios` (`CapitalInmobiliario.lean:208-217`) y dejar el saldo disponible para la casilla [0151]. La emisión de [0151] corresponde a `c2-021` (otro agente): coordinarse para que lea el saldo nuevo y no un campo propio. Casos a probar con decide: (a) alquiler de local con 5 años de rentas atrasadas y neto 100.000 → reducción 30.000; (b) neto 500.000 → 90.000 (tope); (c) con 2 años exactos → 0; (d) imputado en dos períodos → 0; (e) neto negativo → 0 y sin efecto sobre el art. 23.2.",
+    "tamano": "S"
+  },
+  {
+    "id": "l2-004",
+    "titulo": "Art. 26.2: aplicar la reducción del 30 % de los rendimientos del art. 25.4 en la liquidación del capital mobiliario",
+    "fichero": "LeyEspanola/IRPF/Liquidacion.lean",
+    "citas": [
+      "LIRPF 26.2",
+      "LIRPF 25.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a26",
+    "depende_de": [],
+    "descripcion": "`CapitalMobiliario.RendimientoReducible` (l. 1529-1561) formaliza el art. 26.2 con sus tres requisitos y el tope de 300.000 euros, y no se aplica en ningún sitio: el flujo usa `importeGastosDeducibles` y `rendimientoNeto` (l. 1479-1490) sin pasar por él, y la proyección no lo refleja. Integrar la reducción en el rendimiento del capital mobiliario que va a la base del ahorro, separando la parte del neto que procede del art. 25.4 (solo esa se reduce). No tocar la casilla [0039] (es la reducción de la DT 4.ª, `c1-012`) ni la proyección de casillas (es `c1-016`). Casos a probar con decide: (a) 100.000 de un curso impartido con 3 años de generación → reducción 30.000; (b) los mismos 100.000 con 2 años → 0; (c) 100.000 de un dividendo → 0 aunque tenga 3 años de generación, porque no es del art. 25.4; (d) 400.000 del art. 25.4 → 90.000 (tope); (e) rendimiento del art. 25.4 negativo → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "l2-005",
+    "titulo": "Art. 23.2.b).1.º (redacción de 2025): prorrateo entre varios arrendatarios de 18 a 35 años",
+    "fichero": "LeyEspanola/IRPF/CapitalInmobiliario.lean",
+    "citas": [
+      "LIRPF 23.2",
+      "LIRPF 23.2.b).1.º",
+      "LIRPF DT38.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-12203",
+    "depende_de": [],
+    "descripcion": "El párrafo de la letra b).1.º de la redacción de 2025 dice: «Cuando existan varios arrendatarios de una misma vivienda, esta reducción se aplicará sobre la parte del rendimiento neto que proporcionalmente corresponda a los arrendatarios que cumplan los requisitos previstos en esta letra». La redacción de 2026 lo resuelve con `CandidataDeReduccion.proporcional` y el campo `proporcionDelRendimientoDeArrendatariosEntre18y35` (l. 692-694), pero `reduccionDel2025` (l. 919) devuelve solo puntos básicos y `reduccionDeUnaRedaccionAnterior` (l. 837) aplica el porcentaje al neto entero. Cambiar la rama de 2025 para que calcule el importe como suma de la parte proporcional al 70 % y del resto al 50 %, sin alterar la rama de 2021. Esta tarea supone corregida la condición de la letra b).1.º en `c2-003` (otro agente); si `c2-003` no está hecha, la proporción se aplica a la condición que haya. Casos a probar con decide: (a) neto 1.000 €, dos arrendatarios de 30 años al 50 % cada uno en zona tensionada → reducción 350 € (70 % de 500) y no 700 €; (b) uno de 30 y otro de 45 años, proporción 50 % → 350 €; (c) proporción del 100 % → 700 € (igual que hoy); (d) proporción del 0 % → 500 € (el 50 % general de la letra d); (e) con `proporcionDelRendimientoDeArrendatariosEntre18y35 := 10000` los `example` existentes no cambian.",
+    "tamano": "S"
+  },
+  {
+    "id": "l2-006",
+    "titulo": "Art. 17.2.a).3.ª, párrafo 2.º: cantidades del art. 8.8 del RDL 1/2002 con el tratamiento de plan de pensiones",
+    "fichero": "LeyEspanola/IRPF/RendimientosTrabajo.lean",
+    "citas": [
+      "LIRPF 17.2.a)",
+      "LIRPF 17.2.a).3.ª"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a17",
+    "depende_de": [],
+    "descripcion": "Falta el segundo párrafo del epígrafe 3.º: «las cantidades percibidas en los supuestos contemplados en el artículo 8.8 del texto refundido de la Ley de Regulación de los Planes y Fondos de Pensiones… tendrán el mismo tratamiento fiscal que las prestaciones de los planes de pensiones». Se formaliza recibiendo como dato si la percepción está en un supuesto del art. 8.8 y, en tal caso, devolviendo la clase `prestacionesDePlanesDePensiones` (l. 221-224), de modo que arrastre las consecuencias que ya dependen de esa clase: `esPrestacionDel172a` (art. 18.2) y `esPrestacionDel172a1o2` (art. 18.3). Casos a probar con decide: (a) cantidad percibida en un supuesto del art. 8.8 → es prestación de plan de pensiones y queda excluida de la reducción del art. 18.2; (b) la misma cantidad no acogida al art. 8.8 conserva la calificación por el hecho que corresponda; (c) percibida en forma de capital con más de dos años desde la primera aportación, entra en la reducción del art. 18.3 solo si procede por la clase 1.ª o 2.ª; (d) `clasesDelArticulo17.length` y el teorema `enumeracion_en_todo_caso` (l. 415) siguen valiendo, con el mismo número de clases si no se añade ninguna.",
+    "tamano": "S"
+  },
+  {
+    "id": "l2-007",
+    "titulo": "scripts/norma.py: medir la cobertura de una norma cuya sigla no es CE",
+    "fichero": "scripts/norma.py",
+    "citas": [
+      "LIRPF 17",
+      "LIRPF 26"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/indice",
+    "depende_de": [],
+    "descripcion": "`scripts/comprobar.sh` no tiene `--ley`: pasa sus argumentos a `norma.py cobertura`. Para la LIRPF el comando devuelve «Error: --rango '17-26' no selecciona ningún apartado de la norma» por dos motivos: (1) `CITA` (l. 217) está fijada a `\\[CE …\\]`, de modo que ninguna cita `[LIRPF 17.1]` cuenta, y `--sigla` solo cambia el texto de los mensajes; además `en_rango` acepta `17` como dígito, así que hoy cualquier `[CE 17]` contaría como cobertura del art. 17 de la LIRPF. (2) `leer()` (l. 106-140) supone que el encabezado del artículo no lleva título, pero el Markdown del BOE escribe `###### Artículo 17. Rendimientos íntegros del trabajo.`, con lo que la clave queda como la cadena con el título y no casa con `--rango` ni con `apartados()`. Corregir ambas cosas: construir el patrón de cita con la sigla efectiva (la de `--sigla`, o el identificador de la norma) y recortar el título del encabezado en `leer()`, sin cambiar el comportamiento por defecto de la Constitución. Casos a probar: `python3 -I scripts/norma.py cobertura --norma fuentes/es/BOE-A-2006-20764.md --sigla LIRPF --rango 17-26` debe informar de 98 apartados (sin contar letras ni números) y listar los no citados; `comprobar.sh LeyEspanola.CE.TituloIII --rango 66-80` debe dar exactamente lo mismo que hoy; una cita `[CE 17]` no debe contar como cobertura del art. 17 de la LIRPF.",
+    "tamano": "S"
+  }
+]

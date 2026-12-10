@@ -1,0 +1,1507 @@
+[
+  {
+    "id": "s3b-001",
+    "titulo": "CAT 633-1: tarifa general del ISD catalán (7 % a 32 %)",
+    "norma": "Decreto Legislativo 1/2024 (libro sexto del Código tributario de Catalunya), art. 633-1",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 633-1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-76",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Escala propia de cinco tramos: hasta 50.000 al 7 %, hasta 150.000 al 11 %, hasta 400.000 al 17 %, hasta 800.000 al 24 % y en adelante al 32 %. Cifras del texto, no de memoria: cuota íntegra 3.500 en 50.000, 14.500 en 150.000, 57.000 en 400.000 y 153.000 en 800.000. Probar con decide: base liquidable 800.000 → cuota 153.000; base 900.000 → 153.000 + 32 % de 100.000 = 185.000; y un caso que la estatal resolvería distinto (base 50.000 → 3.500 con la catalana frente a 4.948,93 con el art. 21.2 LISD (4.685,10 en 47.930,72 más el 12,75 % de 2.069,28)). La escala es un dato legal fijo, no un parámetro anual.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-002",
+    "titulo": "CAT 633-2: tarifa reducida de donaciones entre vivos (5/7/9 %) y requisito de escritura pública",
+    "norma": "Decreto Legislativo 1/2024, art. 633-2",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 633-2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-77",
+    "depende_de": [
+      "s3b-001"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tarifa de tres tramos para donaciones a Grupos I y II: hasta 200.000 al 5 %, hasta 600.000 al 7 % y en adelante al 9 % (cuotas 10.000 y 38.000). El apartado 2 exige escritura pública o sentencia y, si la escritura no es requisito de validez, elevación a público en el plazo de un mes desde la entrega; no se aplica a los negocios del art. 12.e) del RD 1629/1991. Modelar el plazo como dato de la adquisición. Casos: donación de 200.000 en escritura → 10.000 de cuota; la misma donación sin escritura → tarifa general s3b-001; 700.000 en escritura → 38.000 + 9 % de 100.000 = 47.000.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-003",
+    "titulo": "CAT 633-3: coeficientes multiplicadores propios con tramos 500.000/2.000.000/4.000.000",
+    "norma": "Decreto Legislativo 1/2024, art. 633-3",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 633-3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-78",
+    "depende_de": [
+      "s3b-001"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tabla propia: patrimonio preexistente de 0 a 500.000 → Grupos I y II 1,0000, III 1,5882, IV 2,0000; de 500.000,01 a 2.000.000 → 1,1000 / 1,5882 / 2,0000; de 2.000.000,01 a 4.000.000 → 1,1500 / 1,5882 / 2,0000; más de 4.000.000 → 1,2000 / 1,5882 / 2,0000. Es la tabla estatal con los tramos en millones. Casos: patrimonio preexistente 450.000 y Grupo II → 1,0000 (el módulo actual da 1,1000 porque usa el tramo estatal de 402.753,11); 2.500.000 y Grupo II → 1,1500.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-004",
+    "titulo": "CAT 633-4.2.a): bonificación del Grupo I por porcentaje medio ponderado (99 % a 20 %)",
+    "norma": "Decreto Legislativo 1/2024, art. 633-4.2.a)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 633-4.2.a)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-79",
+    "depende_de": [
+      "s3b-001",
+      "s3b-003"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tramos de base imponible con bonificación marginal: 100.000 al 99 %, 100.000 al 97 %, 100.000 al 95 %, 200.000 al 90 %, 250.000 al 80 %, 250.000 al 70 %, 500.000 al 60 %, 500.000 al 50 %, 500.000 al 40 %, 500.000 al 25 % y en adelante al 20 %. El porcentaje aplicable es la media ponderada de los tramos de la base imponible, no el marginal. Casos: base 100.000 con cuota 10.000 → 9.900 €; base 300.000 con cuota 40.000 → 97 % (99·100.000 + 97·100.000 + 95·100.000)/300.000 → 38.800 €. Hoy el módulo le aplica al Grupo I la tabla del Grupo II (discrepancia D4).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-005",
+    "titulo": "CAT 633-4.2.b): bonificación del resto del Grupo II (60 % a 0 %) y regla de redondeo del 633-4.5",
+    "norma": "Decreto Legislativo 1/2024, arts. 633-4.2.b) y 633-4.5",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 633-4.2.b)]",
+      "[CAT 633-4.5]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-79",
+    "depende_de": [
+      "s3b-004"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tramos: 100.000 al 60 %, 100.000 al 55 %, 100.000 al 50 %, 200.000 al 45 %, 250.000 al 40 %, 250.000 al 35 %, 500.000 al 30 %, 500.000 al 25 %, 500.000 al 20 %, 500.000 al 10 % y en adelante al 0 %. El 633-4.5 obliga a truncar el porcentaje medio ponderado a dos decimales con la regla de la milésima (5 o menos se mantiene, más de 5 sube). Casos: base 200.000 con cuota 20.000 → 57,5 % → 11.500 €; base 3.500.000 → el último tramo bonifica al 0 % y el medio ponderado sale 28,92 % según la propia tabla del precepto.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-006",
+    "titulo": "CAT 633-4.1 y 633-4.3: bonificación del cónyuge (99 %) y base imponible teórica en el desmembramiento",
+    "norma": "Decreto Legislativo 1/2024, arts. 633-4.1 y 633-4.3",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 633-4.1]",
+      "[CAT 633-4.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-79",
+    "depende_de": [
+      "s3b-001"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El cónyuge bonifica el 99 % de la cuota tributaria de las adquisiciones mortis causa, incluidas las cantidades de seguros de vida que se acumulan a la porción hereditaria. En caso de desmembramiento del dominio la base imponible de los tramos del apartado 2 es la base imponible teórica, no la del derecho adquirido. Casos: cónyuge con cuota de 30.000 → 300 €; y un usufructo viudal sobre un caudal de 1.000.000 (base teórica 1.000.000) que no debe tratarse como base del derecho (333.333).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-007",
+    "titulo": "CAT 633-4.4 y 633-4.6: opción excluyente entre bonificación y reducciones rogadas",
+    "norma": "Decreto Legislativo 1/2024, arts. 633-4.4 y 633-4.6",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 633-4.4]",
+      "[CAT 633-4.6]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-79",
+    "depende_de": [
+      "s3b-004",
+      "s3b-005"
+    ],
+    "prioridad": "media",
+    "descripcion": "No hay bonificación si el contribuyente de los Grupos I y II opta por las reducciones de las subsecciones tercera a décima (salvo la vivienda habitual, que es aplicable en todo caso), por las de la Ley 19/1995 o por cualquier reducción o exención rogada. La opción se ejerce con la autoliquidación y no se rehabilita si la comprobación tumba la reducción. Casos: hijo que aplica la reducción de empresa del 95 % → bonificación 0; hijo que aplica solo la reducción de vivienda habitual → conserva la bonificación del 633-4.2.b).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-008",
+    "titulo": "CAT 633-4.1 bis: bonificación del 99 % para causante víctima de violencia machista",
+    "norma": "Decreto Legislativo 1/2024, art. 633-4.1 bis (Decreto-ley 5/2025, en vigor desde el 27-6-2025)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 633-4.1 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-79",
+    "depende_de": [
+      "s3b-006"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Los descendientes y ascendientes consanguíneos de una causante víctima de violencia machista bonifican el 99 % de la cuota, incluidas las cantidades de seguros de vida acumuladas. La condición se acredita por los medios de la Ley 5/2008. Modelar la condición como dato booleano de la adquisición y probar los dos lados: con la condición → 99 %; sin ella → tabla del 633-4.2. Ojo al ámbito temporal: rige para devengos desde el 27-6-2025.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-009",
+    "titulo": "CAT 631-3 y 631-4: reducción por discapacidad y reducción para personas mayores (275.000 cada una, incompatibles)",
+    "norma": "Decreto Legislativo 1/2024, arts. 631-3 y 631-4",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 631-3]",
+      "[CAT 631-4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-20",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Discapacidad física, psíquica o sensorial ≥ 33 %: 275.000 € que se suman a la reducción por parentesco. Grupo II con 75 años o más: 275.000 €, incompatibles con la anterior. Casos: hijo de 30 años con discapacidad del 40 % sobre una base de 400.000 → 100.000 (parentesco) + 275.000 (discapacidad) y base liquidable 25.000; hijo de 76 años sin discapacidad sobre 400.000 → 100.000 + 275.000; y el mismo hijo de 76 años con discapacidad → solo una de las dos (elegir la más favorable, ambas son 275.000).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-010",
+    "titulo": "CAT 631-5: reducción por seguros de vida (100 % con límite 25.000)",
+    "norma": "Decreto Legislativo 1/2024, art. 631-5",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 631-5]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-22",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción del 100 % de las cantidades percibidas por beneficiarios de seguros de vida con parentesco de cónyuge, descendiente o ascendiente, con límite de 25.000 € y única por sujeto pasivo. En seguros colectivos cuenta el parentesco entre asegurado y beneficiario. Casos: seguro de 20.000 a un hijo → reduce 20.000; seguro de 40.000 → reduce 25.000 y tributa 15.000; hermano beneficiario → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-011",
+    "titulo": "CAT 631-6 a 631-9: reducción del 95 % por empresa individual y negocio profesional",
+    "norma": "Decreto Legislativo 1/2024, arts. 631-6 a 631-9",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 631-6]",
+      "[CAT 631-7]",
+      "[CAT 631-8]",
+      "[CAT 631-9]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-23",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción del 95 % del valor neto de la empresa individual o negocio profesional, con los requisitos de los arts. 631-7 a 631-9 (actividad económica, no gestión de patrimonio, permanencia y, en su caso, consolidación del pleno dominio). Leer los cuatro artículos antes de transcribir: los requisitos de permanencia y de rentas son condición del disfrute. Casos: empresa de 500.000 con los requisitos → reduce 475.000; la misma empresa si el causante no ejerce la actividad → 0. Guardar los requisitos como campos de la adquisición, no como constantes.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-012",
+    "titulo": "CAT 631-10 a 631-14: reducción por participaciones en entidades (95 %, 97 % en sociedades laborales)",
+    "norma": "Decreto Legislativo 1/2024, arts. 631-10 a 631-14",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 631-10]",
+      "[CAT 631-11]",
+      "[CAT 631-12]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-27",
+    "depende_de": [
+      "s3b-011"
+    ],
+    "prioridad": "media",
+    "descripcion": "95 % del valor de las participaciones (97 % en sociedades laborales), con dos requisitos que el texto fija con cifra: participación del causante de al menos el 5 % individual o el 20 % con el grupo de parentesco, y remuneración por funciones de dirección de al menos el 50 % de los rendimientos del trabajo y de actividades económicas. No se aplica a instituciones de inversión colectiva. Casos: participaciones de 1.000.000 con el 30 % del capital → 950.000 de reducción; con el 4 % del capital → 0; sociedad laboral de 1.000.000 → 970.000.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-013",
+    "titulo": "CAT 631-17 a 631-19: reducción del 95 % por la vivienda habitual del causante, con límite de 500.000",
+    "norma": "Decreto Legislativo 1/2024, arts. 631-17 a 631-19",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 631-17]",
+      "[CAT 631-18]",
+      "[CAT 631-19]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-34",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "95 % del valor de la vivienda habitual del causante con límite de 500.000 € por el valor conjunto de la vivienda, para cónyuge, descendientes, ascendientes y colaterales (estos últimos mayores de 65 años y con dos años de convivencia). Mantenimiento de cinco años con subrogación admitida. Casos: vivienda de 300.000 → reduce 285.000; vivienda de 800.000 → el 95 % son 760.000 pero el límite deja la reducción en 500.000; vivienda de 300.000 a un sobrino de 40 años → 0 por no tener 65 años.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-014",
+    "titulo": "CAT 631-20/631-21 y 631-25/631-26: fincas forestales y bienes del patrimonio cultural",
+    "norma": "Decreto Legislativo 1/2024, arts. 631-20, 631-21, 631-25 y 631-26",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 631-20]",
+      "[CAT 631-25]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-37",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducciones por fincas forestales con instrumento de ordenación y por bienes del patrimonio cultural cedidos. Leer los cuatro artículos y transcribir porcentajes, límites y plazos de cesión antes de formalizar; el módulo no tiene ninguno. Casos a construir con las cifras del propio precepto (uno que cumple el plazo de cesión y otro que no) y con la incompatibilidad del 631-1.4 cuando el mismo bien ya disfruta de otra reducción.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-015",
+    "titulo": "CAT 631-27/631-28 y 631-29: patrimonio natural y sobreimposición decenal",
+    "norma": "Decreto Legislativo 1/2024, arts. 631-27, 631-28 y 631-29",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 631-27]",
+      "[CAT 631-29]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-44",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducción propia por bienes del patrimonio natural y reducción por sobreimposición decenal (bienes ya gravados por el ISD en los diez años anteriores). La segunda exige llevar la fecha del devengo anterior: modelarla como dato de la adquisición y probar con decide un bien heredado dos veces en cuatro años (reduce) frente al mismo bien en once años (no reduce). Leer antes los tres artículos: la sobreimposición decenal tiene una fórmula propia que no debe inventarse.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-016",
+    "titulo": "CAT 631-1: carácter de cada reducción (mejora, propia, sustitutiva) y regla de no acumulación",
+    "norma": "Decreto Legislativo 1/2024, art. 631-1",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 631-1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-18",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El apartado 1 dice que las reducciones de la sección sustituyen a las análogas estatales; el 2 enumera las que mejoran (parentesco, discapacidad, seguros, empresa, participaciones, vivienda, forestales, patrimonio cultural y sobreimposición decenal) y el 3 las propias (mayores, vínculos laborales, explotación agraria y patrimonio natural); el 4 prohíbe acumular dos reducciones sobre el mismo bien o porción. Formalizar la clasificación como predicado decidible y comprobar que ninguna reducción propia se acumula a una estatal análoga. Casos: la de parentesco (mejora) sustituye a los 15.956,87 € estatales del Grupo II; la de personas mayores (propia) se acumula a la de parentesco.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-017",
+    "titulo": "CAT 634-1 a 634-3: parejas estables, hijos del cónyuge y acogimiento",
+    "norma": "Decreto Legislativo 1/2024, arts. 634-1 a 634-3",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 634-1]",
+      "[CAT 634-2]",
+      "[CAT 634-3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-80",
+    "depende_de": [
+      "s3b-016"
+    ],
+    "prioridad": "media",
+    "descripcion": "Los miembros de parejas estables se asimilan al cónyuge a efectos del ISD con acreditación de la convivencia; los hijos del cónyuge o del conviviente se asimilan a hijos; el acogimiento se asimila a la relación hijo-ascendiente. Ampliar el tipo de parentesco con estos tres vínculos y probar con decide que la pareja estable entra en el Grupo II y cobra la bonificación del 99 % del 633-4.1, y que un acogido no es un extraño.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-018",
+    "titulo": "CAT 632-1 a 632-29: reducciones de las adquisiciones inter vivos",
+    "norma": "Decreto Legislativo 1/2024, arts. 632-1 a 632-29",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/ISD.lean",
+    "citas": [
+      "[CAT 632-1]",
+      "[CAT 632-5]",
+      "[CAT 632-11]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-52",
+    "depende_de": [
+      "s3b-002"
+    ],
+    "prioridad": "media",
+    "descripcion": "Capítulo de donaciones: reducciones por vivienda, empresa y participaciones, patrimonio cultural, patrimonio natural y micromecenazgo. No hay reducción por parentesco en inter vivos: la del 631-2 solo rige «en les adquisicions per causa de mort», de modo que en donaciones sigue aplicándose la estatal del art. 20.2.a) LISD. Dividir el capítulo en tres tareas hijas si no cabe en 150 líneas. Casos: donación de empresa de 600.000 al hijo con los requisitos → reducción del 95 %; la misma donación sin escritura pública → sin reducción propia.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-019",
+    "titulo": "CAT 621-1 y 621-2: mínimo exento de 500.000 y escala propia del IP",
+    "norma": "Decreto Legislativo 1/2024, arts. 621-1 y 621-2",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/IP.lean",
+    "citas": [
+      "[CAT 621-1]",
+      "[CAT 621-2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-15",
+    "depende_de": [
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Mínimo exento de 500.000 € y escala de ocho tramos: 0,210 / 0,315 / 0,525 / 0,945 / 1,365 / 1,785 / 2,205 / 2,750 %, con tramos 167.129,45 / 334.252,88 / 668.499,75 / 1.336.999,75 / 2.673.999,01 / 5.347.998,03 / 10.695.996,06 y cuotas 350,97 / 877,41 / 2.632,21 / 8.949,54 / 27.199,58 / 74.930,46 / 192.853,82. Casos: patrimonio de 700.000 → base 200.000 y cuota 350,97 + 0,315 % de 32.870,55 = 454,51; patrimonio de 400.000 → base 0 y cuota 0. Hoy el módulo aplica la escala estatal (0,2 % a 2,5 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-020",
+    "titulo": "CAT-IP DT 1.ª: tramo del 3,480 % para bases de más de 20.000.000 mientras exista el ITSGF",
+    "norma": "Decreto Legislativo 1/2024, disposición transitoria primera (redacción del Decreto-ley 10/2024)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/IP.lean",
+    "citas": [
+      "[CAT-IP DT1]"
+    ],
+    "fuente": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-27531",
+    "depende_de": [
+      "s3b-019"
+    ],
+    "prioridad": "media",
+    "descripcion": "La tabla transitoria añade dos tramos a la del 621-2: de 10.695.996,06 a 20.000.000 al 2,750 % (cuota 448.713,93 al llegar a 20.000.000) y en adelante al 3,480 %. Se aplica «mientras se mantenga vigente el ITSGF», de modo que la vigencia es un parámetro booleano. Casos: base liquidable 20.000.000 → 448.713,93; base 21.000.000 → 448.713,93 + 3,48 % de 1.000.000 = 483.513,93; con el criterio de ITSGF derogado se aplicaría la tabla sin el tramo (2,750 %).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-021",
+    "titulo": "CAT 622-1 y 622-2: bonificaciones del 99 % (patrimonio protegido) y del 95 % (propiedades forestales)",
+    "norma": "Decreto Legislativo 1/2024, arts. 622-1 y 622-2",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cataluna/IP.lean",
+    "citas": [
+      "[CAT 622-1]",
+      "[CAT 622-2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-16",
+    "depende_de": [
+      "s3b-019"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Bonificación del 99 % de la parte de cuota de los bienes del patrimonio protegido de personas con discapacidad (Ley 41/2003 y libro segundo del Código civil de Cataluña) y del 95 % de la parte de cuota de las propiedades forestales con instrumento de ordenación aprobado, computando suelo y construcciones. Probar con decide: cuota de 10.000 con 4.000 de parte proporcional forestal → bonificación de 3.800; sin instrumento de ordenación → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-022",
+    "titulo": "EXT 17: reducción de 500.000 € para los Grupos I y II y su carácter sustitutivo",
+    "norma": "Decreto Legislativo 1/2018 (Extremadura), art. 17",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean",
+    "citas": [
+      "[EXT 17]",
+      "[EXT 16]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a1-9",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "500.000 € por causahabiente de los Grupos I y II, sin tramo por año menor de veintiuno ni tope. El texto no dice que sustituya a la reducción estatal: el carácter sustitutivo es la lectura ordinaria del art. 20.2, párrafo final, LISD, y debe quedar como criterio declarado (Criterios), no en silencio. Casos: herencia de 600.000 a un hijo → base liquidable 100.000 si sustituye y 84.043,13 si se acumula con los 15.956,87 estatales; herencia de 400.000 a un hermano → 0, porque el art. 17 solo alcanza a los Grupos I y II.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-023",
+    "titulo": "EXT 18: reducción por discapacidad (60.000 / 120.000 / 180.000)",
+    "norma": "Decreto Legislativo 1/2018, art. 18",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean",
+    "citas": [
+      "[EXT 18]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a1-10",
+    "depende_de": [
+      "s3b-022"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Se suma a la reducción por parentesco: 60.000 € con discapacidad del 33 % al 50 %, 120.000 € del 50 % al 65 % y 180.000 € desde el 65 %. También para incapacidad permanente, incapacitación judicial y curatela representativa. Casos: hijo con discapacidad del 40 % sobre 700.000 → 500.000 (parentesco) + 60.000 = 140.000 de base liquidable; hijo con discapacidad del 33 % exacto sobre 700.000 → 60.000 también (el texto dice «igual o superior»); hermano con discapacidad del 70 % sobre 700.000 → solo 180.000, porque el 18 no excluye al Grupo III.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-024",
+    "titulo": "EXT 19: reducción del 99 % por empresa individual y negocio profesional",
+    "norma": "Decreto Legislativo 1/2018, art. 19",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean",
+    "citas": [
+      "[EXT 19]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a1-11",
+    "depende_de": [
+      "s3b-022"
+    ],
+    "prioridad": "media",
+    "descripcion": "99 % del valor neto de la empresa o negocio, para Grupos I a III (y Grupo IV con contrato laboral vigente de cinco años y tres años en tareas de dirección), con la exención del art. 4.Ocho LIP, permanencia de cinco años y domicilio fiscal en Extremadura cinco años. Casos: empresa de 800.000 con los requisitos → 792.000 de reducción; la misma empresa si el adquirente la vende a los dos años → reducción perdida y autoliquidación complementaria. Los requisitos son hechos de la adquisición: modelarlos como campos y no como constantes.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-025",
+    "titulo": "EXT 19 bis: reducción del 99 % por participaciones en entidades societarias",
+    "norma": "Decreto Legislativo 1/2018, art. 19 bis",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean",
+    "citas": [
+      "[EXT 19 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a1-16",
+    "depende_de": [
+      "s3b-024"
+    ],
+    "prioridad": "media",
+    "descripcion": "99 % del valor de las participaciones con nueve requisitos, entre ellos tres con cifra: participación del causante del 5 % individual o 20 % con el grupo, remuneración por dirección superior al 50 % de los rendimientos, y que el causahabiente alcance el 50 % del capital; la entidad no puede cotizar. Casos: participaciones de 1.000.000 con el 60 % del capital y dirección → 990.000; con el 4 % del capital → 0; entidad cotizada → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-026",
+    "titulo": "EXT 20: bonificación del 99 % en mortis causa y requisito de presentar en plazo",
+    "norma": "Decreto Legislativo 1/2018, art. 20",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean",
+    "citas": [
+      "[EXT 20]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a2-2",
+    "depende_de": [
+      "s3b-022"
+    ],
+    "prioridad": "alta",
+    "descripcion": "99 % de la cuota para los Grupos I y II, incluidas las cantidades de seguros de vida, con una condición que el módulo no tiene: el disfrute exige presentar la declaración dentro del plazo reglamentario. Modelar la presentación en plazo como dato de la adquisición. Casos: hijo con cuota de 20.000 presentando en plazo → 200 €; el mismo hijo presentando fuera de plazo → 20.000 €; hermano → sin bonificación.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-027",
+    "titulo": "EXT 21 a 23: donaciones a descendientes para vivienda, de vivienda y de solar",
+    "norma": "Decreto Legislativo 1/2018, arts. 21, 22 y 23",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean",
+    "citas": [
+      "[EXT 21]",
+      "[EXT 22]",
+      "[EXT 23]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a2-3",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducciones propias en las donaciones a descendientes: dinero para la primera vivienda, vivienda habitual y solar o derecho de sobreedificación, todas con la exigencia de adquirir en el plazo máximo de seis meses desde la donación (o desde la primera, si hay sucesivas) y con límites de patrimonio del donatario. Los arts. 21 a 23 tienen límites numéricos que hay que leer en el texto antes de transcribir: no se han verificado en esta sesión (S5). Casos a construir con las cifras del propio precepto, uno dentro del plazo y otro agotándolo.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-028",
+    "titulo": "EXT 24 a 26: donaciones de dinero para empresa, de empresa y de inmuebles para actividad",
+    "norma": "Decreto Legislativo 1/2018, arts. 24, 25 y 26",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean",
+    "citas": [
+      "[EXT 24]",
+      "[EXT 25]",
+      "[EXT 26]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a2-6",
+    "depende_de": [
+      "s3b-027"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducciones de las donaciones dirigidas a una actividad económica: dinero para constituir o ampliar empresa (con seis meses para invertirlo), empresa o negocio y participaciones, e inmuebles destinados a actividad. Leer los tres artículos completos antes de fijar importes: los límites no se han verificado (S5). Casos: donación de 200.000 en dinero invertida en cuatro meses → reducción; la misma no invertida en el plazo → sin reducción y autoliquidación complementaria con intereses.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-029",
+    "titulo": "EXT 27 a 29: empresa, explotaciones agrarias y donaciones para formación",
+    "norma": "Decreto Legislativo 1/2018, arts. 27, 28 y 29",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean",
+    "citas": [
+      "[EXT 27]",
+      "[EXT 28]",
+      "[EXT 29]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a2-9",
+    "depende_de": [
+      "s3b-028"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Mejora de la reducción de empresa en inter vivos, reducción de explotaciones agrarias y reducción por donaciones destinadas a formación. El art. 29 introduce un supuesto que no existe en el resto del mapa: la donación de dinero para formación del descendiente. Leer los tres preceptos y transcribir sus límites; casos con las cifras del texto (uno con el gasto acreditado y otro sin acreditar).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-030",
+    "titulo": "EXT 30 y 31: reglas comunes de las donaciones y equiparaciones",
+    "norma": "Decreto Legislativo 1/2018, arts. 30 y 31",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean",
+    "citas": [
+      "[EXT 30]",
+      "[EXT 31]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a3-2",
+    "depende_de": [
+      "s3b-027",
+      "s3b-028",
+      "s3b-029"
+    ],
+    "prioridad": "media",
+    "descripcion": "El art. 30 fija cómo se aplican las reducciones de los arts. 21 a 29 (incompatibilidades y orden) y el art. 31 las equiparaciones al cónyuge y al hijo que arrastran las reducciones de empresa y participaciones de los arts. 19 y 19 bis. Formalizar la equiparación como ampliación del tipo de parentesco y probar que la pareja de hecho no queda como extraño en las reducciones de empresa.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-031",
+    "titulo": "EXT 32 y 33: incompatibilidad entre reducciones y asignación de la cuota a la inversión en pymes",
+    "norma": "Decreto Legislativo 1/2018, arts. 32 y 33",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/ISD.lean",
+    "citas": [
+      "[EXT 32]",
+      "[EXT 33]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a3-4",
+    "depende_de": [
+      "s3b-030"
+    ],
+    "prioridad": "baja",
+    "descripcion": "El art. 32 prohíbe aplicar dos reducciones o beneficios sobre el mismo bien y declara incompatibles entre sí, y con las análogas estatales, las reducciones de los arts. 25 y 28. El art. 33 permite a los causahabientes de los Grupos I y II afectar el importe de la cuota a ingresar a programas de ayuda a la inversión en pymes con domicilio fiscal en Extremadura, con opción en el modelo de autoliquidación y remisión a una orden de la consejería. El art. 33 es una regla de afectación de la cuota, no una reducción: modelarlo como una opción del contribuyente que no altera la cuota líquida. Casos: la opción del art. 33 con una cuota de 5.000 → 5.000 asignados y 0 a ingresar si se elige; el bien acogido al art. 25 no puede acogerse también al 28.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-032",
+    "titulo": "EXT 14: mínimo exento del IP de 500.000 € y sus tres tramos por discapacidad",
+    "norma": "Decreto Legislativo 1/2018, art. 14",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/IP.lean",
+    "citas": [
+      "[EXT 14]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a1-6",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "500.000 € con carácter general «en el supuesto de obligación personal», y 600.000 / 700.000 / 800.000 € para discapacidad del 33-50 %, 50-65 % y 65 % o más. El mínimo se limita a la obligación personal: el sujeto por obligación real no lo aplica (criterio ya existente en el módulo). Casos: patrimonio de 600.000 de un residente → base 100.000; el mismo patrimonio con discapacidad del 40 % → base 0; no residente con 600.000 y mayoría de bienes en Extremadura → 700.000 estatales y base 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-033",
+    "titulo": "EXT 15: escala propia del IP (0,30 % a 3,75 %)",
+    "norma": "Decreto Legislativo 1/2018, art. 15",
+    "fichero": "LeyEspanola/Territorial/CCAA/Extremadura/IP.lean",
+    "citas": [
+      "[EXT 15]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2018-8159/texto/bloque/a1-7",
+    "depende_de": [
+      "s3b-032"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Ocho tramos: 0,30 / 0,45 / 0,75 / 1,35 / 1,95 / 2,55 / 3,15 / 3,75 %, con tramos 167.129,45 / 334.252,88 / 668.499,75 / 1.336.999,01 / 2.673.999,01 / 5.347.998,03 / 10.695.996,06 y cuotas 501,39 / 1.253,44 / 3.760,30 / 12.785,04 / 38.856,53 / 107.043,51 / 275.505,45. La bonificación del 100 % del art. 15 bis hace que casi nadie pague, pero la cuota íntegra sí se calcula y es la base de la nivelación con el ITSGF de otras Comunidades. Casos: base liquidable 200.000 → 501,39 + 0,45 % de 32.870,55 = 649,31; base 3.000.000 → 38.856,53 + 2,55 % de 326.000,99 = 47.169,56.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-034",
+    "titulo": "GAL 6.Dos.a): reducción del Grupo I (1.000.000 + 100.000 por año menor de 21, tope 1.500.000)",
+    "norma": "Decreto Legislativo 1/2011 (Galicia), art. 6.Dos.a)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 6.Dos.a)]",
+      "[GAL 6.Uno]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a6",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción sustitutiva de la estatal: 1.000.000 € más 100.000 € por cada año menos de veintiuno, con tope de 1.500.000 €. Hoy la instancia gallega deja al menor de veintiún años con los 47.858,59 € estatales (discrepancia D8, reconocida en el docstring). Casos: menor de 10 años que hereda 500.000 → reduce 1.000.000 y la base liquidable es 0 (cuota 0); menor de 5 años sobre 2.000.000 → reduce 1.500.000 por el tope.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-035",
+    "titulo": "GAL 6.Dos.c) y 6.Dos.d): Grupo III de 25.000 € y Grupo IV sin reducción",
+    "norma": "Decreto Legislativo 1/2011, art. 6.Dos.c) y d)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 6.Dos.c)]",
+      "[GAL 6.Dos.d)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a6",
+    "depende_de": [
+      "s3b-034"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El Grupo III (colaterales de segundo y tercer grado y parientes por afinidad) reduce 25.000 €, también sustitutivamente: no se le suman los 7.993,46 € estatales. El Grupo IV no reduce. Casos: hermano que recibe 300.000 → base liquidable 275.000; hermano que recibe 20.000 → base 0 (la reducción de 25.000 absorbe la base); sobrino nieto (cuarto grado) → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-036",
+    "titulo": "GAL 6.Tres: reducción por discapacidad (150.000, 100 % de la base y 300.000)",
+    "norma": "Decreto Legislativo 1/2011, art. 6.Tres",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 6.Tres]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a6",
+    "depende_de": [
+      "s3b-034"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tres ramas: 150.000 € con discapacidad del 33 % al 65 %; 100 % de la base imponible para Grupos I y II con discapacidad del 65 % o más si el patrimonio preexistente no excede 3.000.000 €; y 300.000 € para el 65 % o más que no tenga derecho a la anterior. Casos: hijo con discapacidad del 40 % sobre 500.000 → 150.000 (más 1.000.000 del parentesco, base 0); hijo con discapacidad del 70 % y patrimonio preexistente de 3.500.000 → 300.000 (la rama del 100 % queda cerrada por el límite); hermano con discapacidad del 70 % → 300.000.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-037",
+    "titulo": "GAL 6.Cuatro: reducción del 99 % por síndrome tóxico y actos de terrorismo",
+    "norma": "Decreto Legislativo 1/2011, art. 6.Cuatro",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 6.Cuatro]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a6",
+    "depende_de": [
+      "s3b-034"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducción propia del 99 % de las indemnizaciones del síndrome tóxico y de las prestaciones extraordinarias por actos de terrorismo, con independencia de las demás reducciones y con carácter retroactivo. Casos: herencia con 100.000 € de indemnización y 400.000 de otros bienes → reduce 99.000 y no toca los 400.000; la misma indemnización sujeta a IRPF → sin reducción (regla del art. 22.3 madrileño, aquí con el mismo sentido: comprobar el texto gallego antes de extenderla).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-038",
+    "titulo": "GAL 9.a): tarifa propia de los Grupos I y II (5/7/9/11/15/18 %)",
+    "norma": "Decreto Legislativo 1/2011, art. 9.a)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 9.a)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a9",
+    "depende_de": [
+      "s3b-034"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Para los hechos imponibles de las letras a) y c) del art. 3.1 LISD (mortis causa y seguros de vida) y sujetos de los Grupos I y II: hasta 50.000 al 5 %, hasta 125.000 al 7 %, hasta 300.000 al 9 %, hasta 800.000 al 11 %, hasta 1.600.000 al 15 % y en adelante al 18 %; cuotas 2.500 / 7.750 / 23.500 / 78.500 / 198.500. Casos: base liquidable 300.000 → 23.500; base 1.600.000 → 198.500; base 100.000 → 2.500 + 7 % de 50.000 = 6.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-039",
+    "titulo": "GAL 9.b): tarifa reducida de donaciones en escritura pública (5/7/9 %)",
+    "norma": "Decreto Legislativo 1/2011, art. 9.b)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 9.b)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a9",
+    "depende_de": [
+      "s3b-038"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Donaciones de los Grupos I y II formalizadas en escritura pública: hasta 200.000 al 5 %, hasta 600.000 al 7 % y en adelante al 9 % (cuotas 10.000 y 38.000). Si no se cumple el requisito se aplica la tarifa de la letra a), que es lo que el propio precepto ordena. Casos: donación de 200.000 en escritura → 10.000; la misma sin escritura → 5 % hasta 50.000 + 7 % hasta 125.000 + 9 % hasta 200.000 = 2.500 + 5.250 + 6.750 = 14.500; donación de 800.000 en escritura → 38.000 + 9 % de 200.000 = 56.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-040",
+    "titulo": "GAL 9.c): tarifa de los Grupos III y IV",
+    "norma": "Decreto Legislativo 1/2011, art. 9.c)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 9.c)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a9",
+    "depende_de": [
+      "s3b-038"
+    ],
+    "prioridad": "media",
+    "descripcion": "Los Grupos III y IV, en las tres modalidades, se gravan con una escala propia que arranca en el 7,65 % con tramos de 7.993,46 / 15.980,91 / 23.968,36 / 31.955,81 / 39.943,26 / 47.930,72 y cuotas 611,50 / 1.290,43 / 2.037,26 / 2.851,98 / 3.734,59 / 4.685,10. Es la escala estatal anterior a la reforma de 2021, con sus propias cifras: transcribirla entera del texto. Casos: base liquidable 20.000 con un hermano → 1.290,43 + 9,35 % de 4.019,09 = 1.666,21; base 8.000 → 611,50.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-041",
+    "titulo": "GAL 10: coeficientes multiplicadores propios (Grupos I y II al 1,0000)",
+    "norma": "Decreto Legislativo 1/2011, art. 10",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 10]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a10",
+    "depende_de": [
+      "s3b-038"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tramos 402.678,11 / 2.007.380,43 / 4.020.770,98 € con los Grupos I y II al 1,0000 en todos ellos, el Grupo III en 1,5882 / 1,6676 / 1,7471 / 1,9059 y el IV en 2 / 2,1 / 2,2 / 2,4. El módulo aplica la tabla estatal, que sube a 1,1000, 1,1500 y 1,2000 los Grupos I y II (discrepancia D7). Casos: patrimonio preexistente 500.000 y Grupo II → 1,0000 en Galicia y 1,1000 en el módulo; 3.000.000 y Grupo III → 1,7471 en ambos; 4.020.770,98 exactos → 1,7471 (el tramo superior exige «más de»).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-042",
+    "titulo": "GAL 7.Tres: reducción por la vivienda habitual del causante (99 % con límite 600.000)",
+    "norma": "Decreto Legislativo 1/2011, art. 7.Tres",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 7.Tres]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a7",
+    "depende_de": [
+      "s3b-034"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción con límite de 600.000 € y porcentaje decreciente según el valor real del inmueble, que empieza en el 99 % hasta 150.000 € (los tramos intermedios de la tabla no se han transcrito en este inventario: S3, leerlos del texto). Requisito: descendientes, ascendientes y colaterales por consanguinidad. Casos: vivienda de 150.000 → reduce 148.500; vivienda de 900.000 → el 99 % serían 891.000 pero el límite deja 600.000; vivienda de 200.000 a un hermano → aplicar el porcentaje del segundo tramo, no el 99 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-043",
+    "titulo": "GAL 7.Cuatro: reducción del 99 % por empresa y participaciones",
+    "norma": "Decreto Legislativo 1/2011, art. 7.Cuatro",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 7.Cuatro]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a7",
+    "depende_de": [
+      "s3b-042"
+    ],
+    "prioridad": "media",
+    "descripcion": "99 % del valor de la empresa, negocio o participaciones, con tres cifras propias que se separan del régimen estatal: centro de gestión o domicilio fiscal en Galicia cinco años, exención del art. 4.Ocho LIP con participación mínima del 50 % (o 5 %/20 % si es empresa de reducida dimensión), y adquisición por cónyuge, descendientes, ascendientes y colaterales hasta tercer grado. Casos: empresa de 1.000.000 con el 50 % del capital → 990.000; con el 30 % del capital → 0 salvo que sea reducida dimensión y el grupo alcance el 20 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-044",
+    "titulo": "GAL 7.Cinco a 7.Nueve: explotaciones agrarias, rústicas, forestales y creación de empresa",
+    "norma": "Decreto Legislativo 1/2011, arts. 7.Cinco a 7.Nueve",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 7.Cinco]",
+      "[GAL 7.Ocho]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a7",
+    "depende_de": [
+      "s3b-043"
+    ],
+    "prioridad": "media",
+    "descripcion": "Cinco reducciones con cifras propias: explotaciones agrarias (99 %), fincas rústicas, fincas forestales integradas en agrupaciones, y bienes destinados a crear empresa con un límite de 118.750 € que sube a 237.500 € si el causahabiente tiene discapacidad del 33 % o más. Casos: 118.750 € de bienes destinados a empresa → reducción del 95 % sobre todo el importe; 150.000 € sin discapacidad → la reducción se corta en 118.750; con discapacidad del 40 % → cabe entera.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-045",
+    "titulo": "GAL 8.Tres y 8.Ocho: donación de dinero para vivienda (60.000) y para crear empresa",
+    "norma": "Decreto Legislativo 1/2011, arts. 8.Tres y 8.Ocho",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 8.Tres]",
+      "[GAL 8.Ocho]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a8",
+    "depende_de": [
+      "s3b-039"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Donación de dinero para la vivienda habitual: donatario menor de 35 años o mujer víctima de violencia de género, importe que no supere 60.000 € (límite único para donaciones sucesivas del mismo donatario), renta del donatario no superior a 30.000 € (base menos mínimo personal), escritura pública con declaración de destino y adquisición en Galicia en seis meses. La del 8.Ocho (crear empresa) tiene requisitos de renta 30.000 €, patrimonio neto 250.000 € sin vivienda y seis meses. Casos: donación de 60.000 a un hijo de 30 años con renta de 25.000 → reducción íntegra; de 60.001 → ninguna reducción; dos donaciones de 40.000 del mismo ascendiente → la segunda ya no cabe en el límite.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-046",
+    "titulo": "GAL 8.Cuatro a 8.Nueve: donaciones de empresa, agrarias, pactos sucesorios y rústicas",
+    "norma": "Decreto Legislativo 1/2011, arts. 8.Cuatro a 8.Nueve",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 8.Cuatro]",
+      "[GAL 8.Seis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a8",
+    "depende_de": [
+      "s3b-045"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducciones inter vivos de empresa y participaciones (99 %, con la exigencia de que el donante tenga 65 años o incapacidad permanente y cese en la dirección en un año), explotaciones agrarias, pactos sucesorios, fincas forestales y fincas rústicas (99 %). Los pactos sucesorios son una institución que solo existe en el derecho civil gallego: modelarla como modalidad propia. Casos: donación de empresa de 800.000 por donante de 66 años que cesa → 792.000; donante de 58 años → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-047",
+    "titulo": "GAL 12 y 3 bis: uniones estables de pareja y tratamiento fiscal",
+    "norma": "Decreto Legislativo 1/2011, arts. 3 bis y 12",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/ISD.lean",
+    "citas": [
+      "[GAL 12]",
+      "[GAL 3 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a12",
+    "depende_de": [
+      "s3b-034"
+    ],
+    "prioridad": "media",
+    "descripcion": "La unión estable de pareja se equipara al cónyuge a efectos del ISD, con los requisitos de acreditación que fija el art. 3 bis. Ampliar el tipo de parentesco y probar que la pareja estable cobra la reducción del Grupo II (1.000.000) y la deducción del 99 % del art. 11, que hoy solo se aplica al Grupo I.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-048",
+    "titulo": "GAL 13 bis y 13 ter: escala del IP y deducciones de la cuota",
+    "norma": "Decreto Legislativo 1/2011, arts. 13 bis y 13 ter",
+    "fichero": "LeyEspanola/Territorial/CCAA/Galicia/IP.lean",
+    "citas": [
+      "[GAL 13 bis]",
+      "[GAL 13 ter]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-18161/texto/bloque/a13bis",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "La escala del 13 bis reproduce la estatal (0,20 % a 2,50 %), pero las tres deducciones del 13 ter no existen en el módulo: 75 % por creación o ampliación de empresas (límite 4.000 € por sujeto), 100 % por inversiones en empresas agrarias y 100 % por terrenos rústicos afectos a explotación. Las tres se calculan sobre la parte de cuota proporcional a los bienes. Casos: cuota de 8.000 con 2.000 de parte agraria → deducción de 2.000; deducción por creación de empresas con cuota de 10.000 → 4.000 por el límite.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-049",
+    "titulo": "MAD 21.Uno.1: reducciones propias por parentesco (16.000 / 16.000 + 4.000 por año / 8.000)",
+    "norma": "Decreto Legislativo 1/2010 (Comunidad de Madrid), art. 21.Uno.1",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 21.Uno.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a21",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Grupo I: 16.000 € más 4.000 € por cada año menos de veintiuno, sin pasar de 48.000 €. Grupo II: 16.000 €. Grupo III: 8.000 €. Grupo IV: ninguna. El encabezamiento del artículo dice que «sustituyen a las análogas del Estado», de modo que no se acumulan a los 15.956,87 € del art. 20.2.a) LISD: hoy el módulo aplica la estatal y afirma que Madrid no tiene reducción propia (discrepancia D1). Casos: hijo de 30 años sobre 500.000 → base liquidable 484.000 (no 484.043,13); hijo de 10 años sobre 500.000 → 16.000 + 4.000·11 = 60.000, recortado al tope de 48.000; hermano sobre 300.000 → 292.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-050",
+    "titulo": "MAD 21.Uno.1: reducción por discapacidad (55.000 y 153.000)",
+    "norma": "Decreto Legislativo 1/2010, art. 21.Uno.1, último párrafo",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 21.Uno.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a21",
+    "depende_de": [
+      "s3b-049"
+    ],
+    "prioridad": "alta",
+    "descripcion": "55.000 € para discapacidad igual o superior al 33 % y 153.000 € desde el 65 %, además de la reducción por parentesco. El párrafo se remite al baremo del procedimiento estatal de reconocimiento del grado. Casos: hijo de 30 años con discapacidad del 40 % sobre 500.000 → 484.000 - 55.000 = 429.000 de base liquidable; con discapacidad del 65 % → 484.000 - 153.000 = 331.000; hermano con discapacidad del 70 % sobre 300.000 → 292.000 - 153.000 = 139.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-051",
+    "titulo": "MAD 21.Uno.2: reducción del 100 % por seguros de vida con límite de 9.200",
+    "norma": "Decreto Legislativo 1/2010, art. 21.Uno.2",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 21.Uno.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a21",
+    "depende_de": [
+      "s3b-049"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción del 100 % de las cantidades percibidas por beneficiarios de seguros de vida con parentesco de cónyuge, ascendiente, descendiente, adoptante o adoptado, con límite de 9.200 € y única por sujeto pasivo. Los seguros por terrorismo o misiones internacionales se rigen por el art. 20.2.b) LISD. Casos: seguro de 9.000 → reduce 9.000; de 20.000 → reduce 9.200; hermano beneficiario → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-052",
+    "titulo": "MAD 21.Uno.3: reducción del 95 % por empresa, negocio y participaciones",
+    "norma": "Decreto Legislativo 1/2010, art. 21.Uno.3",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 21.Uno.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a21",
+    "depende_de": [
+      "s3b-049"
+    ],
+    "prioridad": "media",
+    "descripcion": "95 % del valor neto de la empresa, negocio o participaciones con la exención del art. 4.Ocho LIP y permanencia de cinco años; si no hay descendientes se extiende a ascendientes, adoptantes y colaterales hasta tercer grado, y el cónyuge viudo la tiene en todo caso. El incumplimiento obliga a declarar y pagar en treinta días hábiles. Casos: empresa de 400.000 con los requisitos → 380.000 de reducción; herencia de la empresa a un hermano cuando hay un hijo → sin reducción; la venta a los tres años → regularización con intereses.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-053",
+    "titulo": "MAD 21.Uno.3: vivienda habitual (95 %, límite 123.000) y patrimonio histórico (95 %)",
+    "norma": "Decreto Legislativo 1/2010, art. 21.Uno.3, párrafos 3 y 4",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 21.Uno.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a21",
+    "depende_de": [
+      "s3b-049"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Vivienda habitual del causante: 95 % con límite de 123.000 € por sujeto pasivo, para cónyuge, ascendientes, descendientes y colateral mayor de 65 años que haya convivido los dos años anteriores; permanencia de cinco años. Patrimonio histórico y cultural: 95 % de los bienes del art. 4.1, 2 y 3 LIP con la misma permanencia. Casos: vivienda de 100.000 → reduce 95.000; de 300.000 → el 95 % son 285.000 pero el límite deja 123.000; vivienda a un sobrino de 40 años → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-054",
+    "titulo": "MAD 22: reducción propia del 99 % por síndrome tóxico y terrorismo",
+    "norma": "Decreto Legislativo 1/2010, art. 22",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 22]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a22",
+    "depende_de": [
+      "s3b-049"
+    ],
+    "prioridad": "baja",
+    "descripcion": "99 % de las indemnizaciones del síndrome tóxico y de las prestaciones extraordinarias por terrorismo, con carácter propio y retroactivo, y exclusión cuando las indemnizaciones estén sujetas al IRPF. Casos: 60.000 € de indemnización en una herencia de 200.000 → reduce 59.400; los mismos 60.000 sujetos a IRPF → reducción 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-055",
+    "titulo": "MAD 22 bis: reducción del 100 % de las donaciones en metálico con límite 250.000",
+    "norma": "Decreto Legislativo 1/2010, art. 22 bis (redacción de la Ley 2/2025)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 22 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a2-2",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción del 100 % de la donación en metálico recibida por Grupos I y II o por un colateral de segundo grado por consanguinidad, con límite de 250.000 €, si el dinero se destina en el plazo de un año a vivienda habitual, a acciones o participaciones de los tipos del art. 15, o a bienes y derechos afectos a empresa o negocio. Cómputo de tres años y formalización en documento público cuando la base supere 10.000 €. Casos: donación de 200.000 para vivienda en ocho meses → reduce 200.000; de 260.000 → límite 250.000; sin manifestar el destino en la escritura → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-056",
+    "titulo": "MAD 24: coeficientes multiplicadores propios y corrección del error de salto",
+    "norma": "Decreto Legislativo 1/2010, art. 24",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 24]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a24",
+    "depende_de": [
+      "s3b-049"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tramos de patrimonio preexistente 403.000 / 2.008.000 / 4.021.000 € con coeficientes I-II 1,0000 / 1,0500 / 1,1000 / 1,2000; III 1,5882 / 1,6676 / 1,7471 / 1,9059; IV 2,0000 / 2,1000 / 2,2000 / 2,4000. El apartado 2 lleva la corrección del error de salto (si la diferencia de cuota con el coeficiente inferior supera la diferencia de patrimonio, se reduce el exceso) y el 4 fija el coeficiente de los causahabientes desconocidos. Casos: patrimonio preexistente 402.900 y Grupo II → 1,0000 en Madrid y 1,1000 en el módulo; cuota íntegra 1.000 con 402.900 de patrimonio y Grupo IV → 2,0000 y no 2,1000.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-057",
+    "titulo": "MAD 25.1 y 25.2.b: bonificaciones del 99 % y del 50 % con el umbral de 10.000 €",
+    "norma": "Decreto Legislativo 1/2010, art. 25.1 y 25.2.b",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 25.1]",
+      "[MAD 25.2.b)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a25",
+    "depende_de": [
+      "s3b-049"
+    ],
+    "prioridad": "alta",
+    "descripcion": "99 % de la cuota para Grupos I y II (mortis causa e inter vivos, incluidas las cantidades de seguros acumuladas) y 50 % para el Grupo III desde el 1-7-2025 (antes 25 %). En inter vivos hay que añadir el requisito de documento público cuando el negocio no lo exige de por sí y la base supera 10.000 € (cómputo de tres años) y la justificación del origen de los fondos si es metálico. Casos: hermano con cuota de 10.000 → 5.000 de bonificación; donación de 9.000 a un hermano sin escritura → bonificación aplicable; de 12.000 sin escritura → sin bonificación.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-058",
+    "titulo": "MAD 25.2.a): bonificación del 100 % en donaciones de base imponible no superior a 1.000 €",
+    "norma": "Decreto Legislativo 1/2010, art. 25.2.a) (Ley 2/2025)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 25.2.a)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a25",
+    "depende_de": [
+      "s3b-057"
+    ],
+    "prioridad": "media",
+    "descripcion": "Bonificación del 100 % de la cuota en las adquisiciones lucrativas inter vivos de personas físicas con base imponible de hasta 1.000 €, computando todos los negocios del mismo donante al mismo donatario en los tres años anteriores, sin obligación de autoliquidar (salvo bienes inscribibles). Es un instrumento nuevo de 2025: no existía antes del 1-7-2025. Casos: donación de 900 → cuota 0; de 1.100 → sin bonificación; dos donaciones de 600 en tres años → la segunda queda fuera del límite.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-059",
+    "titulo": "MAD 26: equiparación de las uniones de hecho al cónyuge",
+    "norma": "Decreto Legislativo 1/2010, art. 26",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/ISD.lean",
+    "citas": [
+      "[MAD 26]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a26",
+    "depende_de": [
+      "s3b-049"
+    ],
+    "prioridad": "media",
+    "descripcion": "La unión de hecho se equipara al cónyuge a efectos del ISD con los requisitos de acreditación del precepto. Ampliar el tipo de parentesco y probar que el conviviente cobra la reducción de 16.000 € del Grupo II y la bonificación del 99 % del art. 25.1, y que sin acreditación queda como extraño (Grupo IV, sin reducción y con coeficiente 2,0000).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-060",
+    "titulo": "MAD 19 y 20: verificación explícita del mínimo exento de 700.000 y de la bonificación del 100 % del IP",
+    "norma": "Decreto Legislativo 1/2010, arts. 19 y 20",
+    "fichero": "LeyEspanola/Territorial/CCAA/Madrid/IP.lean",
+    "citas": [
+      "[MAD 19]",
+      "[MAD 20]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCM-m-2010-90068/texto/bloque/a19",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Madrid fija el mínimo exento en 700.000 € (art. 19, redacción de la Ley 6/2011) y una bonificación general del 100 % de la cuota positiva (art. 20), sin escala autonómica. El módulo ya lo modela con `minimoExento := none`, lo que produce el mismo resultado; la tarea es sustituir la omisión por el parámetro explícito de 700.000 y añadir el caso del mínimo para discapacidad que la redacción anterior tenía (112.000 y 224.000), que ya no rige. Casos: patrimonio de 800.000 → base 100.000, cuota íntegra 200,00 (0,2 %) y 0 a ingresar tras la bonificación; de 700.000 → base 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-061",
+    "titulo": "MUR 3.Uno: reducción propia del 99 % por empresa, negocio y participaciones",
+    "norma": "Decreto Legislativo 1/2010 (Región de Murcia), art. 3.Uno",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ISD.lean",
+    "citas": [
+      "[MUR 3.Uno]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a3",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción propia del 99 % en mortis causa, con domicilio fiscal y social en Murcia, participación del causante del 5 % individual o 20 % con el grupo hasta cuarto grado, permanencia de cinco años con reinversión admitida, y para Grupos I a III y Grupo IV hasta colaterales de cuarto grado. Es incompatible con el art. 20.2.c) LISD. Casos: participaciones de 500.000 con el 6 % del capital → 495.000; con el 3 % → 0; empresa con domicilio en Alicante → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-062",
+    "titulo": "MUR 3.Dos: reducción por patrimonio cultural cedido (100 / 99 / 50 %)",
+    "norma": "Decreto Legislativo 1/2010, art. 3.Dos",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ISD.lean",
+    "citas": [
+      "[MUR 3.Dos]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a3",
+    "depende_de": [
+      "s3b-061"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción del valor de los bienes muebles de interés cultural cedidos gratuitamente: 100 % si la cesión es permanente, 99 % si es de diez o más años y 50 % si es de más de cinco. Exige documento público, pronunciamiento favorable del órgano asesor y entrega en treinta días hábiles desde la autoliquidación. Casos: cesión permanente de 100.000 → 100.000; cesión de siete años → 50.000; cesión de cinco años exactos → 0 (el texto dice «más de cinco»).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-063",
+    "titulo": "MUR 3.Tres: reducción del 99 % por fincas rústicas transmitidas a un agricultor profesional",
+    "norma": "Decreto Legislativo 1/2010, art. 3.Tres",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ISD.lean",
+    "citas": [
+      "[MUR 3.Tres]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a3",
+    "depende_de": [
+      "s3b-061"
+    ],
+    "prioridad": "media",
+    "descripcion": "99 % del valor de la finca rústica si se transmite en el plazo de un año a un agricultor profesional titular de explotación, con alta en el régimen de la Seguridad Social, y se mantiene afecta cinco años. Se aplica a Grupos I a IV hasta colaterales de cuarto grado. Casos: finca de 200.000 transmitida en ocho meses a un agricultor profesional → 198.000; la misma finca transmitida a un particular → 0; transmitida en el mes catorce → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-064",
+    "titulo": "MUR 3.Cuatro y 3.Seis: documento público en plazo y equiparación de las parejas de hecho",
+    "norma": "Decreto Legislativo 1/2010, art. 3.Cuatro y 3.Seis",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ISD.lean",
+    "citas": [
+      "[MUR 3.Cuatro]",
+      "[MUR 3.Seis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a3",
+    "depende_de": [
+      "s3b-061"
+    ],
+    "prioridad": "media",
+    "descripcion": "Regla transversal (3.Cuatro): cuando una reducción exige documento público, la formalización debe ocurrir dentro del plazo de presentación, y las menciones expresas no se pueden subsanar después. La pareja de hecho acreditada se equipara al cónyuge en reducciones, bonificaciones, coeficientes y en las reducciones estatales del art. 20 LISD (3.Seis). Casos: elevación a público nueve meses después del fallecimiento → reducción perdida; pareja de hecho acreditada → reducción de empresa y coeficientes del cónyuge.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-065",
+    "titulo": "MUR 4.Uno y 4.Dos: reducciones del 99 % (empresa) y del patrimonio cultural en donaciones",
+    "norma": "Decreto Legislativo 1/2010, art. 4.Uno y 4.Dos",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ISD.lean",
+    "citas": [
+      "[MUR 4.Uno]",
+      "[MUR 4.Dos]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a4",
+    "depende_de": [
+      "s3b-061"
+    ],
+    "prioridad": "media",
+    "descripcion": "Donación de empresa, negocio o participaciones: 99 %, con donante de 65 años o incapacidad permanente, participación del 5 %/20 %, cese en la dirección y permanencia de cinco años con domicilio en Murcia. Donación de bienes del patrimonio cultural: 100 / 99 / 50 % según la cesión. Casos: donación de empresa de 700.000 por donante de 67 años → 693.000; donante de 60 años → 0; cesión cultural de doce años → 99 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-066",
+    "titulo": "MUR 4.Tres: donaciones dinerarias para empresa con límite de 300.000 (450.000 con discapacidad)",
+    "norma": "Decreto Legislativo 1/2010, art. 4.Tres",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/ISD.lean",
+    "citas": [
+      "[MUR 4.Tres]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a4",
+    "depende_de": [
+      "s3b-065"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción para Grupos III y IV (no para los Grupos I y II): donaciones dinerarias destinadas a constituir o adquirir empresa individual, negocio profesional o participaciones en empresas de economía social, con importe máximo de 300.000 € (450.000 € si el donatario tiene discapacidad del 33 % o más), inversión en seis meses y documento público con mención expresa del destino. Casos: sobrino que recibe 300.000 e invierte en cuatro meses → reducción íntegra; 350.000 → límite 300.000; sobrino con discapacidad del 40 % → 450.000 de límite.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-067",
+    "titulo": "MUR DT 2.ª: bonificación del IP por nivelación con el ITSGF y sus límites conjuntos",
+    "norma": "Decreto Legislativo 1/2010, disposición transitoria segunda (Ley 3/2025)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/IP.lean",
+    "citas": [
+      "[MUR DT2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/dt",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto",
+      "LeyEspanola.Patrimonio.GrandesFortunas"
+    ],
+    "prioridad": "media",
+    "descripcion": "La bonificación es la diferencia entre la cuota íntegra del IP una vez aplicado el límite del art. 31 LIP y la cuota íntegra del ITSGF una vez aplicado el art. 3.Doce de la Ley 38/2022. El módulo la calcula con las cuotas antes de esos límites (simplificación declarada): aquí hay que llevar los dos límites como entradas. Casos: cuota del IP de 10.000 y del ITSGF de 8.000 → bonificación de 2.000; cuota del ITSGF de 12.000 → bonificación 0 (no hay diferencia negativa).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-068",
+    "titulo": "MUR DA 8.ª: dejar constancia de que el mínimo exento de 3.700.000 no rige en 2025",
+    "norma": "Decreto Legislativo 1/2010, disposición adicional octava",
+    "fichero": "LeyEspanola/Territorial/CCAA/Murcia/IP.lean",
+    "citas": [
+      "[MUR DA8]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/da-6",
+    "depende_de": [
+      "s3b-067"
+    ],
+    "prioridad": "baja",
+    "descripcion": "La DA 8.ª fijó un mínimo exento de 3.700.000 € limitado a los devengos de 31-12-2023 y 31-12-2024. En el devengo de 2025 rige el estatal de 700.000 €, que es lo que ya aplica el módulo: la tarea es documentar el precepto y su ámbito temporal, con un predicado `minimoExento2025` que devuelva 700.000 y un caso que compruebe que la cifra de 3.700.000 queda fuera. Sin esto, una relectura futura del consolidado puede reintroducir la cifra equivocada.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-069",
+    "titulo": "RIO 35.1 y 35.2: reducciones del 99 % (y 99,5 % cultural) por empresa y participaciones",
+    "norma": "Ley 10/2017 (La Rioja), arts. 35.1 y 35.2",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean",
+    "citas": [
+      "[RIO 35.1]",
+      "[RIO 35.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-7",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "99 % del valor de la empresa, negocio o participaciones con domicilio fiscal y social en La Rioja, exención del art. 4.Ocho LIP, permanencia de cinco años y domicilio mantenido; el porcentaje sube al 99,5 % si es empresa cultural del art. 2.2 de la Ley de Mecenazgo. La adquisición alcanza a cónyuge, descendientes, ascendientes y colaterales hasta cuarto grado por consanguinidad. Casos: empresa de 600.000 → 594.000; empresa cultural de 600.000 → 597.000; participaciones de una entidad domiciliada en Zaragoza → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-070",
+    "titulo": "RIO 35.3: reducción del 99 % por explotaciones agrarias y fincas rústicas",
+    "norma": "Ley 10/2017, art. 35.3",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean",
+    "citas": [
+      "[RIO 35.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-7",
+    "depende_de": [
+      "s3b-069"
+    ],
+    "prioridad": "media",
+    "descripcion": "99 % del valor de la explotación agraria o finca rústica si el causante era agricultor profesional o arrendador, el adquirente es agricultor profesional titular de explotación (o lo es en el ejercicio siguiente) y mantiene cinco años. Casos: explotación de 400.000 con causante agricultor profesional e hijo que ya lo es → 396.000; hijo que no es agricultor profesional ni lo es al año siguiente → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-071",
+    "titulo": "RIO 35.4: reducción del 95 % por la vivienda habitual con límite 122.606,47",
+    "norma": "Ley 10/2017, art. 35.4",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean",
+    "citas": [
+      "[RIO 35.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-7",
+    "depende_de": [
+      "s3b-069"
+    ],
+    "prioridad": "alta",
+    "descripcion": "95 % del valor de la vivienda habitual del causante con límite de 122.606,47 € por sujeto pasivo, para cónyuge, descendientes, ascendientes y colateral mayor de 65 años que hubiera convivido dos años, con permanencia de cinco años. Casos: vivienda de 100.000 → 95.000; de 200.000 → el 95 % son 190.000 pero el límite deja 122.606,47; vivienda a un sobrino de 40 años → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-072",
+    "titulo": "RIO 35.5: incumplimiento de los requisitos de permanencia",
+    "norma": "Ley 10/2017, art. 35.5",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean",
+    "citas": [
+      "[RIO 35.5]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-7",
+    "depende_de": [
+      "s3b-071"
+    ],
+    "prioridad": "baja",
+    "descripcion": "El adquirente que incumple la permanencia debe comunicarlo a la dirección general de tributos en treinta días hábiles y pagar lo dejado de ingresar con intereses. Es una obligación accesoria, no una reducción: modelarla como obligación con plazo propio (días hábiles, no naturales) y probar con decide el cómputo de los treinta días hábiles frente a los treinta naturales.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-073",
+    "titulo": "RIO 37.1 y 33 ter: deducciones del 25 % por aportaciones a fundaciones riojanas",
+    "norma": "Ley 10/2017, arts. 37.1 y 33 ter",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean",
+    "citas": [
+      "[RIO 37.1]",
+      "[RIO 33 ter]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-9",
+    "depende_de": [
+      "s3b-069"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Deducción del 25 % de la aportación destinada, en el año siguiente al devengo, a constituir o ampliar la dotación de una fundación domiciliada en La Rioja e inscrita en el censo de mecenazgo, en el ISD mortis causa y en el IP. Exige modelo de mecenazgo idéntico en los dos impuestos: formalizar una sola definición y reutilizarla. Casos: aportación de 40.000 → 10.000 de deducción; fundación domiciliada en Navarra → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-074",
+    "titulo": "RIO 37 bis: extensión de las deducciones a los convivientes de quince años",
+    "norma": "Ley 10/2017, art. 37 bis",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean",
+    "citas": [
+      "[RIO 37 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-15",
+    "depende_de": [
+      "s3b-073"
+    ],
+    "prioridad": "media",
+    "descripcion": "Los efectos del art. 37 se aplican a quien haya convivido de forma estable en el mismo domicilio al menos quince años antes del devengo (diez de los quince si hubo traslado a un centro asistencial). Es una vía de acceso a la deducción del 99 % al margen del parentesco: modelar la convivencia como dato y probar con decide quince años (aplica) frente a catorce (no aplica), y el caso del traslado con once años de convivencia previa (aplica).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-075",
+    "titulo": "RIO 38 y 39: reducciones de las adquisiciones inter vivos",
+    "norma": "Ley 10/2017, arts. 38 y 39",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean",
+    "citas": [
+      "[RIO 38]",
+      "[RIO 39]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-11",
+    "depende_de": [
+      "s3b-069"
+    ],
+    "prioridad": "media",
+    "descripcion": "Inter vivos: 99 % por empresa y participaciones (99,5 % cultural), 99 % por explotaciones agrarias y fincas rústicas, y reducción de 1.000 € por donaciones de micromecenazgo con tope de 10.000 € al año. Requisitos propios: donante de 65 años o incapacidad permanente y cese en la dirección. Casos: donación de empresa de 500.000 por donante de 70 años → 495.000; donaciones de micromecenazgo de 1.500 → reducción de 1.000 (no de 1.500); cinco donaciones de 1.000 → tope de 10.000 no alcanzado.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-076",
+    "titulo": "RIO 41: deducción del 99 % de la cuota en las adquisiciones inter vivos",
+    "norma": "Ley 10/2017, art. 41",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean",
+    "citas": [
+      "[RIO 41]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a4-3",
+    "depende_de": [
+      "s3b-075"
+    ],
+    "prioridad": "alta",
+    "descripcion": "99 % de la cuota tributaria para Grupos I y II en inter vivos, con documento notarial (salvo seguros de vida con contratante distinto y donaciones en metálico por transferencia declarada en treinta días hábiles), justificación del origen de los fondos si es metálico o del art. 12 LIP, y extensión a los convivientes de quince años. Es la modalidad que hoy no existe en el módulo para La Rioja: el `ComunidadResto` no tiene donaciones. Casos: donación de 300.000 a un hijo en escritura → cuota de 30.000 y 300 a ingresar; la misma donación sin escritura ni transferencia → sin deducción.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-077",
+    "titulo": "RIO 42 y 58 bis: parejas de hecho y concepto de vivienda habitual",
+    "norma": "Ley 10/2017, arts. 42 y 58 bis",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/ISD.lean",
+    "citas": [
+      "[RIO 42]",
+      "[RIO 58 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a4-4",
+    "depende_de": [
+      "s3b-069"
+    ],
+    "prioridad": "media",
+    "descripcion": "La pareja de hecho con dos años de convivencia e inscripción en el Registro de Parejas de Hecho se asimila al cónyuge, y el art. 58 bis fija el concepto de vivienda habitual a efectos del ISD y del ITPAJD (con remisión a la normativa del IRPF). Modelar la asimilación y el concepto una sola vez para los dos impuestos. Casos: pareja inscrita con dos años → Grupo II; con veinte meses → no; vivienda que no ha sido habitual en los tres años anteriores → sin reducción del 35.4.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-078",
+    "titulo": "RIO 33, 33 bis y DA 4.ª: mínimo exento, bonificación del 100 % y su suspensión",
+    "norma": "Ley 10/2017, arts. 33 y 33 bis y disposición adicional cuarta",
+    "fichero": "LeyEspanola/Territorial/CCAA/LaRioja/IP.lean",
+    "citas": [
+      "[RIO 33]",
+      "[RIO 33 bis]",
+      "[RIO DA4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/da-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Mínimo exento de 700.000 € (art. 33, redacción de la Ley 6/2024) y bonificación general del 100 % (art. 33 bis) que la DA 4.ª declara inaplicable mientras esté vigente el ITSGF, sustituyéndola por la diferencia de cuotas. La vigencia del ITSGF debe ser un parámetro: con él, nivelación; sin él, 100 %. Casos: cuota de 12.000 y del ITSGF de 9.000 → 3.000 de bonificación; con el criterio de ITSGF derogado → 12.000 de bonificación.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-079",
+    "titulo": "VAL 10.Uno.b): reducción por discapacidad (120.000 y 240.000)",
+    "norma": "Ley 13/1997 (Comunitat Valenciana), art. 10.Uno.b)",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean",
+    "citas": [
+      "[VAL 10.Uno.b)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a10",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "120.000 € para discapacidad del 33 % o más y 240.000 € desde el 65 % o con discapacidad intelectual o mental permanente del 33 %, además de la reducción por parentesco. El texto vigente a 31-12-2025 es el modificado por el Decreto-ley 14/2025, de 26 de diciembre, cuyos efectos exactos no se han podido verificar (S2): leer la versión del consolidado antes de fijar las cifras. Casos: hijo con discapacidad del 40 % sobre 600.000 → 600.000 - 100.000 - 120.000 = 380.000 de base; con discapacidad del 70 % → 600.000 - 100.000 - 240.000 = 260.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-080",
+    "titulo": "VAL 10.Uno.c): reducción del 95 % por la vivienda habitual del causante con límite 150.000",
+    "norma": "Ley 13/1997, art. 10.Uno.c)",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean",
+    "citas": [
+      "[VAL 10.Uno.c)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a10",
+    "depende_de": [
+      "s3b-079"
+    ],
+    "prioridad": "alta",
+    "descripcion": "95 % del valor de la vivienda habitual con límite de 150.000 € por sujeto pasivo, para cónyuge, ascendientes, descendientes y colateral mayor de 65 años conviviente dos años, con permanencia de cinco años. Casos: vivienda de 120.000 → 114.000; de 400.000 → el 95 % son 380.000 pero el límite deja 150.000; vivienda a un hermano de 50 años → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-081",
+    "titulo": "VAL 10.Dos: reducciones propias por empresa agrícola, patrimonio cultural, empresa y participaciones",
+    "norma": "Ley 13/1997, art. 10.Dos, números 1.º a 4.º",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean",
+    "citas": [
+      "[VAL 10.Dos.1.º]",
+      "[VAL 10.Dos.2.º]",
+      "[VAL 10.Dos.3.º]",
+      "[VAL 10.Dos.4.º]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a10",
+    "depende_de": [
+      "s3b-079"
+    ],
+    "prioridad": "media",
+    "descripcion": "Cuatro reducciones propias que se suman a las estatales del art. 20.2 LISD: 99 % por empresa individual agrícola (con el requisito singular de que la actividad no sea la principal fuente de renta del causante), 95 / 75 / 50 % por bienes del patrimonio cultural valenciano cedidos más de 20, 10 o 5 años, 99 % por empresa o negocio profesional y 99 % por participaciones con el 5 %/20 % y funciones de dirección. Casos: cesión cultural de 25 años de un bien de 200.000 → 190.000; cesión de 8 años → 100.000; empresa agrícola de 300.000 → 297.000.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-082",
+    "titulo": "VAL 10 bis: reducciones de las adquisiciones inter vivos",
+    "norma": "Ley 13/1997, art. 10 bis",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean",
+    "citas": [
+      "[VAL 10 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a10bis",
+    "depende_de": [
+      "s3b-081"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducciones inter vivos por parentesco (Grupos I y II), discapacidad (240.000 € desde el 65 % o discapacidad intelectual o mental del 33 %), empresa agrícola (99 %), empresa y negocio (99 %), participaciones (99 %) y una reducción del 95 % del importe donado a mujeres víctimas de violencia de género para adquirir vivienda habitual en la Comunitat. Casos: donación de 200.000 a un hijo con reducción de parentesco de inter vivos; donación de 100.000 a una mujer víctima de violencia de género para vivienda → 95.000 de reducción; la misma donación sin adquirir vivienda en la Comunitat → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-083",
+    "titulo": "VAL 11: tarifa propia del ISD (7,65 % a 34 %, tramos de 7.993,46)",
+    "norma": "Ley 13/1997, art. 11",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean",
+    "citas": [
+      "[VAL 11]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a11",
+    "depende_de": [
+      "s3b-079"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Escala de dieciséis tramos que arranca en 7.993,46 € al 7,65 % y termina en 781.916,75 € al 29,75 % con el resto al 34,00 %; los tramos son los de la antigua escala estatal pero con cortes propios (7.993,46 / 15.662,38 / 23.493,56 / 31.324,75 / 39.155,94 / 46.987,13 / 54.818,31 / 62.649,50 / 78.311,88 / 117.407,71 / 156.503,55 / 234.695,23 / 390.958,37 / 781.916,75) y cuotas 611,50 / 1.263,36 / 1.995,58 / 2.794,36 / 3.659,70 / 4.591,61 / 5.590,09 / … / 195.382,76. Transcribirla entera del texto, sin completar de memoria. Casos: base 15.662,38 → 1.263,36; base 20.000 → 1.263,36 + 9,35 % de 4.337,62 = 1.668,93 (el tramo de 1.995,58 empieza en 23.493,56).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-084",
+    "titulo": "VAL 12: coeficientes multiplicadores propios (tramos 390.657,87 / 1.965.309,58 / 3.936.629,28)",
+    "norma": "Ley 13/1997, art. 12",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean",
+    "citas": [
+      "[VAL 12]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a12",
+    "depende_de": [
+      "s3b-083"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Coeficientes I-II 1,0000 / 1,0500 / 1,1000 / 1,2000, III 1,5882 / 1,6676 / 1,7471 / 1,9059 y IV 2,0000 / 2,1000 / 2,2000 / 2,4000, con tramos de patrimonio preexistente en 390.657,87 / 1.965.309,58 / 3.936.629,28 € (los estatales son 402.753,11 / 2.007.380,43 / 4.020.770,98). Casos: patrimonio preexistente 395.000 y Grupo IV → 2,1000 en la Comunitat y 2,0000 en el módulo; 390.657,87 exactos y Grupo II → 1,0000 (el tramo siguiente exige «de más de»).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-085",
+    "titulo": "VAL 12 bis: bonificación del 99 %, la del Grupo III y la de discapacidad, con su calendario",
+    "norma": "Ley 13/1997, art. 12 bis (Ley 5/2025, DT 2.ª y DF 4.ª)",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean",
+    "citas": [
+      "[VAL 12 bis.1.a)]",
+      "[VAL 12 bis.1.c)]",
+      "[VAL 12 bis.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a12bis",
+    "depende_de": [
+      "s3b-079"
+    ],
+    "prioridad": "alta",
+    "descripcion": "99 % para Grupos I y II en mortis causa e inter vivos (cónyuge, padres, hijos, nietos y abuelos), 99 % para discapacidad del 65 % o intelectual o mental del 33 %, y Grupo III sin bonificación en 2025: el 25 % rige desde el 1-6-2026 y el 50 % desde el 1-6-2027. El módulo aplica hoy el 25 % al colateral (discrepancia D11). La fecha del devengo decide el porcentaje: modelarla como parámetro de ejercicio. Casos: hermano con cuota de 10.000 y devengo en 2025 → 0 de bonificación; el mismo devengo en 2026 → 2.500; hijo con cuota de 10.000 → 9.900.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-086",
+    "titulo": "VAL 12 ter: plazos propios de presentación",
+    "norma": "Ley 13/1997, art. 12 ter",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean",
+    "citas": [
+      "[VAL 12 ter]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a12ter",
+    "depende_de": [
+      "s3b-085"
+    ],
+    "prioridad": "media",
+    "descripcion": "Seis meses desde el fallecimiento en mortis causa (también en consolidaciones de dominio por muerte del usufructuario) y **un mes** en los demás supuestos, frente a los treinta días hábiles del art. 67 LISD: es un plazo propio más corto en días naturales. Además, un mes desde el incumplimiento para la autoliquidación complementaria. Casos: donación devengada el 1 de marzo → plazo hasta el 1 de abril; mortis causa del 1 de marzo → hasta el 1 de septiembre; incumplimiento del 10 de mayo → hasta el 10 de junio.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-087",
+    "titulo": "VAL 12 quáter: equiparación de las parejas de hecho al cónyuge",
+    "norma": "Ley 13/1997, art. 12 quáter",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/ISD.lean",
+    "citas": [
+      "[VAL 12 quáter]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a12quater",
+    "depende_de": [
+      "s3b-085"
+    ],
+    "prioridad": "media",
+    "descripcion": "La pareja de hecho se asimila al cónyuge en el ISD. Ampliar el tipo de parentesco y probar que el conviviente accede a la reducción de 100.000 € del art. 10.Uno.a) y a la bonificación del 99 % del art. 12 bis.1, y que sin acreditación queda como extraño con coeficiente 2,0000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-088",
+    "titulo": "VAL 8: mínimo exento del IP de 1.000.000 € para el devengo de 2025",
+    "norma": "Ley 13/1997, art. 8 (Ley 5/2025, efectos desde el 31-12-2025)",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/IP.lean",
+    "citas": [
+      "[VAL 8]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a8",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El mínimo exento es de 1.000.000 € para los hechos imponibles devengados desde el 31-12-2025; la redacción anterior fijaba 500.000 € generales y 1.000.000 € para discapacidad psíquica del 33 % o física o sensorial del 65 %, y la posterior (Ley 5/2026) lo sube a 2.000.000 € desde el 11-8-2026. El módulo aplica hoy los 2.000.000 € de 2026 (discrepancia D10). Casos: patrimonio de 1.500.000 → base 500.000; de 900.000 → base 0; de 2.500.000 → base 1.500.000 en 2025 y 500.000 en 2026.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3b-089",
+    "titulo": "VAL 9 y 9 bis: verificación de la escala del IP y de las deducciones de la cuota",
+    "norma": "Ley 13/1997, arts. 9 y 9 bis",
+    "fichero": "LeyEspanola/Territorial/CCAA/ComunitatValenciana/IP.lean",
+    "citas": [
+      "[VAL 9]",
+      "[VAL 9 bis]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-1998-8202/texto/bloque/a9",
+    "depende_de": [
+      "s3b-088"
+    ],
+    "prioridad": "media",
+    "descripcion": "La escala del art. 9 ya está transcrita y coincide con el texto (0,25 / 0,37 / 0,62 / 1,12 / 1,62 / 2,12 / 2,62 / 3,50 %, tramos 167.129,45 / 334.252,88 / 668.499,75 / 1.336.999,51 / 2.673.999,01 / 5.347.998,03 / 10.695.996,06 y cuotas 417,82 / 1.036,18 / 3.108,51 / 10.595,71 / 32.255,10 / 88.943,88 / 229.061,43): la tarea es añadir teoremas de comprobación de las cuotas acumuladas y formalizar las deducciones del art. 9 bis, que no están. Casos: base 167.129,45 → 417,82; base 200.000 → 417,82 + 0,37 % de 32.870,55 = 539,44; base 10.695.996,06 → 229.061,43.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3b-090",
+    "titulo": "Transversal: motor de liquidación autonómica con tarifa y coeficientes propios por Comunidad",
+    "norma": "Conjunto de las siete normas: tarifas y coeficientes de los arts. 633-1 y 633-3 (CAT), 9 y 10 (GAL), 23 y 24 (MAD), 11 y 12 (VAL), 15 (EXT)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Comun/ISD.lean",
+    "citas": [
+      "[CAT 633-1]",
+      "[GAL 9]",
+      "[MAD 24]",
+      "[VAL 11]",
+      "[EXT 15]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-6951/texto/bloque/a6-76",
+    "depende_de": [
+      "s3b-003",
+      "s3b-038",
+      "s3b-041",
+      "s3b-056",
+      "s3b-083",
+      "s3b-084"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Hoy `cuotaIntegraISD` y `cuotaTributariaISD` de la capa autonómica llaman a las funciones estatales, de modo que ninguna Comunidad liquida con su tabla. Esta tarea crea un registro de parámetros con tarifa (lista de tramos) y tabla de coeficientes por Comunidad y modalidad, con la estatal como valor por defecto cuando la Comunidad no tiene escala propia (Madrid en el ISD reproduce la estatal; Madrid, Galicia y la Valenciana en el IP tienen escala estatal, propia o ninguna). Casos: base 800.000 con un hijo en Cataluña → 153.000 de cuota íntegra frente a 200.122,67 con la estatal (34 % desde 797.555,08); base 100.000 en Galicia → 6.000 frente a 12.415,35 con la estatal. La tarea no formaliza ninguna cifra nueva: solo conecta las de las tareas anteriores. El fichero va en `CCAA/Comun/` y no en `<Comunidad>/<Impuesto>` porque lo consumen las siete Comunidades: es la única tarea del inventario que rompe el patrón, y se hace para no duplicar el motor siete veces.",
+    "tamano": "M"
+  }
+]

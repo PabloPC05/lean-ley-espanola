@@ -1,0 +1,1360 @@
+[
+  {
+    "id": "s3c-001",
+    "titulo": "Andalucía, art. 43.1.f y 43.1.g: tipos reducidos del 3,5 % para víctimas del terrorismo y para municipios con problemas de despoblación",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 43.1.f",
+      "Andalucía 43.1.g",
+      "Andalucía 7",
+      "Andalucía 8"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Extender el registro andaluz con las dos letras que el código omite, ambas al 3,5 % y con tope de 150.000 € sobre el valor del art. 10 LITPAJD: víctimas del terrorismo (colectivo .victimaDeTerrorismo, exigeViviendaHabitual := true) y adquisiciones en municipios con problemas de despoblación del art. 8 (colectivo .municipioConDespoblacion). El registro vive hoy en ITPAJDAutonomico.lean:762 y no se toca: el fichero nuevo define `andaluciaAmpliada` reutilizando ParametrosITPAJDAutonomico y demuestra que las dos entradas nuevas se seleccionan antes que el 6 % del art. 43.1.a. Casos con decide: familia de víctima de terrorismo que compra su vivienda habitual por 150.000 € tributa 5.250 € (3,5 %) y no los 9.000 € del 7 %; la misma compra por 150.000,01 € cae al 7 % (10.500,0007 €) por superar el tope; una vivienda de 140.000 € en un municipio del art. 8 tributa 4.900 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-002",
+    "titulo": "Andalucía, art. 43.2 y 43.3: cómputo del valor al 100 % del pleno dominio, prorrateo por cuota de participación, regla del cónyuge y garajes anejos",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 43.2",
+      "Andalucía 43.3",
+      "Andalucía 50.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "Modelar las tres reglas de aplicación del tipo reducido: (a) el valor se toma correspondiente al 100 % del pleno dominio de la vivienda y anejos; (b) si varios adquirentes compran, el tipo reducido se aplica a la parte proporcional de la base del adquirente que cumple la condición; (c) en matrimonios y parejas de hecho basta que lo cumpla uno; y (d) con una o dos plazas de garaje el tope se comprueba sobre la suma. Hace falta un campo nuevo en el hecho gravado (cuota de participación y número de anejos), que debe declararse como extensión local del HechoGravado. Casos: un matrimonio en el que solo la mujer es menor de 35 años y compran al 50 % una vivienda de 140.000 €: el 3,5 % se aplica a los 140.000 € por la regla del cónyuge, 4.900 €; dos hermanos al 50 % con solo uno de 30 años: el 3,5 % se aplica a 70.000 € y el 7 % a los otros 70.000 €, 7.350 € en total, y no 9.800 € del 7 % entero ni 4.900 € del 3,5 % entero.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-003",
+    "titulo": "Andalucía, art. 42: tipo del 0,3 % en los arrendamientos de inmuebles",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 42"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.ITPAJD.TransmisionesYActosJuridicos"
+    ],
+    "prioridad": "media",
+    "descripcion": "Sustituir la escala supletoria del art. 12.1 LITPAJD por el tipo único del 0,3 % en la modalidad de TPO de arrendamientos, con la dispensa de aportar el contrato si consta el depósito de la fianza del art. 36 de la Ley 29/1994 como dato booleano de la entrada. Casos: un arrendamiento de vivienda con base de 9.000 € liquida 27 € (0,3 %) y no los 36,01 € de la escala estatal; una renta anual de 60.000 € liquida 180 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-004",
+    "titulo": "Andalucía, art. 46: tipo reducido del 1 % para vehículos «0 emisiones», bicicletas, VMP y embarcaciones eléctricas o de energía solar y eólica",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 46"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Añadir al motor de bienes muebles el tipo andaluz del 1 % con la categoría ambiental como dato de la entrada (cero emisiones, ECO, ninguna) y el tipo de propulsión de la embarcación. El art. 46.4 excluye estos bienes del 8 % del art. 47, de modo que la prioridad entre los dos artículos es una regla que hay que probar. Casos: un turismo con distintivo cero emisiones de 30.000 € liquida 300 € y no los 1.200 € del 4 % estatal; el mismo turismo con distintivo C de 30.000 € y 12 CV fiscales liquida 1.200 €; una bicicleta de pedaleo asistido de 2.000 € liquida 20 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-005",
+    "titulo": "Andalucía, art. 47: tipo incrementado del 8 % para turismos y todoterreno de más de 15 CV fiscales, embarcaciones de recreo de más de 8 m y objetos de arte y antigüedades",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 47"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar el tipo del 8 % con tres puertas de entrada —caballos fiscales > 15, eslora > 8 m, y la consideración de objeto de arte o antigüedad de la Ley 19/1991— y la exclusión recíproca con el art. 46. Los caballos fiscales y la eslora son datos del vehículo; los precios medios de la Orden HFP son dato externo y no entran. Casos: un todoterreno de 16 CV fiscales y 25.000 € liquida 2.000 € (8 %) y no 1.000 € (4 %); uno de 15 CV exactos sigue al 4 %, 1.000 €; una embarcación de 9 m y 50.000 € liquida 4.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-006",
+    "titulo": "Andalucía, art. 44: tipo del 2 % en la adquisición de vivienda para reventa por profesionales inmobiliarios",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 44"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el 2 % con tope de 500.000 € del valor de la vivienda y anejos, exigiendo que el adquirente sea profesional inmobiliario sujeto a las Normas de Adaptación del PGC y que haga constar la intención de incorporar el inmueble al activo circulante. Casos: una sociedad inmobiliaria que compra una vivienda de 400.000 € para revender liquida 8.000 € (2 %) y no 28.000 € (7 %); la misma compra por 500.000,01 € liquida 35.000,0007 €; una sociedad que no declara la intención en la escritura no accede al 2 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-007",
+    "titulo": "Andalucía, arts. 45 y 51: tipos del 1 % y del 0,1 % en operaciones con sociedades de garantía recíproca o sociedades públicas de garantía",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 45",
+      "Andalucía 51"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar los dos tipos ligados a la garantía: el 1 % de TPO cuando la garantía sea de al menos el 50 % del precio y el 0,1 % de AJD en las operaciones con SGR y sociedades mercantiles del sector público andaluz. La entrada declara el porcentaje de garantía como racional. Casos: una compra de 200.000 € con garantía del 50 % por una SGR liquida 2.000 € de TPO (1 %) y no 14.000 € (7 %); con garantía del 49 % liquida 14.000 €; la escritura de la misma operación liquida 200 € de AJD (0,1 %) y no 2.400 € (1,2 %).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-008",
+    "titulo": "Andalucía, art. 48: bonificación del 100 % en la constitución y el ejercicio de la opción de compra vinculados a la dación en pago",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 48"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la primera bonificación de cuota del ITP andaluz como función que se resta después de la cuota íntegra: 100 % en los tres actos (dación en pago, constitución de la opción y ejercicio de la opción) cuando la dación es de la vivienda habitual en pago de la totalidad de la deuda hipotecaria y las partes formalizan un arrendamiento con opción de compra. Casos: la constitución de la opción de una vivienda de 180.000 € tiene una cuota de 1.800 € (1 % de la opción) y la bonificación la deja en 0 €; sin dación previa la bonificación no aplica y la cuota sigue en 1.800 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-009",
+    "titulo": "Andalucía, arts. 68, 69 y 66: plazo de dos meses desde el devengo para autoliquidar y de un mes para la complementaria",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 68",
+      "Andalucía 69",
+      "Andalucía 66"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.ReglamentoITPAJD"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar los plazos andaluces como regla de cómputo: dos meses desde el día siguiente al devengo para presentar e ingresar el ITP y el AJD, y un mes desde el hecho determinante del incumplimiento para la autoliquidación complementaria que pierde un beneficio fiscal. Es la única comunidad, con Canarias, que se separa de los 30 días hábiles estatales. Casos: una escritura de 5 de febrero de 2025 vence el 6 de abril de 2025 y no el 21 de marzo; presentada el 3 de abril está en plazo y el 7 de abril, fuera.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-010",
+    "titulo": "Andalucía, arts. 61, 62 y 63: comprobación de valores, valor de referencia y valoración vinculante a efectos del ITP",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 61",
+      "Andalucía 62",
+      "Andalucía 63"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar la regla andaluza de valor: la Agencia Tributaria de Andalucía no comprueba cuando la base es el valor de referencia del Catastro o el declarado si es mayor (arts. 10.2 y 46 LITPAJD), y la valoración a efectos de la base se emite en tres meses con carácter vinculante. El valor de referencia es dato externo: entra como campo de la entrada. Casos: vivienda escriturada por 200.000 € con valor de referencia de 220.000 €: la base es 220.000 € y no se abre comprobación, base 220.000 €; con valor de referencia de 180.000 € la base es 200.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-011",
+    "titulo": "Andalucía, art. 2: concepto autonómico de vivienda habitual con ocupación efectiva en doce meses y residencia de tres años",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ITPAJD.lean",
+    "citas": [
+      "Andalucía 2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el concepto al que remiten todos los tipos reducidos andaluces: ocupación efectiva y permanente en un plazo no superior a doce meses desde la adquisición o la terminación de las obras, con las excepciones del art. 2.2 y la asimilación de anejos y hasta dos plazas de garaje del 2.3. Casos: una vivienda no ocupada hasta el mes 13 no es habitual y pierde el 6 %; ocupada al mes 11 sí lo es; dos plazas de garaje compradas con la vivienda cuentan en el tope y una tercera no.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-012",
+    "titulo": "Aragón, art. 121-2: concesiones administrativas y actos asimilados al tipo general de operaciones inmobiliarias",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 121-2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la equiparación aragonesa: la constitución de concesiones y actos administrativos asimilados sobre bienes de titularidad pública calificables como inmuebles del art. 334 CC, y su ulterior transmisión, se liquidan con la escala del art. 121-1 y no con el tipo estatal. Casos: una concesión demanial de 500.000 € liquida 40.750 € con la escala aragonesa y no 35.000 € con el 7 % estatal; una de 100.000 € liquida 8.000 € igual que el 8 % del primer tramo.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-013",
+    "titulo": "Aragón, art. 121-3: tipo del 3 % en transmisiones de inmuebles con exención de IVA de los núms. 20.º y 22.º sin renuncia",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 121-3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el 3 % con las tres condiciones acumulativas: exención del art. 20.Uno.20.º o 22.º LIVA, adquirente empresario o profesional con derecho a deducir y ausencia de renuncia. Casos: una nave de 400.000 € adquirida por una sociedad con derecho a deducir sin renunciar liquida 12.000 € (3 %) y no 32.000 € (8 %); la misma nave si el transmitente renuncia a la exención tributa por IVA y no por TPO; si el adquirente es particular sin derecho a deducir se aplica el 8 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-014",
+    "titulo": "Aragón, arts. 121-6 y 123-2: cuotas fijas de 0, 20 y 30 € en vehículos de más de diez años y dispensa de autoliquidar",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 121-6",
+      "Aragón 123-2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar la primera escala de cuotas fijas por cilindrada y antigüedad del inventario: 0 € con más de 10 años y ≤ 1.000 cc, 20 € entre 1.001 y 1.500 cc y 30 € entre 1.501 y 2.000 cc, con el 4 % para el resto; y la dispensa de autoliquidar del art. 123-2 cuando la cuota es cero, con la sola validación mecánica del pago en las cuotas de 20 y 30 €. La cilindrada y los años de uso son datos del vehículo. Casos: un turismo de 12 años y 900 cc tiene cuota 0 € y no obligación de declarar; uno de 12 años y 1.400 cc paga 20 €; uno de 12 años y 2.400 cc paga el 4 % de su valor (1.200 € sobre 30.000 €); uno de 8 años y 900 cc paga el 4 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-015",
+    "titulo": "Aragón, art. 121-4: bonificación del 12,5 % de la cuota de TPO a menores de 35 años, discapacidad ≥ 65 % y mujeres víctimas de violencia",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 121-4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar la bonificación como minoración de la cuota íntegra, no como tipo: 12,5 % de la cuota del art. 121-1 para los tres colectivos, con valor real ≤ 100.000 €, y el resto de requisitos (residencia, no ser titular de otra vivienda, límite de renta) como datos de la entrada. Es la primera bonificación que hay que modelar en el repo y sirve de patrón para las demás comunidades. Casos: un menor de 35 años que compra su vivienda habitual por 100.000 € tiene una cuota de 8.000 € y paga 7.000 €; por 100.000,01 € no hay bonificación y paga 8.000,0008 €; una familia numerosa no accede a este artículo sino al 121-5.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-016",
+    "titulo": "Aragón, arts. 121-5 y 122-3: bonificación del 50 % en TPO y del 60 % en AJD a familias numerosas",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 121-5",
+      "Aragón 122-3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar las dos bonificaciones de las familias numerosas con la venta de la vivienda anterior entre los dos años anteriores y los cuatro posteriores, o la unión física con la contigua. Casos: una familia numerosa que compra su vivienda habitual por 150.000 € tiene 12.000 € de cuota de TPO y paga 6.000 €, y 2.250 € de AJD y paga 900 €; si no vende la anterior en el plazo no hay bonificación y paga 12.000 € y 2.250 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-017",
+    "titulo": "Aragón, art. 121-7: bonificación del 100 % en arrendamientos de vivienda y de fincas rústicas con renta anual de hasta 9.000 €",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 121-7"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto",
+      "LeyEspanola.ITPAJD.TransmisionesYActosJuridicos"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la bonificación total de la cuota de arrendamiento sobre la tarifa del art. 12.1 LITPAJD, con el límite de 9.000 € de renta anual y la extensión a las fincas rústicas con independencia del destino. Casos: un arrendamiento de vivienda con renta de 9.000 € tiene una cuota de 36,01 € con la escala y paga 0 €; con 9.000,01 € paga los 36,01 €; un arrendamiento de finca rústica de 20.000 € no se bonifica.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-018",
+    "titulo": "Aragón, arts. 121-8, 121-10 y 122-6: bonificaciones del 100 % en la cesión de derechos sobre VPO en construcción, la dación en pago y la novación hipotecaria",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 121-8",
+      "Aragón 121-10",
+      "Aragón 122-6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar las tres bonificaciones del 100 %: la cesión a un tercero de derechos sobre VPO en construcción antes de la calificación definitiva; la dación en pago de la vivienda habitual con arrendamiento con opción de compra, en sus tres actos; y la novación modificativa no exenta de los préstamos de los apartados II, III y IV del art. 4.2 de la Ley 2/1994. Casos: la cesión de derechos sobre una VPO de 120.000 € tiene 9.600 € de cuota y paga 0 €; la novación de un préstamo de 150.000 € tiene 2.250 € de AJD y paga 0 €; una novación no incluida en el art. 4.2 de la Ley 2/1994 paga los 2.250 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-019",
+    "titulo": "Aragón, art. 122-2: tipo del 2 % en las escrituras de transmisión con renuncia a la exención del IVA",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 122-2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el 2 % de los documentos notariales que documenten transmisiones de inmuebles con renuncia a la exención del art. 20.Dos LIVA, con la renuncia como dato booleano de la entrada. Casos: la escritura de una vivienda de 200.000 € con renuncia liquida 4.000 € y no 3.000 € del 1,5 % general; sin renuncia la operación está sujeta a IVA y no hay cuota gradual de AJD.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-020",
+    "titulo": "Aragón, arts. 122-5, 122-7 y 122-8: tipos reducidos de AJD en rehabilitación protegida, préstamos a microempresas y barreras arquitectónicas",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 122-5",
+      "Aragón 122-7",
+      "Aragón 122-8"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar los tres tipos de AJD que dependen de la finalidad del préstamo: 0,5 % para actuaciones protegidas de rehabilitación (con la calificación como condición resolutoria a dos años), bonificación del 50 % para préstamos a microempresas con residencia fiscal en Aragón y el 50 % del préstamo destinado a inmovilizado, y 0,1 % para barreras arquitectónicas de personas con discapacidad ≥ 65 %. Casos: un préstamo hipotecario de 60.000 € para rehabilitación protegida liquida 300 € y no 900 €; el mismo préstamo sin calificación de actuación protegida liquida 900 €; uno de 20.000 € a una microempresa liquida 450 € (50 % de 900 €).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-021",
+    "titulo": "Aragón, arts. 122-4 y 122-10: tipo del 0,1 % para sociedades de garantía recíproca y bonificación del 30 % de AJD a los colectivos del art. 121-4",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 122-4",
+      "Aragón 122-10"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el 0,1 % de los derechos reales de garantía a favor de una SGR con domicilio social en Aragón y la bonificación del 30 % de la cuota de AJD para menores de 35 años, discapacidad ≥ 65 % y mujeres víctimas de violencia con valor ≤ 100.000 €. Casos: una hipoteca de 200.000 € a favor de una SGR aragonesa liquida 200 € (0,1 %) y no 3.000 € (1,5 %); un menor de 35 años que compra por 100.000 € tiene 1.500 € de AJD y paga 1.050 €; por 100.000,01 € paga 1.500,00 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-022",
+    "titulo": "Aragón, art. 122-11: bonificación del 75 % de la cuota de AJD en los pactos sucesorios para después de los días",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 122-11"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la bonificación del 75 % de la cuota de documentos notariales de los pactos sucesorios para después de los días (Ley 3/2025, en vigor desde el 8-7-2025), con la fecha del devengo como entrada para distinguir los devengos anteriores y posteriores. Casos: un pacto sucesorio sobre bienes de 400.000 € devengado en agosto de 2025 tiene 6.000 € de AJD y paga 1.500 €; el mismo pacto devengado en junio de 2025 paga los 6.000 € porque la bonificación aún no regía.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-023",
+    "titulo": "Aragón, art. 121-11: tipo del 1 % en la adquisición de inmuebles para iniciar una actividad económica",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 121-11"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomico",
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar el 1 % con el valor catastral inferior a 150.000 €, la afectación en seis meses, un trabajador a jornada completa y el mantenimiento de cinco años; el valor catastral es dato externo de la entrada. Casos: un local de 120.000 € afecto a una actividad nueva con valor catastral de 90.000 € liquida 1.200 € y no 9.600 € (8 %); si el valor catastral es 150.000 € no hay tipo reducido y liquida 9.600 €; si el adquirente ejerció la misma actividad en Aragón en los últimos tres años no aplica.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-024",
+    "titulo": "Aragón, arts. 123-1 y 123-5: presentación de autoliquidaciones y autoliquidación mensual de metales preciosos",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ITPAJD.lean",
+    "citas": [
+      "Aragón 123-1",
+      "Aragón 123-5"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&tn=1&p=20250707",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.ReglamentoITPAJD"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar las reglas de presentación aragonesas: lugar (servicios provinciales y oficinas liquidadoras) y la autoliquidación mensual acumulada de los empresarios de compraventa de metales preciosos y bienes muebles usados, con el mes natural siguiente como plazo. Casos: un empresario con tres adquisiciones en marzo presenta una sola autoliquidación en abril; una operación aislada de un particular sigue el plazo general.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-025",
+    "titulo": "Asturias, art. 31 bis: tipo del 20 % para grandes tenedores y para edificios de viviendas de uso turístico",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean",
+    "citas": [
+      "Asturias 31 bis.1",
+      "Asturias 31 bis.2",
+      "Asturias 31 bis.3",
+      "Asturias 31 bis.4",
+      "Asturias 31 bis.5"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251202",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tipo más alto del ITP español y en vigor desde el 3-12-2025 (Ley 3/2025): 20 % cuando el adquirente sea gran tenedor —más de diez inmuebles residenciales, o más de cinco en zona de mercado residencial tensionado, con el umbral alternativo de superficie— o adquiera un edificio entero de viviendas de uso turístico; con las exclusiones del apartado 4 (promotor social y entidad sin ánimo de lucro, y sede social o centro de trabajo). Hay que modelar el número de inmuebles y la superficie como datos de la entrada y la zona tensionado como booleano. Casos: una sociedad que ya tiene doce viviendas compra una más por 200.000 € y liquida 40.000 € (20 %) y no 16.000 € (8 %); con nueve viviendas y 1.400 m² liquida 40.000 € por el umbral de superficie; con nueve viviendas y 800 m² fuera de zona tensionada liquida 16.000 €; un edificio de tres viviendas destinado al 25 % a uso turístico liquida el 20 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-026",
+    "titulo": "Asturias, art. 27: tipo del 3 % en la segunda o ulterior transmisión de vivienda protegida del Principado",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean",
+    "citas": [
+      "Asturias 27.1",
+      "Asturias 27.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251202",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Completar el tipo del 3 % que el registro ya tiene como `.viviendaDeProteccionOficial` con los dos requisitos que hoy faltan: que sea la segunda o ulterior transmisión y que el adquirente no resulte titular de más de una vivienda. Hacen falta dos datos de la entrada: el orden de la transmisión y el número de viviendas del adquirente. Casos: la segunda transmisión de una VPO de 180.000 € que será vivienda habitual de un adquirente sin otra vivienda liquida 5.400 € y no 14.400 € (8 %); la primera transmisión del mismo inmueble liquida 14.400 €; si el adquirente ya tiene dos viviendas liquida 14.400 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-027",
+    "titulo": "Asturias, art. 29: tipo del 2 % en las transmisiones de inmuebles con exención de IVA de los núms. 20.º, 21.º y 22.º",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean",
+    "citas": [
+      "Asturias 29"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251202",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el 2 % con la exención del art. 20.Uno LIVA y la ausencia de renuncia como datos de la entrada. Casos: una nave de 300.000 € adquirida sin renunciar a la exención liquida 6.000 € (2 %) y no 27.000 € (9 %); la misma nave con renuncia tributa por IVA y no por TPO.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-028",
+    "titulo": "Asturias, art. 32: tipos del 4 % en bienes muebles y del 8 % en vehículos de más de 15 CV fiscales, embarcaciones y objetos de arte",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean",
+    "citas": [
+      "Asturias 32.a",
+      "Asturias 32.b"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251202",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Sustituir el supletorio del art. 11.1.a LITPAJD por los dos tipos asturianos: 4 % general de muebles y semovientes y 8 % para turismos y todoterreno de más de 15 CV fiscales, embarcaciones de recreo de más de 8 m y objetos de arte y antigüedades. Casos: un turismo de 16 CV fiscales y 30.000 € liquida 2.400 € (8 %) y no 1.200 € (4 %); uno de 15 CV exactos liquida 1.200 €; una motocicleta de 8.000 € liquida 320 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-029",
+    "titulo": "Asturias, arts. 28 y 30: tipo del 3 % en la transmisión global de empresa y en la explotación agraria prioritaria",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean",
+    "citas": [
+      "Asturias 28",
+      "Asturias 30"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251202",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar los dos tipos del 3 %: los inmuebles incluidos en la transmisión de empresa individual o negocio profesional entre empleador y empleado o familiares hasta el tercer grado con permanencia de diez años, y la parte no reducida de la base de una explotación agraria prioritaria de la Ley 19/1995. Casos: un taller con local de 150.000 € transmitido a un empleado liquida 4.500 € (3 %) y no 12.000 € (8 %); el mismo local vendido a un tercero no familiar liquida 12.000 €; una explotación agraria prioritaria con base no reducida de 200.000 € liquida 6.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-030",
+    "titulo": "Asturias, arts. 34 bis, 36 y 39: tipos de AJD del 1,5 % en préstamos hipotecarios y renuncia al IVA y del 0,1 % para sociedades de garantía recíproca",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean",
+    "citas": [
+      "Asturias 34 bis",
+      "Asturias 36",
+      "Asturias 39"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251202",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar los tres tipos de AJD: 1,5 % en toda escritura de préstamo con garantía hipotecaria (no solo en la renuncia), 1,5 % en las transmisiones con renuncia a la exención del IVA y 0,1 % en la constitución y cancelación de garantías a favor de una SGR con domicilio social en Asturias. Casos: una hipoteca de 200.000 € liquida 3.000 € (1,5 %) y no 2.400 € (1,2 %); la cancelación de la misma hipoteca a favor de una SGR liquida 200 €; la escritura de una vivienda de 150.000 € con renuncia al IVA liquida 2.250 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-031",
+    "titulo": "Asturias, arts. 37 y 38: tipo del 0,3 % en obra nueva y división horizontal para alquiler y en la segunda transmisión destinada a arrendamiento",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean",
+    "citas": [
+      "Asturias 37",
+      "Asturias 38"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251202",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar el 0,3 % de los dos supuestos de fomento del alquiler, con las cinco causas de pérdida del beneficio y la subrogación del adquirente, y el plazo de diez años como dato de la entrada. Casos: una declaración de obra nueva de un edificio de 40 viviendas con base de 4.000.000 € liquida 12.000 € (0,3 %) y no 60.000 € (1,5 %); si una vivienda deja de estar arrendada dos años continuados se regulariza con intereses; la segunda transmisión de una vivienda de 200.000 € a una empresa inmobiliaria para alquilar liquida 600 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-032",
+    "titulo": "Asturias, art. 35: requisito de ser beneficiario de ayudas económicas en el tipo del 0,3 % de vivienda protegida",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean",
+    "citas": [
+      "Asturias 35"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251202",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Completar la entrada `.viviendaDeProteccionOficial` del registro de AJD con el requisito de que el adquirente sea beneficiario de ayudas económicas del Estado o del Principado para la adquisición de vivienda habitual de protección pública y que la operación no goce de la exención del art. 45 LITPAJD; son dos booleanos de la entrada. Casos: una VPO de 120.000 € adquirida con ayuda del Principado liquida 360 € (0,3 %) y no 1.800 € (1,5 %); sin ayuda liquida 1.800 €; si la operación está exenta, la cuota es 0 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-033",
+    "titulo": "Asturias, art. 32 bis: condición de segunda o ulterior transmisión en las zonas rurales en riesgo de despoblación",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ITPAJD.lean",
+    "citas": [
+      "Asturias 32 bis.1",
+      "Asturias 32 bis.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&tn=1&p=20251202",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Separar en el registro el tipo del 4/6 % de los colectivos personales —que alcanza a cualquier adquisición de vivienda habitual— del tramo de las zonas rurales, que la norma reserva a las **segundas o ulteriores** transmisiones. Hay que añadir el orden de la transmisión como dato de la entrada y probar que la primera transmisión en concejo rural no accede. Casos: la segunda transmisión de una vivienda de 200.000 € en un concejo en riesgo de despoblación liquida 12.000 € (6 %) y no 18.000 € (9 %); la primera transmisión del mismo inmueble liquida 18.000 €; un menor de 35 años que compra su primera vivienda por 200.000 € en zona urbana sí accede al 6 %, 12.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-034",
+    "titulo": "Illes Balears, art. 10.d).3.ª: tope de 350.000 € del tipo del 2 % de las familias numerosas y monoparentales (corrección de la cifra del repo)",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears 10.d).3.ª"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Corregir el tope: en 2025 la letra d).3.ª admite el 2 % para los primeros 270.151,20 € y el 8 % del exceso cuando el valor no supere **350.000 €** (y 270.151,20 € en la monoparental de categoría general); el repo usa 381.638,65 €, que es el 115 % de la orden de la Ley 4/2026. Hay que quitar la constante `topeBalearDeLasFamilias` del cálculo del tope y dejar el importe de la orden solo para el incremento del 40 % de la DA quinta como parámetro. Casos: familia numerosa con vivienda habitual de 350.000 €: 2 % de 270.151,20 más 8 % de 79.848,80, 11.790,93 €; por 350.000,01 € liquida la tarifa, 35.000,00 €; por 370.000 € liquida 29.600 € (y no los 13.390,93 € que hoy da el código).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-035",
+    "titulo": "Illes Balears, art. 17: tipo del 1,2 % del AJD de la primera vivienda habitual (corrección del registro)",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears 17",
+      "Illes Balears 15"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Sustituir la lista de tipos reducidos de AJD de 2026 (1 % para la vivienda habitual y 0,5 % para jóvenes, discapacidad y familias) por el único tipo de 2025: **1,2 %** para la primera vivienda habitual con valor ≤ 270.151,20 € y los requisitos de cuota ≥ 50 % y de no ser titular de otra vivienda, con pérdida del beneficio y complementaria en un mes. Casos: una primera vivienda habitual de 200.000 € soporta 2.400 € de cuota gradual (1,2 %) y no los 2.000 € del 1 % ni los 1.000 € del 0,5 %; por 270.151,21 € liquida el 1,5 % general, 4.052,27 €; un menor de 36 años compra por 200.000 € y tributa los mismos 2.400 €, sin tipo por colectivo.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-036",
+    "titulo": "Illes Balears, art. 14 quater: bonificación del 100 % de la primera vivienda habitual de menores de 30 años y personas con discapacidad ≥ 33 %",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears 14 quater",
+      "Illes Balears 10.c)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar la bonificación que deja la cuota en cero para el colectivo más usado de la comunidad: primera vivienda habitual de menores de 30 años o personas con discapacidad ≥ 33 %, valor ≤ 270.151,20 €, residencia previa de tres años en las islas, cuota ≥ 50 % y límite de base imponible del IRPF. Casos: un comprador de 28 años con residencia de tres años y renta dentro del límite compra por 250.000 €: la cuota del 4 % son 10.000 € y paga 0 €; con 29 años y residencia de dos años no hay bonificación y paga 10.000 €; un comprador de 31 años sin discapacidad paga el 4 %; con 30 años cumplidos ya no accede (la norma dice «menores de treinta»).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-037",
+    "titulo": "Illes Balears, art. 14: tipos del 0 % para ciclomotores y vehículos cero emisiones, del 2 % para ECO y del 8 % para más de 15 CV fiscales",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears 14.1",
+      "Illes Balears 14.2",
+      "Illes Balears 14.3",
+      "Illes Balears 14.4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar los cuatro tipos de vehículos con la etiqueta ambiental de la DGT como dato de la entrada: 0 % en ciclomotores (sin obligación de autoliquidar), 8 % en turismos y todoterreno de más de 15 CV fiscales, 0 % en cero emisiones y 2 % en ECO. La regla de prioridad importa: un turismo ECO de 16 CV fiscales está en las letras 2 y 4. Casos: un ciclomotor de 3.000 € liquida 0 €; un turismo ECO de 25.000 € y 12 CV fiscales liquida 500 € (2 %) y no 1.000 € (4 %); un turismo cero emisiones de 30.000 € liquida 0 €; un todoterreno de 16 CV fiscales y 40.000 € liquida 3.200 € (8 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-038",
+    "titulo": "Illes Balears, art. 10.b): tarifa propia de las plazas de garaje no anexas (8 % hasta 30.000 € y 9 % en adelante)",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears 10.b)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la segunda tarifa del art. 10 para las plazas de garaje calificables urbanísticamente como tales, salvo los garajes anexos a viviendas hasta un máximo de dos, que siguen la tarifa general: 8 % hasta 30.000 € y 9 % en el exceso, con cuota íntegra de 2.400 € en el punto de corte. Casos: un garaje no anexo de 30.000 € liquida 2.400 € y no los 2.400 € de la tarifa general (coinciden hasta el corte); uno de 45.000 € liquida 2.400 más 9 % de 15.000, 3.750 €, y no los 3.600 € de la tarifa general; dos garajes anexos a la vivienda siguen la tarifa general.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-039",
+    "titulo": "Illes Balears, art. 17 bis: tipo incrementado del 2 % en documentos notariales de inmuebles de valor igual o superior a 1.000.000 €",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears 17 bis"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el tipo incrementado del 2 % de la cuota gradual para transmisiones y constituciones de derechos reales sobre inmuebles de valor real o declarado igual o superior a 1.000.000 €, que convive con el 1,5 % general y con el 1,2 % del art. 17. Casos: la escritura de una vivienda de 1.000.000 € liquida 20.000 € (2 %) y no 15.000 € (1,5 %); por 999.999,99 € liquida 14.999,9999 €; una primera vivienda habitual de 1.200.000 € no accede al 1,2 % y liquida 24.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-040",
+    "titulo": "Illes Balears, arts. 11, 12 y 13: tipos del 3,5 % para empresas de nueva creación, del 0,5 % para el Parque Balear de Innovación Tecnológica y del 4 % con exención de IVA sin renuncia",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears 11",
+      "Illes Balears 12",
+      "Illes Balears 13"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar los tres tipos de TPO que no dependen de un colectivo personal: 3,5 % para la sede o centro de trabajo de sociedades y empresas de nueva creación (con los diez requisitos del apartado 1), 0,5 % para los inmuebles del Parque Balear de Innovación Tecnológica y 4 % para las transmisiones con exención de IVA de los núms. 20.º, 21.º y 22.º en las que el transmitente hace constar que no renuncia. Casos: una nave de 300.000 € en el parque tecnológico liquida 1.500 € y no 30.000 € (10 %); una empresa de nueva creación que compra su sede por 200.000 € liquida 7.000 € (3,5 %) y no 16.000 €; una nave de 200.000 € con exención y sin renuncia liquida 8.000 € (4 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-041",
+    "titulo": "Illes Balears, arts. 16, 18 y 19: tipos del 0,1 % para SGR y para hipotecas unilaterales a favor de la Administración, y del 2,5 % con renuncia al IVA",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears 16",
+      "Illes Balears 18",
+      "Illes Balears 19",
+      "Illes Balears 19 bis"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar los cuatro tipos de AJD distintos del general: 0,1 % en garantías a favor de una SGR con domicilio social en las islas, 0,1 % en hipotecas unilaterales a favor de una administración pública en garantía de aplazamientos, 2,5 % en las escrituras con renuncia a la exención del IVA y 0,6 % en bienes culturales incorporados a proyectos culturales, científicos o tecnológicos. Casos: una hipoteca de 100.000 € a favor de una SGR liquida 100 € y no 1.500 €; una vivienda de 200.000 € con renuncia al IVA liquida 5.000 € (2,5 %) y no 3.000 €; la compra de un bien cultural de 50.000 € liquida 300 € (0,6 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-042",
+    "titulo": "Illes Balears, arts. 14 quinquies, 14 sexties y 19 ter: deducción del 100 % de los excesos de adjudicación y bonificaciones del 99 % en suelo rústico",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears 14 quinquies",
+      "Illes Balears 14 sexties",
+      "Illes Balears 19 ter"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar las tres ventajas del suelo rústico y de las herencias: deducción del 100 % de la cuota de los excesos de adjudicación en adquisiciones por causa de muerte de los grupos I, II y III con acuerdo de los sujetos pasivos, bonificación del 99 % en transmisiones y arrendamientos de terrenos rústicos afectos a explotación agraria y la misma bonificación del 99 % en las escrituras de AJD. Casos: un exceso de adjudicación de 40.000 € en una herencia entre hermanos tiene 2.800 € de cuota y paga 0 €; sin acuerdo en la partición paga 2.800 €; la transmisión de una finca rústica de 200.000 € con explotación prioritaria tiene 16.000 € de cuota y paga 160 € (99 % de bonificación).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-043",
+    "titulo": "Illes Balears, DA quinta y DA tercera: el tope de valor como parámetro por isla y la remisión al valor de referencia",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears DA quinta",
+      "Illes Balears DA tercera"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Modelar el tope de 270.151,20 € como parámetro que la orden puede incrementar hasta el 40 % (máximo 378.211,68 €) por islas o zonas, con la regla de que el 4 % y el 2 % del art. 10 se aplican a los primeros 270.151,20 € y el exceso al 8 %, el 1,2 % del art. 17 a los primeros 270.151,20 € y el exceso al 1,5 % y la bonificación del art. 14 quater solo a los primeros 270.151,20 €; y la remisión de la DA tercera al valor de referencia del Catastro. Casos: con la orden de Mallorca en 331.859,70 €, una familia numerosa que compra por 350.000 € liquida 2 % de 270.151,20 más 8 % de 79.848,80; el mismo cálculo en Eivissa, con la orden en 378.211,68 €, no cambia la cuota porque el tramo del 2 % sigue topeado en 270.151,20 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-044",
+    "titulo": "Illes Balears, art. 10.a): la tarifa de tipo medio y las transmisiones de cuota indivisa",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ITPAJD.lean",
+    "citas": [
+      "Illes Balears 10.a)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&tn=1&p=20250724",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la regla del último párrafo del art. 10: la cuota se determina aplicando el tipo medio —la cuota de la tarifa sobre el valor total dividida por ese valor— a la base del sujeto pasivo, con el redondeo a dos decimales por exceso cuando el tercer decimal pasa de 5. Es la diferencia entre la escala del modelo y la norma en las cuotas indivisas. Casos: el 50 % de un inmueble de 800.000 €: la norma liquida 35.000 € (la mitad de los 70.000 € de la tarifa) y la escala del modelo aplicada a 400.000 € da 32.000 €; el 50 % de un inmueble de 1.400.000 € liquida 69.000 € (la mitad de 138.000 €) frente a 60.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-045",
+    "titulo": "Canarias, art. 31.1.a): el requisito de no ser titular de otra vivienda en el tipo del 5 % (corrección del modelo)",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 31.1.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Completar el tipo del 5 % que hoy se aplica a cualquier vivienda habitual de hasta 200.000 €: la norma exige que todos los contribuyentes sean personas físicas, que la vivienda sea su vivienda habitual, que la base con garajes y anejos no pase de 200.000 € y que el contribuyente **no sea propietario, nudo propietario ni usufructuario de otra vivienda** —o la transmita en escritura pública en dos años—, con la regla de la solidaridad del art. 35.7 LGT que limita el 5 % a la parte proporcional del contribuyente que cumple. Hacen falta dos datos de la entrada: número de viviendas en propiedad y la venta comprometida. Casos: una vivienda habitual de 180.000 € comprada por quien ya tiene otra que no vende en dos años liquida 11.700 € (6,5 %) y no 9.000 € (5 %); quien no tiene otra vivienda liquida 9.000 €; una compra al 50 % entre uno que cumple y otro que no liquida 5 % sobre 90.000 y 6,5 % sobre 90.000, 10.350 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-046",
+    "titulo": "Canarias, art. 31.1.b) y 31.1.c): tipos del 7 % y del 5,5 % en concesiones y del 1 % (o 0 %) en la opción de compra",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 31.1.b)",
+      "Canarias 31.1.c)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar los tipos canarios de concesiones —7 % sobre bienes inmuebles radicados en Canarias y 5,5 % sobre bienes muebles— y de la constitución de opción de compra sobre inmuebles, con el 0 % cuando se cumplen los requisitos de vivienda habitual y base ≤ 200.000 €. Casos: una concesión demanial de 500.000 € sobre un inmueble canario liquida 35.000 € (7 %) y no 35.000 € de la escala estatal; una concesión sobre bienes muebles de 100.000 € liquida 5.500 € (5,5 %); una opción de compra de vivienda habitual por 150.000 € liquida 0 € y la misma opción como segunda residencia liquida 1.500 € (1 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-047",
+    "titulo": "Canarias, art. 31.1.d), 31.1.e) y 31.1.f): tipos del 5,5 % en muebles, del 7 % en expedientes de dominio y del 7 % (o 5 %) en subasta",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 31.1.d)",
+      "Canarias 31.1.e)",
+      "Canarias 31.1.f)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar los tres tipos que faltan del art. 31.1: 5,5 % en bienes muebles y semovientes y derechos reales sobre ellos (frente al 4 % estatal), 7 % en expedientes de dominio, actas de notoriedad y certificaciones del art. 206 LH, y 7 % en las transmisiones por subasta judicial, administrativa o notarial, con el 5 % si el inmueble es vivienda habitual con base ≤ 200.000 €. Casos: un vehículo de 20.000 € liquida 1.100 € (5,5 %) y no 800 € (4 %); una vivienda de 300.000 € adjudicada en subasta judicial liquida 21.000 € (7 %) y no 19.500 € (6,5 %); la misma vivienda por 180.000 € y como vivienda habitual del adjudicatario liquida 9.000 € (5 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-048",
+    "titulo": "Canarias, art. 38 ter: cuotas fijas de 40, 70 y 115 € en vehículos de turismo con más de diez años",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 38 ter.1",
+      "Canarias 38 ter.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar la escala de cuotas fijas por cilindrada: 40 € hasta 1.000 cc, 70 € de 1.001 a 1.500 cc y 115 € de 1.501 a 2.000 cc, siempre con más de diez años de uso o matriculación; el resto de vehículos al 5,5 % del art. 31.1.d) y los **vehículos históricos** al tipo general con independencia de la antigüedad y la cilindrada. Casos: un turismo de 12 años y 900 cc paga 40 € y no el 5,5 % de su valor (220 € sobre 4.000 €); uno de 11 años y 1.800 cc paga 115 €; uno de 11 años y 2.200 cc paga el 5,5 % de su valor; un vehículo histórico de 2.500 cc paga el 5,5 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-049",
+    "titulo": "Canarias, art. 35: bonificación del 20 % de la cuota del 5 % para menores de 40 años y mujeres víctimas de violencia",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 35.1",
+      "Canarias 35.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar la bonificación del 20 % sobre la cuota resultante del 5 % del art. 31.1.a) y f), para la primera vivienda habitual de quien tiene 40 años o menos con rentas no superiores a 46.455 € más 6.825 € por persona del mínimo familiar, o de la mujer víctima de violencia de género, con la regla de la solidaridad tributaria del apartado 2. Casos: un comprador de 38 años con rentas de 40.000 € que adquiere su primera vivienda por 150.000 € tiene 7.500 € de cuota y paga 6.000 €; con rentas de 50.000 € paga los 7.500 €; una mujer víctima de violencia de género sin límite de renta paga 6.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-050",
+    "titulo": "Canarias, art. 35-bis: bonificaciones del 100 % en la dación en pago con arrendamiento con opción de compra",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 35-bis.1",
+      "Canarias 35-bis.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar la segunda bonificación del 100 % del inventario: la transmisión de la vivienda habitual al acreedor hipotecario en ejecución de la garantía cuando el transmitente sigue ocupándola con un arrendamiento con opción de compra de al menos cinco años, con el límite de la cuota de los primeros 100.000 € de base; y las bonificaciones del arrendamiento, la opción de compra y la transmisión en ejercicio de la opción. Casos: una dación de vivienda de 180.000 € tiene 9.000 € de cuota (5 %) y la bonificación se limita a los 5.000 € de los primeros 100.000 €, de modo que paga 4.000 €; con base de 90.000 € la bonificación cubre los 4.500 € y paga 0 €; sin arrendamiento posterior no hay bonificación.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-051",
+    "titulo": "Canarias, arts. 32, 33 y 33-bis: límites de renta de los tipos del 1 % de familias numerosas, discapacidad y monoparentales",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 32",
+      "Canarias 33",
+      "Canarias 33-bis"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Completar los tres tipos del 1 % con los requisitos que el modelo no comprueba: base imponible del IRPF de los miembros no superior a 46.455 € —más 18.200 € por cada hijo sobre el mínimo legal en familias numerosas y 6.825 € por persona del mínimo familiar en discapacidad y monoparentales—, grado de discapacidad ≥ 65 % y no ser titular de otra vivienda. Casos: una familia numerosa de tres hijos con bases de 60.000 € no accede al 1 % y liquida el 6,5 % de 180.000 €, 11.700 €; con bases de 50.000 € y tres hijos el límite es 46.455 + 18.200 = 64.655 € y accede, 1.800 €; una persona con discapacidad del 64 % no accede al 1 % del art. 33 y una del 65 % sí.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-052",
+    "titulo": "Canarias, art. 36: tipo del 1 % en documentos relativos a operaciones sujetas al IGIC o al IVA",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 36"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el segundo inciso del art. 36: el 1 % cuando el documento notarial se refiere a operaciones sujetas al IGIC o al IVA, frente al 0,75 % general. Es un dato booleano de la entrada (operación sujeta a IGIC o IVA). Casos: la escritura de una vivienda nueva de 200.000 € entregada con IVA liquida 2.000 € (1 %) y no 1.500 € (0,75 %); la de una vivienda usada entre particulares liquida 1.500 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-053",
+    "titulo": "Canarias, arts. 37.2 y 38 bis: tipo del 0,1 % para SGR y del 0 % en la novación de créditos hipotecarios",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 37.2",
+      "Canarias 38 bis"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar los dos tipos de AJD que faltan: 0,1 % en la constitución y cancelación de garantías a favor de una SGR con domicilio social en Canarias y 0 % en las escrituras de novación modificativa de créditos hipotecarios del art. 1 de la Ley 2/1994 cuando la modificación afecta al tipo de interés, al plazo o a ambos. Casos: una hipoteca de 150.000 € a favor de una SGR canaria liquida 150 € y no 1.125 €; una novación de tipo de interés de un préstamo de 200.000 € liquida 0 € y no 1.500 €; una novación que cambia el importe no está en el art. 38 bis y liquida 1.500 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-054",
+    "titulo": "Canarias, art. 39: plazo de un mes desde el devengo y régimen de la autoliquidación complementaria",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 39.1",
+      "Canarias 39.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.ReglamentoITPAJD"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el plazo canario de **un mes** desde que se causa el acto o contrato —que se separa de los 30 días hábiles estatales por la vía del art. 49.2 de la Ley 22/2009— y el mes para regularizar cuando se incumplen los requisitos de un beneficio fiscal. Casos: una escritura de 10 de marzo de 2025 vence el 10 de abril y no el 22 de abril; presentada el 9 de abril está en plazo y el 11 de abril, fuera.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-055",
+    "titulo": "Canarias, art. 38: requisitos formales, periodo de la base imponible y concepto de vivienda habitual",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ITPAJD.lean",
+    "citas": [
+      "Canarias 38.1",
+      "Canarias 38.2",
+      "Canarias 38.3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&tn=1&p=20251229",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar las reglas de acreditación de los beneficios canarios: certificación del cumplimiento de los requisitos, parte general de la base imponible del IRPF del periodo anterior al devengo para los límites de renta y concepto de vivienda habitual del art. 41 bis del RIRPF. Casos: una declaración con rentas del periodo del propio devengo no sirve para el límite y hay que tomar el año anterior; sin certificación acreditativa no se aplica el tipo reducido.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-056",
+    "titulo": "Cantabria, art. 9.2: escalón de 200.000 € en el tipo del 7 % de la vivienda habitual (corrección de la escala del repo)",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de medidas fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean",
+    "citas": [
+      "Cantabria 9.2",
+      "Cantabria 9.7"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Corregir el tipo de la vivienda habitual: en 2025 es un **escalón de valor** —7 % si el valor comprobado total es menor de 200.000 € y 9 % si es igual o mayor— y no la escala «7 % hasta 300.000 € y 9 % en el exceso» que usa `escalaHastaYGeneral (euros 300000) 700 900`. La corrección exige sustituir la forma del tipo por `.tipoPorTramo [hasta 199.999,99 → 700; en adelante → 900]` o una función equivalente sobre el valor comprobado. Casos: vivienda habitual con valor comprobado de 250.000 €: la norma liquida 22.500 € (9 % de todo) y el modelo actual 17.500 € (7 %); con 199.999 € liquida 13.999,93 € y con 200.000 € liquida 18.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-057",
+    "titulo": "Cantabria, art. 9.3: umbral de edad de 36 años y ámbito de la vivienda protegida (corrección del registro)",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de medidas fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean",
+    "citas": [
+      "Cantabria 9.3.a)",
+      "Cantabria 9.3.b)",
+      "Cantabria 9.3.c)",
+      "Cantabria 9.3.d)",
+      "Cantabria 9.3.e)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Corregir dos defectos del registro: la edad del `.joven` es **menos de 36 años cumplidos** (edad máxima 35) y no 39, y la `.viviendaDeProteccionOficial` del art. 9.3.d) **no exige** el destino a vivienda habitual —solo que no goce de la exención del art. 45 LITPAJD—, de modo que su entrada debe llevar `exigeViviendaHabitual := false`. Casos: un comprador de 37 años no accede al 4 % y liquida el 7 % de 180.000 €, 12.600 €, no los 7.200 € que hoy da el modelo; uno de 35 años sí accede, 7.200 €; una VPO de 150.000 € adquirida como segunda residencia va al 4 %, 6.000 €, y no al 9 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-058",
+    "titulo": "Cantabria, art. 9.4: tipo del 5 % en la adquisición de viviendas para inmediata rehabilitación",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de medidas fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean",
+    "citas": [
+      "Cantabria 9.4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el 5 % con los requisitos acumulativos: manifestación en la escritura, mantenimiento del uso de vivienda tres años, obras de al menos el 25 % del precio y ejecución en menos de dieciocho meses, con la documentación a presentar en el mes siguiente y la lista de obras del precepto. Casos: una vivienda de 120.000 € para rehabilitar con obras de 30.000 € (25 %) liquida 6.000 € (5 %) y no 8.400 € (7 %); con obras de 25.000 € (20,8 %) no hay tipo reducido y liquida 8.400 €; si no consta la finalidad en la escritura tampoco.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-059",
+    "titulo": "Cantabria, arts. 9.6 y 13.6: tipos del 3 % y del 0,05 % para personas con discapacidad del 65 % o más",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de medidas fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean",
+    "citas": [
+      "Cantabria 9.6",
+      "Cantabria 13.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el grado de discapacidad como dato de la entrada para distinguir los tres escalones cántabros: 4 % en TPO del 33 al 65 %, 3 % en TPO desde el 65 % y 0,05 % en AJD desde el 65 % (frente al 0,1 % del tramo inferior). Casos: una vivienda habitual de 200.000 € comprada por una persona con discapacidad del 70 % liquida 6.000 € (3 %) y no 8.000 € (4 %); con el 40 % liquida 8.000 €; la escritura de la misma compra con el 70 % liquida 100 € (0,05 %) y no 200 € (0,1 %).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-060",
+    "titulo": "Cantabria, arts. 9.5, 9.8, 9.10, 13.8 y 13.10: exención de IVA, sociedades de jóvenes empresarios, sector público y polígonos industriales",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de medidas fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean",
+    "citas": [
+      "Cantabria 9.5",
+      "Cantabria 9.8",
+      "Cantabria 9.10",
+      "Cantabria 13.8",
+      "Cantabria 13.10"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar los cinco tipos cántabros que no dependen de un colectivo personal: 4 % con exención de IVA de los núms. 20 y 22 y derecho a deducir; 3 % y 0,1 % para sociedades participadas íntegramente por menores de 36 años con sede o centro de trabajo; la bonificación del sector público institucional del art. 9.10; y 0,5 % para inmuebles de polígonos industriales con incremento de empleo del 10 %. Casos: una nave de 200.000 € con exención y sin renuncia liquida 8.000 € (4 %) y no 18.000 €; una sociedad de dos socios de 30 años liquida 6.000 € (3 %) en TPO y 200 € (0,1 %) en AJD; una nave de polígono de 300.000 € liquida 1.500 € (0,5 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-061",
+    "titulo": "Cantabria, arts. 13.3 y 13.7: tipos del 1 % (vivienda habitual), 2 % (préstamos hipotecarios) y 2 % (renuncia al IVA) en AJD",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de medidas fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean",
+    "citas": [
+      "Cantabria 13.3",
+      "Cantabria 13.7"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Completar los tipos de AJD: el 1 % de las escrituras que protocolicen la adquisición de vivienda habitual —que el registro ya tiene—, el **2 % de los documentos que formalicen préstamos con garantía hipotecaria** («en todo caso», sin excepción) y el 2 % de las primeras copias con renuncia expresa a la exención del IVA. Casos: una hipoteca de 200.000 € liquida 4.000 € (2 %) y no 3.000 € (1,5 %); una vivienda de 150.000 € con renuncia al IVA liquida 3.000 €; una vivienda habitual de 150.000 € sin renuncia liquida 1.500 € (1 %).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-062",
+    "titulo": "Cantabria, art. 9.9: solicitud expresa del tipo reducido y plazo de tres meses para la rectificación",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de medidas fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ITPAJD.lean",
+    "citas": [
+      "Cantabria 9.9"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&tn=1&p=20241230",
+    "depende_de": [
+      "LeyEspanola.ITPAJD.ReglamentoITPAJD"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar el requisito formal cántabro: los tipos reducidos deben solicitarse expresamente en el documento de la transmisión o en la rectificación presentada dentro de los **tres meses** siguientes al fin del plazo de autoliquidación, salvo el 5 % del art. 9.4. Casos: una autoliquidación que aplica el 4 % sin hacer constar la solicitud en la escritura se regulariza si la rectificación entra dentro de los tres meses siguientes al fin del plazo y no después; el plazo de autoliquidación de una escritura de 10 de marzo termina a los treinta días hábiles siguientes y el de la rectificación, tres meses después de ese día.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-063",
+    "titulo": "Castilla-La Mancha, arts. 19.2 y 19.6: tope de 180.000 € y condiciones de financiación, tasación y valor de referencia (corrección del registro)",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean",
+    "citas": [
+      "Castilla-La Mancha 19.2",
+      "Castilla-La Mancha 19.6",
+      "Castilla-La Mancha 22"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20230131",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Corregir el tope de 240.000 € por el de **180.000 €** y añadir las tres condiciones del art. 19.2: financiación de más del 50 % mediante préstamo hipotecario concertado con una entidad de la Ley 2/1981, valor del inmueble igual o superior a la tasación y valor declarado igual o superior al de referencia. Afecta a los dos tipos de vivienda habitual (6 % y 5 %). Casos: primera vivienda habitual de 200.000 € pagada al contado liquida 18.000 € (9 %) y no 12.000 € (6 %); financiada al 80 % con tasación de 200.000 € y valor de referencia de 190.000 € liquida 12.000 €; por 180.000,01 € liquida 16.200,0009 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-064",
+    "titulo": "Castilla-La Mancha, art. 19.2, párrafo segundo: tipos del 5, 4 y 3 % en las zonas de despoblación",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean",
+    "citas": [
+      "Castilla-La Mancha 19.2, 2.º",
+      "Castilla-La Mancha 19.5",
+      "Castilla-La Mancha 21.5"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20230131",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la gradación por zonas de la Ley 2/2021 con el grado —riesgo, intensa o extrema— como dato de la entrada: 5, 4 y 3 % en TPO de primera vivienda habitual y 3, 2 y 1 % en TPO de sede social, centro de trabajo o local de negocio, más 0,25, 0,15 y 0,10 % en AJD. Casos: una primera vivienda de 150.000 € en zona de extrema despoblación liquida 4.500 € (3 %) y no 9.000 € (6 %); la misma en zona de riesgo liquida 7.500 € (5 %); un local de 200.000 € en zona intensa liquida 4.000 € (2 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-065",
+    "titulo": "Castilla-La Mancha, art. 21.2: tipos del 0,75 y 0,50 % con tope de 180.000 € (corrección del registro)",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean",
+    "citas": [
+      "Castilla-La Mancha 21.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20230131",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Corregir el registro de AJD: el tipo general de la vivienda habitual es **0,75 %** con tope de 180.000 € y las tres condiciones del art. 19.2, y baja al **0,50 %** para menores de 36 años, discapacidad ≥ 65 %, familias numerosas y monoparentales; no existe el 0,25 % para jóvenes que el modelo aplica. Casos: una primera vivienda habitual de 150.000 € liquida 1.125 € (0,75 %) y no 375 € (0,25 %); si el comprador tiene 30 años liquida 750 € (0,50 %); por 180.000,01 € liquida 2.700,00015 € (1,5 % general).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-066",
+    "titulo": "Castilla-La Mancha, arts. 19.3 y 21.3: tipos del 6 % y del 0,75 % en la promesa u opción de compra de vivienda habitual de menores de 36 años",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean",
+    "citas": [
+      "Castilla-La Mancha 19.3",
+      "Castilla-La Mancha 21.3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20230131",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar los dos tipos de la promesa u opción de compra incluida en el arrendamiento: 6 % en TPO y 0,75 % en AJD cuando el sujeto pasivo tiene menos de 36 años, la opción es inscribible y la vivienda está calificada como protegida con ocupación en un mes. Casos: una opción de compra de 90.000 € para un arrendatario de 30 años sobre vivienda protegida liquida 5.400 € (6 %) y no 8.100 € (9 %); con 36 años cumplidos liquida 8.100 €; la escritura de la misma opción liquida 675 € (0,75 %) y no 1.350 € (1,5 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-067",
+    "titulo": "Castilla-La Mancha, arts. 19.4, 19.7 y 19.8: tipos del 4 % con exención de IVA, y del 5 % para empresas inmobiliarias y unidades económicas autónomas",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean",
+    "citas": [
+      "Castilla-La Mancha 19.4",
+      "Castilla-La Mancha 19.7",
+      "Castilla-La Mancha 19.8"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20230131",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar los tres tipos manchegos que no dependen de un colectivo personal: 4 % con exención de IVA de los núms. 20, 21 y 22 y derecho a deducir; 5 % para empresas inmobiliarias que incorporan la vivienda al activo circulante y la revenden en tres años; y 5 % para la transmisión de una unidad económica autónoma del art. 7.1.º LIVA con mantenimiento de plantilla y actividad cinco años. Casos: una nave de 300.000 € con exención y sin renuncia liquida 12.000 € (4 %) y no 27.000 € (9 %); una empresa inmobiliaria que compra una vivienda de 200.000 € para revender en tres años liquida 10.000 € (5 %); si no la vende en tres años regulariza al 9 % con intereses.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-068",
+    "titulo": "Castilla-La Mancha, art. 20: tipo del 6 % en la transmisión de bienes muebles y semovientes",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean",
+    "citas": [
+      "Castilla-La Mancha 20"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20230131",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "media",
+    "descripcion": "Sustituir el 4 % supletorio por el 6 % manchego en bienes muebles y semovientes y en los derechos reales sobre ellos, excepto garantía. Casos: un vehículo de 20.000 € liquida 1.200 € (6 %) y no 800 € (4 %); un caballo de 10.000 € liquida 600 €; una máquina de 50.000 € liquida 3.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-069",
+    "titulo": "Castilla-La Mancha, art. 21.4: tipo del 2,50 % en las escrituras con renuncia a la exención del IVA",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean",
+    "citas": [
+      "Castilla-La Mancha 21.4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20230131",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el 2,50 % de las primeras copias que documenten transmisiones con renuncia a la exención del art. 20.Dos LIVA, con la renuncia como dato booleano. Casos: la escritura de una vivienda de 200.000 € con renuncia liquida 5.000 € y no 3.000 € (1,5 %); sin renuncia la operación va por IVA y no hay cuota gradual.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-070",
+    "titulo": "Castilla-La Mancha, arts. 23 y 24: deducciones del 100 % en explotaciones agrarias (límite 5.000 €) y en la adquisición de local de negocios (límite 3.000 €)",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ITPAJD.lean",
+    "citas": [
+      "Castilla-La Mancha 23",
+      "Castilla-La Mancha 24"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&tn=1&p=20230131",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar las dos deducciones en cuota: 100 % con límite de 5.000 € en las operaciones de los arts. 9 a 13 de la Ley 19/1995, 50 % en explotaciones singulares y 10 % en preferentes, con el mantenimiento de la calificación cinco años y el domicilio fiscal en Castilla-La Mancha; y 100 % con límite de 3.000 € en la cuota gradual de la adquisición de local de negocios para constituir una empresa. Casos: una explotación agraria prioritaria con cuota de 12.000 € deduce 5.000 € y paga 7.000 €; una explotación preferente con cuota de 4.000 € deduce 400 € (10 %); un local de negocios de 200.000 € con cuota gradual de 3.000 € deduce 3.000 € y paga 0 €, y con 4.000 € de cuota deduce el límite de 3.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-071",
+    "titulo": "Castilla y León, art. 28.2: límite de base imponible del IRPF de 31.500 € que condiciona todos los tipos reducidos (corrección)",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos propios y cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean",
+    "citas": [
+      "Castilla y León 28.2.a)",
+      "Castilla y León 28.2.b)",
+      "Castilla y León 28.2.c)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20240514",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Añadir la puerta que el modelo no tiene: la suma de las bases imponibles totales menos el mínimo personal y familiar de todos los adquirentes no puede superar 31.500 € —37.800 € más 6.000 € por miembro adicional en familias numerosas—, con la venta de la vivienda anterior en un año para familias numerosas y discapacidad y la exigencia de primera vivienda para menores de 36 años y VPO. Afecta a los cinco tipos reducidos de TPO y a los cinco de AJD. Casos: dos compradores de 30 años con rentas de 40.000 € cada uno compran por 200.000 €: la norma liquida el 8 % (16.000 €) y el modelo el 4 % (8.000 €); con rentas de 15.000 € cada uno liquida 8.000 €; una familia numerosa con rentas de 45.000 € accede porque su límite es 37.800 €, y con 50.000 € no.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-072",
+    "titulo": "Castilla y León, arts. 25.3 y 26.2: exigencia de que **todos** los adquirentes cumplan la edad y la condición de primera vivienda",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos propios y cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean",
+    "citas": [
+      "Castilla y León 25.3.c)",
+      "Castilla y León 25.3.d)",
+      "Castilla y León 26.2.c)",
+      "Castilla y León 26.2.d)",
+      "Castilla y León 25.4",
+      "Castilla y León 26.3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20240514",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la regla de que el 4 % y el 0,5 % de los menores de 36 años exigen que **todos** los adquirentes tengan menos de 36 años y que la vivienda sea la primera de cada uno, y que los tipos del 0,01 % exigen además el municipio del art. 7.1.c). Hace falta el número de adquirentes y la edad máxima del grupo como datos de la entrada. Casos: dos compradores de 30 y 40 años al 50 % de una vivienda de 200.000 €: la norma liquida el 8 % (16.000 €) porque no todos son menores de 36 y el modelo el 4 % (8.000 €); dos de 30 años liquidan 8.000 €; dos de 30 años en municipio del art. 7.1.c) liquidan 20 € (0,01 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-073",
+    "titulo": "Castilla y León, arts. 24.1.b), 24.1.c) y 25.2: tipos del 5 % en muebles, del 7 % en concesiones y del 8 % en vehículos de más de 15 CV fiscales",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos propios y cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean",
+    "citas": [
+      "Castilla y León 24.1.b)",
+      "Castilla y León 24.1.c)",
+      "Castilla y León 25.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20240514",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto",
+      "LeyEspanola.ITPAJD.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar los tres tipos castellano-leoneses que faltan: 5 % en bienes muebles y semovientes, 7 % en concesiones administrativas y 8 % en turismos y todoterreno de más de 15 CV fiscales, embarcaciones y objetos de arte. Casos: un vehículo de 20.000 € con 12 CV fiscales liquida 1.000 € (5 %) y no 800 € (4 %); uno de 16 CV fiscales liquida 1.600 € (8 %); una concesión de 400.000 € liquida 28.000 € (7 %).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-074",
+    "titulo": "Castilla y León, arts. 26.1 y 26.4: tipos del 2 % con renuncia al IVA y del 0,5 % para sociedades de garantía recíproca",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos propios y cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean",
+    "citas": [
+      "Castilla y León 26.1",
+      "Castilla y León 26.4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20240514",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar los dos tipos de AJD que no dependen de colectivo: 2 % en las escrituras con renuncia a la exención del IVA y 0,5 % en la constitución de garantías cuyo sujeto pasivo sea una SGR con domicilio social en Castilla y León. Casos: una vivienda de 200.000 € con renuncia liquida 4.000 € (2 %) y no 3.000 €; una hipoteca de 200.000 € a favor de una SGR liquida 1.000 € (0,5 %) y no 3.000 €; una hipoteca a favor de un banco liquida 3.000 € (1,5 %).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-075",
+    "titulo": "Castilla y León, arts. 25.5, 25.6 y 26.5: tipos del 4 %, 2 % y 0,5 % en la adquisición de sede social o centro de trabajo",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos propios y cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean",
+    "citas": [
+      "Castilla y León 25.5",
+      "Castilla y León 25.6",
+      "Castilla y León 26.5"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20240514",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar los tres tipos de sede social: 4 % en TPO con domicilio fiscal y social en Castilla y León y mantenimiento de la empresa cinco años, 2 % en municipios del art. 7.1.c) y 0,5 % en AJD con los mismos requisitos. Casos: una empresa que compra su sede por 300.000 € e incrementa plantilla liquida 12.000 € (4 %) y no 27.000 €; si está en un municipio del art. 7.1.c) liquida 6.000 € (2 %); la escritura de la misma sede liquida 1.500 € (0,5 %).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3c-076",
+    "titulo": "Castilla y León, art. 25.7: tipo del 4 % sobre la base liquidable de las explotaciones agrarias de la Ley 19/1995",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos propios y cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean",
+    "citas": [
+      "Castilla y León 25.7"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20240514",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar el 4 % aplicable sobre la base liquidable que resulta después de las reducciones de los arts. 9, 10 y 11 de la Ley 19/1995, con el mantenimiento de la adquisición cinco años salvo fallecimiento. Casos: una explotación agraria con base de 300.000 € y reducción de 100.000 € liquida el 4 % de 200.000 €, 8.000 €, y no el 8 % de 300.000 €, 24.000 €; si no se mantiene cinco años se regulariza; una explotación sin reducción aplicable no accede al 4 % y liquida el 8 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-077",
+    "titulo": "Castilla y León, art. 27: bonificación del 100 % de la cuota de las comunidades de regantes",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos propios y cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean",
+    "citas": [
+      "Castilla y León 27"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20240514",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la bonificación del 100 % de los actos y negocios de las comunidades de regantes relacionados con obras declaradas de interés general, con la declaración de interés general como dato booleano de la entrada. Casos: la constitución de una hipoteca por una comunidad de regantes para una obra declarada de interés general tiene 1.500 € de cuota sobre 100.000 € y paga 0 €; si la obra no está declarada de interés general paga 1.500 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3c-078",
+    "titulo": "Castilla y León, arts. 28.1 y 28.3: conceptos del art. 10 y autoliquidación complementaria por incumplimiento posterior",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos propios y cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ITPAJD.lean",
+    "citas": [
+      "Castilla y León 28.1",
+      "Castilla y León 28.3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&tn=1&p=20240514",
+    "depende_de": [
+      "LeyEspanola.Territorial.ITPAJDAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar la remisión al art. 10 del texto refundido para el concepto de vivienda habitual, primera vivienda, grado de discapacidad, familia numerosa y base imponible total del IRPF, y la obligación de autoliquidación complementaria con intereses del art. 26.6 LGT cuando se incumplen los requisitos posteriores al devengo. Casos: una vivienda que deja de ser habitual antes de tres años obliga a complementaria; el incumplimiento con una cuota inicial de 8.000 € y un tipo aplicable del 8 % da una diferencia de 8.000 € más intereses; el cumplimiento íntegro no genera complementaria.",
+    "tamano": "S"
+  }
+]

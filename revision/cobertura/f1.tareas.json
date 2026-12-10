@@ -1,0 +1,948 @@
+[
+ {
+  "id": "f1-001",
+  "titulo": "Vocabulario y escalas de Navarra de 2025",
+  "fichero": "LeyEspanola/IRPFNavarra/Comun.lean",
+  "citas": [
+   "LIRPFN 58",
+   "LIRPFN 59.1",
+   "LIRPFN 60"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [],
+  "descripcion": "Módulo base del namespace: reutiliza LeyEspanola.IRPF.Tipos (Centimos, Saldo, PuntosBasicos, TramoEscala, aplicarEscala) y fija las dos escalas de 2025 como listas de TramoEscala. Escala general (11 tramos): 0-4.458 al 13 %, hasta 10.030 al 22 %, 21.175 al 25 %, 35.663 al 28 %, 51.266 al 36,5 %, 66.869 al 41,5 %, 89.159 al 44 %, 139.310 al 47 %, 195.034 al 49 %, 334.344 al 50,5 % y resto al 52 %. Escala del ahorro (6 tramos): 6.000 al 20 %, 10.000 al 22 %, 15.000 al 24 %, 200.000 al 26 %, 300.000 al 27 % y resto al 28 %. Con `cuotaGeneral` y `cuotaAhorro`. Casos: base 4.458 → 579,54 €; 89.159 → 30.626,21 €; 334.344 → 151.853,49 €; 400.000 → 186.014,37 €; ahorro 200.000 → 51.380 €; ahorro 300.000 → 78.380 €. Comprobar contra el manual 2025 (S4, escala publicada) que las cuotas acumuladas de cada tramo cuadran al céntimo.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-002",
+  "titulo": "Hecho imponible, rentas no sujetas y ámbito (arts. 1 a 6)",
+  "fichero": "LeyEspanola/IRPFNavarra/HechoImponible.lean",
+  "citas": [
+   "LIRPFN 1",
+   "LIRPFN 2",
+   "LIRPFN 3",
+   "LIRPFN 4",
+   "LIRPFN 5",
+   "LIRPFN 6"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-001"
+  ],
+  "descripcion": "Modela el art. 5 como tipo inductivo de las cinco clases de renta (trabajo, capital, actividades, incrementos y disminuciones, imputaciones) con la regla del origen o fuente; el art. 3 como predicado de mundialidad (se grava aunque el pagador resida fuera y la renta se produzca fuera); el art. 6 con sus tres supuestos de no sujeción. Para el art. 4 engancha con ConvenioNavarra.Territorio y deja la exacción como remisión: `exaccionNavarra p` es cierto solo si la residencia habitual es Navarra y, en tributación conjunta, si allí reside el miembro con mayor base liquidable. Casos: renta obtenida en Francia por residente navarro → sujeta; residente en La Rioja con renta navarra → no sujeta en Navarra; unidad familiar con mayor base en Navarra que opta por conjunta → sujeta.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-003",
+  "titulo": "Exenciones del art. 7, letras a) a j)",
+  "fichero": "LeyEspanola/IRPFNavarra/ExencionesI.lean",
+  "citas": [
+   "LIRPFN 7a",
+   "LIRPFN 7b",
+   "LIRPFN 7c",
+   "LIRPFN 7d",
+   "LIRPFN 7e",
+   "LIRPFN 7f",
+   "LIRPFN 7g",
+   "LIRPFN 7h",
+   "LIRPFN 7i",
+   "LIRPFN 7j"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-002"
+  ],
+  "descripcion": "Un predicado decidible por letra (renta exenta sí/no) con sus requisitos y límites como campos. La letra a) lleva el límite de 60.100 € y la exigencia de gravamen análogo en el país de destino; la j) el límite por primas (28.000 €/52.000 € según la prestación). Casos por letra: indemnización por despido dentro y por encima del límite legal (7.b); prestación por viudedad (7.c) frente a una prestación privada (no exenta); salario percibido en el extranjero por 60.000 € (exento) y 60.200 € (excedido).",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-004",
+  "titulo": "Exenciones del art. 7, letras k) a z)",
+  "fichero": "LeyEspanola/IRPFNavarra/ExencionesII.lean",
+  "citas": [
+   "LIRPFN 7k",
+   "LIRPFN 7l",
+   "LIRPFN 7m",
+   "LIRPFN 7n",
+   "LIRPFN 7o",
+   "LIRPFN 7p",
+   "LIRPFN 7q",
+   "LIRPFN 7r",
+   "LIRPFN 7s",
+   "LIRPFN 7t",
+   "LIRPFN 7u",
+   "LIRPFN 7v",
+   "LIRPFN 7w",
+   "LIRPFN 7x",
+   "LIRPFN 7y",
+   "LIRPFN 7z"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-002"
+  ],
+  "descripcion": "Aquí están las dos letras que la Ley Foral 17/2025 reescribió con efectos de 1-1-2025: la y) (subvenciones a la compra de vehículos, ordenadores y electrodomésticos, y ayudas al aislamiento térmico) y la z) (ayudas de la PAC, con ordinal 1.º de FEAGA y límite de 20.000 € y ordinal 2.º nuevo de transformación de flotas, también con 20.000 €). Modela cada letra con sus requisitos y su límite. Casos: ayuda FEAGA de 25.000 € a agricultor a título principal (exenta hasta 20.000 €); eco-régimen sin límite; ayuda a la compra de vehículo (7.y); beca de una entidad privada (7.h, no exenta).",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-005",
+  "titulo": "Estimación de rentas y operaciones vinculadas (arts. 8 y 9)",
+  "fichero": "LeyEspanola/IRPFNavarra/EstimacionDeRentas.lean",
+  "citas": [
+   "LIRPFN 8",
+   "LIRPFN 9"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-002"
+  ],
+  "descripcion": "El art. 8 permite estimar la renta a valor normal de mercado; el 9 ajusta las operaciones vinculadas al mismo valor. Formaliza la estructura del cálculo dejando el valor de mercado como parámetro explícito (`valorDeMercado : Centimos`) y un predicado de si procede la estimación, con el caso de la operación entre partes vinculadas por debajo de mercado. Docstring: es una remisión a valor de mercado, no una regla cerrada. Casos: venta a sociedad del propio socio por 100.000 € con valor de mercado de 150.000 € → ajuste de 50.000 €; operación con tercero independiente → sin ajuste.",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-006",
+  "titulo": "Sujetos pasivos, atribución de rentas y entidades (arts. 10, 11, 47 a 49)",
+  "fichero": "LeyEspanola/IRPFNavarra/SujetosYAtribucion.lean",
+  "citas": [
+   "LIRPFN 10",
+   "LIRPFN 11",
+   "LIRPFN 47",
+   "LIRPFN 48",
+   "LIRPFN 49"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-002"
+  ],
+  "descripcion": "Tipo de sujeto pasivo (persona física, unidad familiar, entidad en atribución), regla de atribución a socios, comuneros y partícipes según las normas o los estatutos, y cálculo de la renta atribuible (art. 49). Casos: sociedad civil con dos socios al 50 % que gana 10.000 € → 5.000 € a cada uno; atribución a un socio sin participación en beneficios; entidad en atribución que tributa en el Impuesto sobre Sociedades (no atribuye).",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-007",
+  "titulo": "Base imponible y compartimentos (art. 12)",
+  "fichero": "LeyEspanola/IRPFNavarra/BaseImponible.lean",
+  "citas": [
+   "LIRPFN 12"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-001"
+  ],
+  "descripcion": "Define `baseImponibleGeneral` y `baseImponibleAhorro` como saldos con signo y la remisión a las reducciones del art. 55, con la invariante de que la suma de ambos compartimentos es la renta del período menos las reducciones. Casos: rentas generales de 30.000 € y del ahorro de -2.000 € → ahorro -2.000 € que se compensa según el art. 54; rentas solo del trabajo.",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-008",
+  "titulo": "Rendimientos del trabajo: concepto y contraprestaciones (arts. 13 y 14)",
+  "fichero": "LeyEspanola/IRPFNavarra/RendimientosTrabajo.lean",
+  "citas": [
+   "LIRPFN 13",
+   "LIRPFN 14"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-007"
+  ],
+  "descripcion": "Tipo inductivo de rendimientos del trabajo y las 24 letras del art. 14 (sueldos, dietas, planes de pensiones, prestaciones, stock options). Modela la calificación (trabajo sí/no) y la imputación al período. Casos: beca de investigación (trabajo), dieta con y sin pernoctación (exceso que tributa), entrega de acciones a trabajadores, prestación de un plan de pensiones.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-009",
+  "titulo": "Rendimiento neto del trabajo, gastos e individualización (arts. 17 a 19)",
+  "fichero": "LeyEspanola/IRPFNavarra/RendimientosTrabajoNeto.lean",
+  "citas": [
+   "LIRPFN 17",
+   "LIRPFN 18",
+   "LIRPFN 19"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-008"
+  ],
+  "descripcion": "Cadena del rendimiento neto: rendimiento íntegro menos gastos deducibles (cotizaciones, colegios profesionales con su límite, defensa jurídica), reducción por rendimientos notoriamente irregulares y reducción por obtención de rendimientos del trabajo, con el suelo de que el neto no sea negativo (art. 17). Individualización en el 19. Casos: 30.000 € de sueldo con 2.000 € de cotizaciones; indemnización de 10 años de servicio (reducción del 30 %); dos perceptores en la unidad familiar con rentas del trabajo.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-010",
+  "titulo": "Retribuciones en especie y su valoración (arts. 15, 16 y DA 1.ª)",
+  "fichero": "LeyEspanola/IRPFNavarra/RentasEnEspecie.lean",
+  "citas": [
+   "LIRPFN 15",
+   "LIRPFN 16",
+   "LIRPFN DA1"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-008"
+  ],
+  "descripcion": "Las 23 letras del art. 15 (vivienda, vehículo, préstamos, seguros, manutención) y las reglas de valoración del art. 16: coste de adquisición más el ingreso a cuenta, con las reglas específicas de vivienda (10 %/5 %) y vehículo (20 %) y la exclusión de las cantidades que no son retribución (DA 1.ª). Casos: vivienda cedida con valor catastral de 20.000 € → 2.000 € (10 %); vehículo de 30.000 € → 6.000 € (20 %); préstamo de la empresa al 0 % con tipo legal del 4 %; seguro de enfermedad de 1.000 € (exento hasta 500 € por persona).",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-011",
+  "titulo": "Capital inmobiliario: ingresos, gastos y reducciones (arts. 20, 24, 25 y 26)",
+  "fichero": "LeyEspanola/IRPFNavarra/CapitalInmobiliario.lean",
+  "citas": [
+   "LIRPFN 20",
+   "LIRPFN 24",
+   "LIRPFN 25",
+   "LIRPFN 26"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-007"
+  ],
+  "descripcion": "Rendimiento neto inmobiliario: ingresos, gastos del art. 25 (amortización del 3 % sobre el mayor entre coste y valor catastral, comunidad, tributos, seguros, reparaciones) y las reducciones del art. 25.2 en la redacción vigente en 2025: 70 % por arrendamiento intermediado, 90 % si además la vivienda está en zona de mercado residencial tensionado, 50 % en zona tensionada con arrendamiento a vivienda permanente y 60 % (DA 30.ª, comprobar orden de aplicación), con la exigencia de contrato registrado en el Registro de Contratos de Arrendamiento de Vivienda de Navarra. Casos: alquiler de 12.000 € con 3.000 € de gastos y 1.000 € de amortización → 8.000 €; reducción del 90 % sobre 8.000 €; usufructo entre parientes del art. 26 (50 % del valor catastral como rendimiento mínimo).",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-012",
+  "titulo": "Capital mobiliario (arts. 21 a 23 y 27 a 32)",
+  "fichero": "LeyEspanola/IRPFNavarra/CapitalMobiliario.lean",
+  "citas": [
+   "LIRPFN 21",
+   "LIRPFN 22",
+   "LIRPFN 23",
+   "LIRPFN 27",
+   "LIRPFN 28",
+   "LIRPFN 29",
+   "LIRPFN 30",
+   "LIRPFN 31",
+   "LIRPFN 32"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-007"
+  ],
+  "descripcion": "Clasificación de los rendimientos del capital mobiliario (dividendos, intereses, seguros de vida e invalidez, rentas vitalicias) con el reparto entre parte general y parte del ahorro que fija el art. 54.1.a). Gastos de administración y custodia del art. 32 y las 16 letras del art. 30 con los porcentajes de rendimiento implícito de los seguros (p. ej. el 1,25 % del valor de rescate para rentas vitalicias). Casos: dividendo de 1.000 € → parte del ahorro; renta vitalicia de 12.000 € con valor de rescate de 200.000 €; seguro de vida con prestación de 60.000 € y primas de 50.000 €; rendimientos que el art. 31 excluye (devolución de prima).",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-013",
+  "titulo": "Actividades económicas: concepto y rendimiento neto (arts. 33 a 35)",
+  "fichero": "LeyEspanola/IRPFNavarra/ActividadesEconomicas.lean",
+  "citas": [
+   "LIRPFN 33",
+   "LIRPFN 34",
+   "LIRPFN 35"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-007"
+  ],
+  "descripcion": "Rendimiento neto en estimación directa: ingresos computables, gastos deducibles con sus reglas (amortizaciones, provisiones, gastos de difícil justificación), reglas de imputación y el límite del 70 % de ingresos sujetos a retención del art. 62.10. Casos: ingreso de 50.000 € con 20.000 € de gastos y 5.000 € de amortización → 25.000 €; gasto no deducible (multa); provisión por insolvencia (no deducible); actividad con retenciones del 90 % de los ingresos.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-014",
+  "titulo": "Estimación directa especial y estimación objetiva (art. 36)",
+  "fichero": "LeyEspanola/IRPFNavarra/EstimacionDirectaEspecial.lean",
+  "citas": [
+   "LIRPFN 36",
+   "LIRPFN DA32",
+   "LIRPFN DA47"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-013"
+  ],
+  "descripcion": "Los 27 apartados del art. 36: ámbito de la estimación directa simplificada y de la **estimación directa especial** (régimen propio de Navarra, sin equivalente estatal), los coeficientes por actividad, los límites de exclusión de la DA 47.ª y la renuncia. Los índices y módulos publicados cada año son parámetros, no constantes. Casos: actividad con volumen de 300.000 € (dentro) y 400.000 € (fuera del régimen); determinación del rendimiento por coeficiente sobre ingresos; renuncia con efectos para el año siguiente.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-015",
+  "titulo": "Elementos afectos e individualización (arts. 37 y 38)",
+  "fichero": "LeyEspanola/IRPFNavarra/ElementosAfectos.lean",
+  "citas": [
+   "LIRPFN 37",
+   "LIRPFN 38"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-013"
+  ],
+  "descripcion": "Requisitos de la afectación de bienes a la actividad (uso, contabilización, no afectación de bienes indivisibles) y regla de individualización de los rendimientos de actividades. Casos: vivienda parcialmente afectada (30 %); elemento adquirido con el 50 % del cónyuge; actividad ejercida por ambos cónyuges con bienes comunes.",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-016",
+  "titulo": "Incrementos y disminuciones de patrimonio: concepto e importe (arts. 39 a 42)",
+  "fichero": "LeyEspanola/IRPFNavarra/IncrementosDePatrimonio.lean",
+  "citas": [
+   "LIRPFN 39",
+   "LIRPFN 40",
+   "LIRPFN 41",
+   "LIRPFN 42"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-007"
+  ],
+  "descripcion": "Los 33 apartados del art. 39 (supuestos de incremento y de disminución, incluidos los premios y las pérdidas), el criterio general del art. 40 (valor de transmisión menos valor de adquisición, con gastos) y las reglas de los arts. 41 y 42. Casos: venta de acciones por 12.000 € compradas por 8.000 € → 4.000 €; transmisión con gastos de notaría y plusvalía municipal; pérdida por deterioro no realizada (no computa); adquisición por herencia.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-017",
+  "titulo": "Normas específicas de los incrementos (art. 43)",
+  "fichero": "LeyEspanola/IRPFNavarra/IncrementosNormasEspecificas.lean",
+  "citas": [
+   "LIRPFN 43"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-016"
+  ],
+  "descripcion": "Los 20 apartados del art. 43: transmisión de acciones con derechos de suscripción, transmisiones de inmuebles con amortización, operaciones a plazos, permutas y los supuestos de no computación. Casos: venta de acciones con derechos de suscripción por 2.000 €; inmueble arrendado con amortización acumulada que reduce el valor de adquisición; permuta de solar por vivienda.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-018",
+  "titulo": "Exención por reinversión e incrementos no justificados (arts. 44 a 46)",
+  "fichero": "LeyEspanola/IRPFNavarra/ReinversionYNoJustificados.lean",
+  "citas": [
+   "LIRPFN 44",
+   "LIRPFN 45",
+   "LIRPFN 46"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-016"
+  ],
+  "descripcion": "Reinversión en vivienda habitual y en elementos afectos (art. 45, con sus 10 apartados: plazo de dos años, reinversión parcial, incumplimiento y regularización), la presunción de incremento no justificado del art. 44 y la individualización del art. 46. Casos: venta de vivienda por 200.000 € reinvertida íntegra en 24 meses (exenta); reinversión de 150.000 € sobre 200.000 € (exención proporcional); bien no justificado de 30.000 €; reinversión en 4 años (fuera de plazo).",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-019",
+  "titulo": "Transparencia fiscal internacional (art. 51)",
+  "fichero": "LeyEspanola/IRPFNavarra/TransparenciaFiscal.lean",
+  "citas": [
+   "LIRPFN 51"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-006"
+  ],
+  "descripcion": "Los 35 apartados del art. 51: entidades afectadas, rentas imputables (pasivas), importe de la imputación, límites y la deducción por el impuesto pagado en el extranjero del art. 51.8, que vuelve en la cuota diferencial (art. 66.c). Casos: sociedad en país de baja tributación con rentas pasivas de 50.000 €; entidad con actividad económica real (no se imputa); deducción por el impuesto extranjero en la cuota diferencial.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-020",
+  "titulo": "Instituciones de inversión colectiva y derechos de imagen (arts. 52 y 52 bis)",
+  "fichero": "LeyEspanola/IRPFNavarra/InstitucionesDeInversion.lean",
+  "citas": [
+   "LIRPFN 52",
+   "LIRPFN 52 bis"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-006"
+  ],
+  "descripcion": "Régimen de los socios de IIC: imputación de resultados, diferimiento por reinversión del art. 52.2 con los requisitos del ordinal 3.º, y la imputación de rentas por cesión de derechos de imagen del art. 52 bis con su deducción del apartado 4. Casos: fondo que reparte 3.000 € (imputación en la parte del ahorro); traspaso entre fondos (no computa); reembolso de 20.000 € con diferimiento incumplido; cesión de derechos de imagen a sociedad interpuesta.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-021",
+  "titulo": "Personas trabajadoras desplazadas (art. 52 ter)",
+  "fichero": "LeyEspanola/IRPFNavarra/Desplazados.lean",
+  "citas": [
+   "LIRPFN 52 ter"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-008"
+  ],
+  "descripcion": "Régimen especial de trabajadores desplazados a Navarra: requisitos del desplazamiento, exención de los rendimientos del trabajo con su límite, tributación por la escala propia y comunicación de la opción (modelos 149 y 150). Casos: desplazado con 100.000 € de retribución (exención y límite); desplazamiento desde territorio común (sí) frente a uno interno (no); renuncia dentro del plazo.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-022",
+  "titulo": "Integración y compensación de rentas (arts. 53 y 54)",
+  "fichero": "LeyEspanola/IRPFNavarra/IntegracionYCompensacion.lean",
+  "citas": [
+   "LIRPFN 53",
+   "LIRPFN 54"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-008",
+   "f1-011",
+   "f1-012",
+   "f1-013",
+   "f1-016"
+  ],
+  "descripcion": "Art. 53: la parte general suma los rendimientos y el saldo de incrementos no exentos, con la compensación limitada al 25 % del saldo positivo y el arrastre de cuatro años. Art. 54: la parte especial del ahorro con sus dos letras y la misma mecánica de compensación. Casos: rendimientos del trabajo de 20.000 € y pérdida patrimonial de 10.000 € → compensación limitada a 5.000 € (25 % de 20.000) y 5.000 € pendientes; ahorro con intereses de 1.000 € y pérdida de 2.000 € → 1.000 € compensados y 1.000 € pendientes.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-023",
+  "titulo": "Reducciones de la parte general distintos del mínimo familiar (art. 55.1 a 55.3)",
+  "fichero": "LeyEspanola/IRPFNavarra/ReduccionesBase.lean",
+  "citas": [
+   "LIRPFN 55.1",
+   "LIRPFN 55.2",
+   "LIRPFN 55.3",
+   "LIRPFN DA10",
+   "LIRPFN DA13",
+   "LIRPFN DA14",
+   "LIRPFN DA15"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-022"
+  ],
+  "descripcion": "Aportaciones y contribuciones a sistemas de previsión social con los límites del art. 55.1 (límite general, límite del 30 % de los rendimientos netos del trabajo, 1.000 € del cónyuge sin rentas, excesos de los cinco años siguientes), pensiones compensatorias y anualidades por alimentos del art. 55.2, y la remisión del 55.3 a las DA 10.ª (productos paneuropeos) y 13.ª a 15.ª (discapacidad, patrimonio protegido y mutualidad de deportistas). Casos: 10.000 € de aportación con rendimientos netos de 30.000 € (límite del 30 %); aportación al cónyuge sin rentas de 1.000 €; pensión compensatoria de 6.000 €; exceso que se arrastra.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-024",
+  "titulo": "Mínimo familiar como reducción de la base (art. 55.4)",
+  "fichero": "LeyEspanola/IRPFNavarra/MinimoFamiliar.lean",
+  "citas": [
+   "LIRPFN 55.4"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-022"
+  ],
+  "descripcion": "El art. 55.4 reduce la base por mínimo familiar: ascendientes (945 € y 2.100 € si tiene 75 años o más) y descendientes (1.732 €, 1.837 €, 2.625 €, 3.517 €, 3.990 € y 4.620 € del sexto en adelante) con el incremento de 2.310 € por menor de tres años o adoptado y 4.200 € por adopción internacional, con los límites de rentas del IPREM y la regla de la unidad familiar. Ojo: es reducción de base y convive con la deducción del art. 62.9; no se puede reutilizar `IRPF/Minimos.lean`. Casos: dos descendientes de 5 y 2 años → 1.732 + 1.837 + 2.310; ascendiente de 80 años con rentas de 9.000 € (excede el IPREM → no reduce); prorrateo en tributación conjunta.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-025",
+  "titulo": "Base liquidable y compensación de saldos negativos (arts. 55 encabezamiento, 56 y 57)",
+  "fichero": "LeyEspanola/IRPFNavarra/BaseLiquidable.lean",
+  "citas": [
+   "LIRPFN 55",
+   "LIRPFN 56",
+   "LIRPFN 57"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-023",
+   "f1-024"
+  ],
+  "descripcion": "Encadena base imponible general, reducciones y base liquidable, con la compensación del art. 56 (cuatro años) y la base liquidable del ahorro del art. 57, que no admite reducciones. Casos: base general de 40.000 € con reducciones de 5.000 € → 35.000 €; base general negativa de 3.000 € que se compensa en el ejercicio siguiente; base del ahorro de 12.000 € sin reducciones.",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-026",
+  "titulo": "Cuota íntegra general y anualidades por alimentos (arts. 58 y 59)",
+  "fichero": "LeyEspanola/IRPFNavarra/CuotaIntegraGeneral.lean",
+  "citas": [
+   "LIRPFN 58",
+   "LIRPFN 59"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-025",
+   "f1-001"
+  ],
+  "descripcion": "Aplica la escala general a la base liquidable general y, cuando hay anualidades por alimentos por decisión judicial o escritura notarial, aplica la escala por separado a las anualidades y al resto, con el exceso sobre 6.000 € por hijo (8.000 € si discapacidad ≥ 33 %) fuera de la anualidad y con la exclusión de la custodia compartida. Casos: base de 36.000 € con anualidades de 7.500 € → dos cuotas; anualidad de 7.000 € por hijo (exceso de 1.000 €); custodia compartida (no se separa la escala); cuota íntegra total = general + ahorro (art. 58).",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-027",
+  "titulo": "Cuota del ahorro (art. 60)",
+  "fichero": "LeyEspanola/IRPFNavarra/CuotaAhorro.lean",
+  "citas": [
+   "LIRPFN 60"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-025",
+   "f1-001"
+  ],
+  "descripcion": "Los 15 apartados del art. 60: aplicación de la escala del ahorro a la base liquidable especial, con los tipos de los residentes y la regla de que la cuota no puede ser negativa. Casos: base del ahorro de 6.000 € → 1.200 €; de 15.000 € → 3.280 €; de 300.000 € → 78.380 €; de 400.000 € → 106.380 €.",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-028",
+  "titulo": "Deducciones por vivienda habitual y alquiler (art. 62.1 y 62.2)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionesVivienda.lean",
+  "citas": [
+   "LIRPFN 62.1",
+   "LIRPFN 62.2",
+   "LIRPFN DA33",
+   "LIRPFN DA35",
+   "LIRPFN DT8",
+   "LIRPFN DT15",
+   "LIRPFN DT17",
+   "LIRPFN DT24"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-026"
+  ],
+  "descripcion": "Deducción por inversión en vivienda habitual con su base máxima anual, el porcentaje aplicable y los regímenes transitorios de las DT 8.ª, 15.ª, 17.ª y 24.ª (viviendas adquiridas antes de 2013 y cantidades satisfechas en 2016 y 2017), más las deducciones por vivienda de protección oficial de las DA 33.ª y 35.ª y la deducción por alquiler del 62.2 con los requisitos de la DA 9.ª (que ya no rige para 2025) y de la DA 67.ª (34 años en 2025). Casos: 9.040 € de base de deducción al 15 %; contribuyente que adquirió la vivienda en 2012 (transitorio); alquiler de 600 €/mes con rentas de 22.000 €; arrendatario de 35 años (sin deducción por edad).",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-029",
+  "titulo": "Deducciones por actividades, donaciones y obras (art. 62.3, 62.4 y DA 65.ª)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionesActividadesYDonaciones.lean",
+  "citas": [
+   "LIRPFN 62.3",
+   "LIRPFN 62.4",
+   "LIRPFN DA65"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-026"
+  ],
+  "descripcion": "Deducción por rentas de actividades económicas con el límite del art. 54 del Reglamento, deducciones por donaciones (con los porcentajes por tipo de entidad) y la deducción por obras de eficiencia energética de la DA 65.ª con sus tres tramos (20 %, 40 % y 60 % según la reducción de la demanda). Casos: donación de 1.000 € a una fundación (15 %) y a una entidad de mecenazgo; obra que reduce la demanda un 30 %; límite de la deducción por actividades.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-030",
+  "titulo": "Deducción por trabajo (art. 62.5)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionPorTrabajo.lean",
+  "citas": [
+   "LIRPFN 62.5"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-026"
+  ],
+  "descripcion": "Deducción por obtención de rendimientos del trabajo: cuantías del apartado 5, límite consistente en no superar el resultado de aplicar la escala del art. 59.1 a los rendimientos netos del trabajo y reglas de la unidad familiar. Casos: rendimientos netos de 16.000 € (deducción completa); de 22.000 € (límite por la escala); dos perceptores en la conjunta; rendimientos de actividades (no aplica).",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-031",
+  "titulo": "Cuotas sindicales, partidos y capital-riesgo (art. 62.6 a 62.8 y DT 19.ª)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionesCuotas.lean",
+  "citas": [
+   "LIRPFN 62.6",
+   "LIRPFN 62.7",
+   "LIRPFN 62.8",
+   "LIRPFN DT19"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-026"
+  ],
+  "descripcion": "Deducción por cuotas sindicales y colegiales, por aportaciones a partidos políticos con su límite y por inversión en capital-riesgo, con el régimen transitorio de la DT 19.ª. Casos: cuota sindical de 400 €; aportación a partido de 700 € (límite); inversión en una SCR de 50.000 €.",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-032",
+  "titulo": "Deducciones personales y familiares (art. 62.9)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionesPersonalesFamiliares.lean",
+  "citas": [
+   "LIRPFN 62.9",
+   "LIRPFN DA58",
+   "LIRPFN DA66"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-024"
+  ],
+  "descripcion": "El bloque más delicado del modelo: mínimo personal de 1.084 € con los incrementos por edad (264 € desde 65 años y 585 € desde 75), por discapacidad (766 € del 33 % al 65 % y las cuantías superiores), por rentas bajas (1.280 € y la fórmula 1.280 − 0,0904 × (rentas − 17.500)) y por rentas medias (150 − 0,075 × (rentas − 30.000)), y los mínimos familiares de la letra b) con ascendientes (264/585 €) y descendientes (483/512/732/981/1.111 €); más el incremento por rentas de la DA 58.ª y la comparación con la DA 66.ª (cuantías de 2023, ya sustituidas: 1.052 €). Casos: sujeto de 40 años con rentas de 20.000 € → 1.084 − 0,0904 × 2.500 = 858 €; rentas de 17.000 € → 1.280 €; dos descendientes; sujeto de 68 años.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-033",
+  "titulo": "Deducción por el ejercicio de actividades (art. 62.10)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionActividades.lean",
+  "citas": [
+   "LIRPFN 62.10"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-013"
+  ],
+  "descripcion": "Requisitos acumulativos del apartado 10 (determinación en estimación directa, al menos el 70 % de los ingresos sujetos a retención, no realizar actividad a través de entidades en atribución, cumplir las obligaciones formales) y cuantía de la deducción. Casos: actividad con el 70 % de ingresos sujetos a retención (cumple) y con el 69 % (no cumple); actividad a través de una comunidad de bienes (no cumple).",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-034",
+  "titulo": "Participación de las personas trabajadoras (art. 62.11 y DT 22.ª)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionParticipacion.lean",
+  "citas": [
+   "LIRPFN 62.11",
+   "LIRPFN DT22"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-026"
+  ],
+  "descripcion": "Deducción por adquisición de acciones o participaciones de la empresa: requisitos (no admitidas a negociación, permanencia, ejercicio de opciones), límite y el régimen de la DT 22.ª para empresas jóvenes e innovadoras. Casos: compra de 10.000 € en una sociedad no cotizada; venta antes de tres años (pérdida del derecho); ejercicio de opciones.",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-035",
+  "titulo": "Energías renovables, vehículos eléctricos y recarga (art. 62.12 a 62.14)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionesEnergia.lean",
+  "citas": [
+   "LIRPFN 62.12",
+   "LIRPFN 62.13",
+   "LIRPFN 62.14"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-026"
+  ],
+  "descripcion": "Tres deducciones con porcentajes por tipo de inversión: instalaciones de renovables (con el incremento de 5 puntos en comunidades de vecinos), vehículos eléctricos e híbridos enchufables con los límites de base por categoría (35.000 € M1 y N1, 5.000 € L1e y L2e, 10.000 € L3e a L5e, 15.000 € L6e y L7e y 1.500 € para bicicletas) y puntos de recarga (5.000/25.000/200.000 € con incrementos de 2 y 5 puntos). Casos: vehículo M1 de 40.000 € (base limitada a 35.000 €); bicicleta de 2.000 € (base 1.500 €); recarga de 30 kW.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-036",
+  "titulo": "Normas de aplicación de las deducciones (arts. 63 a 65)",
+  "fichero": "LeyEspanola/IRPFNavarra/NormasDeAplicacion.lean",
+  "citas": [
+   "LIRPFN 63",
+   "LIRPFN 64",
+   "LIRPFN 65"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-028",
+   "f1-029",
+   "f1-032",
+   "f1-033"
+  ],
+  "descripcion": "Reglas comunes: límite de la cuota líquida (la suma de deducciones no puede generar cuota negativa), prorrateo en tributación conjunta, incompatibilidades, pérdida del derecho y comprobación de la situación patrimonial. Casos: deducciones que superan la cuota íntegra (se recortan); matrimonio que declara conjuntamente con deducciones de los dos; dos deducciones incompatibles entre sí.",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-037",
+  "titulo": "Cuota líquida y cuota diferencial (arts. 61 y 66)",
+  "fichero": "LeyEspanola/IRPFNavarra/CuotaDiferencial.lean",
+  "citas": [
+   "LIRPFN 61",
+   "LIRPFN 66"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-036"
+  ],
+  "descripcion": "Cuota líquida = cuota íntegra menos las deducciones de los arts. 62 y 68 quinquies en su caso, sin resultado negativo; cuota diferencial = cuota líquida menos la DDI (art. 67), las retenciones e ingresos a cuenta, los pagos fraccionados y las deducciones de los arts. 51.8 y 52 bis.4. El resultado puede ser a ingresar o a devolver. Casos: cuota líquida de 8.000 € con 9.000 € de retenciones → a devolver 1.000 €; con 5.000 € de retenciones → a ingresar 3.000 €.",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-038",
+  "titulo": "Deducción por doble imposición internacional (art. 67)",
+  "fichero": "LeyEspanola/IRPFNavarra/DobleImposicionInternacional.lean",
+  "citas": [
+   "LIRPFN 67"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-037"
+  ],
+  "descripcion": "Los cinco apartados del art. 67: rentas obtenidas en el extranjero y gravadas allí, límite del impuesto soportado y del tipo medio efectivo, y el caso de las rentas del ahorro. Casos: dividendo extranjero de 10.000 € con retención del 15 % y tipo medio español del 20 % (deducción de 1.500 €); impuesto extranjero superior al español (límite).",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-039",
+  "titulo": "Deducción por pensiones de viudedad y jubilación (art. 68 y 68 bis)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionesPensiones.lean",
+  "citas": [
+   "LIRPFN 68",
+   "LIRPFN 68 bis",
+   "LIRPFN DA59",
+   "LIRPFN DA70"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-037"
+  ],
+  "descripcion": "Deducción por pensiones de viudedad y por pensiones de jubilación contributivas: cuantías por edad y por nivel de renta, con el abono anticipado del Decreto Foral 110/2017 (DA 59.ª) y la deducción extraordinaria de la DA 70.ª cuya opción se ejerce en la autoliquidación de 2025. Casos: viudedad de 12.000 € (deducción íntegra); viudedad de 30.000 € (sin derecho); jubilación contributiva de 22.000 €; deducción extraordinaria de la DA 70.ª.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-040",
+  "titulo": "IVPEE y prestaciones por nacimiento (arts. 68 ter y 68 quater)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionesCuotaDiferencial.lean",
+  "citas": [
+   "LIRPFN 68 ter",
+   "LIRPFN 68 quater"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-037"
+  ],
+  "descripcion": "Deducción por las cuotas del Impuesto sobre el Valor de la Producción de la Energía Eléctrica satisfechas (con el límite de la cuota íntegra) y deducción por prestaciones por nacimiento y cuidado de menor percibidas. Casos: cuota del IVPEE de 4.000 € con cuota íntegra de 3.000 € (límite); prestación por nacimiento de 3.000 €; prestación de 2017 percibida en 2025 (régimen de la DA 29.ª, fuera de alcance).",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-041",
+  "titulo": "Deducciones para facilitar el acceso a una vivienda en alquiler (art. 68 quinquies)",
+  "fichero": "LeyEspanola/IRPFNavarra/DeduccionesAlquiler.lean",
+  "citas": [
+   "LIRPFN 68 quinquies",
+   "LIRPFN DA9",
+   "LIRPFN DA64",
+   "LIRPFN DA67"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-037"
+  ],
+  "descripcion": "Los 39 apartados del art. 68 quinquies: deducción por emancipación, por alquiler y por garantía, con los umbrales de renta y de base liquidable, la edad máxima de la DA 67.ª (34 años en 2025) y los ingresos mínimos que fija la Orden Foral anual (Orden Foral 187E/2026 citada en el consolidado para el art. 68 quinquies: comprobar la vigente en 2025). Casos: arrendatario de 30 años con rentas de 20.000 € y alquiler de 500 €/mes (deducción íntegra); rentas de 30.000 € (reducida o nula); arrendatario de 35 años (sin deducción por emancipación); garantía satisfecha.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-042",
+  "titulo": "Tributación conjunta (arts. 70 a 75)",
+  "fichero": "LeyEspanola/IRPFNavarra/TributacionConjunta.lean",
+  "citas": [
+   "LIRPFN 70",
+   "LIRPFN 71",
+   "LIRPFN 72",
+   "LIRPFN 73",
+   "LIRPFN 74",
+   "LIRPFN 75"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-023"
+  ],
+  "descripcion": "Opción, concepto de unidad familiar (con la equiparación de las parejas estables de la DA 2.ª), ejercicio y plazo, acumulación de rentas, compensación de partidas negativas y reglas especiales del art. 75 para mínimos y deducciones. Casos: matrimonio con dos hijos que opta por la conjunta; pareja estable no casada con hijo; unidad familiar con un miembro que fallece; comparación conjunta frente a individual (la conjunta resultará más favorable o no se elige).",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-043",
+  "titulo": "Período impositivo, devengo e imputación temporal (arts. 76 a 79)",
+  "fichero": "LeyEspanola/IRPFNavarra/PeriodoEImputacion.lean",
+  "citas": [
+   "LIRPFN 76",
+   "LIRPFN 77",
+   "LIRPFN 78",
+   "LIRPFN 79"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-007"
+  ],
+  "descripcion": "Devengo el 31 de diciembre, período inferior al año por fallecimiento o cambio de residencia con prorrateo de mínimos, los 12 apartados del art. 78 (criterio de cobro, operaciones a plazos, ayudas públicas del sector primario y la DT 31.ª) y la determinación de la situación familiar del art. 79. Casos: fallecimiento el 30 de junio (mitad de mínimos); cambio de residencia a territorio común en julio; ayuda pública de 2024 imputada en cinco años; operación a plazos cobrada en dos ejercicios.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-044",
+  "titulo": "Pagos a cuenta: obligados y bases (art. 80 y 81)",
+  "fichero": "LeyEspanola/IRPFNavarra/PagosACuenta.lean",
+  "citas": [
+   "LIRPFN 80",
+   "LIRPFN 81",
+   "LIRPFN DA42",
+   "LIRPFN DA50",
+   "LIRPFN DA51",
+   "LIRPFN DA56"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-008"
+  ],
+  "descripcion": "Los 19 apartados del art. 80 (obligados a retener por rendimientos del trabajo, del capital, de actividades, incrementos, arrendamientos y derechos de imagen), la remisión del art. 81 al reglamento y los porcentajes de las DA 42.ª (capital mobiliario), 50.ª (arrendamientos), 51.ª (plusvalías) y 56.ª (excepción). Casos: nómina de 2.500 € con retención; arrendamiento de 1.000 €/mes con retención del 15 %; profesional que factura a empresa (15 %); transmisión de un inmueble con retención del 3 %.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-045",
+  "titulo": "Retenciones del Reglamento (arts. 64 a 94)",
+  "fichero": "LeyEspanola/IRPFNavarra/ReglamentoRetenciones.lean",
+  "citas": [
+   "RIRPFN 64",
+   "RIRPFN 71",
+   "RIRPFN 73",
+   "RIRPFN 78",
+   "RIRPFN 83",
+   "RIRPFN 92"
+  ],
+  "fuente": "https://www.lexnavarra.navarra.es/detalle.asp?r=10615",
+  "depende_de": [
+   "f1-044"
+  ],
+  "descripcion": "Tabla de porcentajes de retención sobre rendimientos del trabajo del art. 71 con la supresión de los dos primeros tramos de la DA 69.ª desde 2023, límite excluyente de la obligación de retener, retenciones del capital mobiliario (art. 73), de actividades (art. 78), de arrendamientos (art. 83) e ingresos a cuenta (arts. 85 a 89), y el fraccionamiento del art. 92. Casos: retribución anual de 25.000 € con dos hijos (porcentaje de la tabla); retribución de 15.000 € (porcentaje menor); base de retención de actividad profesional; pago fraccionado del 20 % del beneficio.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-046",
+  "titulo": "Obligación de declarar y gestión (arts. 82 a 88 y DA 69.ª)",
+  "fichero": "LeyEspanola/IRPFNavarra/Gestion.lean",
+  "citas": [
+   "LIRPFN 82",
+   "LIRPFN 83",
+   "LIRPFN 84",
+   "LIRPFN 85",
+   "LIRPFN 86",
+   "LIRPFN 87",
+   "LIRPFN 88",
+   "LIRPFN DA69"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-037"
+  ],
+  "descripcion": "Umbrales de la obligación de declarar (con la DA 69.ª, que fija desde 2023 el importe de los rendimientos del trabajo y suprime dos tramos de retención), autoliquidación y su plazo, propuesta de autoliquidación, devolución de oficio y obligaciones formales. Casos: rendimientos del trabajo de 15.000 € con un pagador (no obligado / obligado según el segundo pagador); dos pagadores con 1.600 € del segundo; autoliquidación presentada fuera de plazo; devolución de oficio de 800 €.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-047",
+  "titulo": "Supletoriedad de la normativa estatal (DA 12.ª)",
+  "fichero": "LeyEspanola/IRPFNavarra/AplicacionEstatal.lean",
+  "citas": [
+   "LIRPFN DA12"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-002"
+  ],
+  "descripcion": "La DA 12.ª aplica la normativa estatal «en tanto mantenga su vigor» con las especialidades de sus letras a) a e) (minería e hidrocarburos, reconversión industrial, no residentes, etc.). Formaliza la remisión como función que devuelve la norma aplicable a cada materia, con las cinco excepciones. Casos: materia de minería (norma estatal); materia con especialidad foral (norma navarra); materia no listada (estatal por defecto).",
+  "tamano": "S"
+ },
+ {
+  "id": "f1-048",
+  "titulo": "Previsión social, discapacidad y ayudas no integradas (DA 5.ª a 8.ª, 13.ª a 15.ª y 57.ª)",
+  "fichero": "LeyEspanola/IRPFNavarra/RegimenesPrevisionSocial.lean",
+  "citas": [
+   "LIRPFN DA5",
+   "LIRPFN DA6",
+   "LIRPFN DA7",
+   "LIRPFN DA8",
+   "LIRPFN DA13",
+   "LIRPFN DA14",
+   "LIRPFN DA15",
+   "LIRPFN DA57"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-023"
+  ],
+  "descripcion": "Consideración de persona con discapacidad y grados (DA 5.ª), mecanismos de reversión de rentas vitalicias (DA 6.ª), ayudas que no se integran en la base (DA 8.ª), previsión social de personas con discapacidad (DA 13.ª), patrimonio protegido (DA 14.ª), mutualidad de deportistas (DA 15.ª) y contribuciones a seguros colectivos (DA 57.ª). Casos: aportación de 10.000 € al patrimonio protegido de un hijo con discapacidad del 65 %; aportación a la mutualidad de un deportista profesional; ayuda que no se integra en la base.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-049",
+  "titulo": "Gravamen especial sobre premios de loterías (DA 37.ª y DT 26.ª)",
+  "fichero": "LeyEspanola/IRPFNavarra/GravamenLoterias.lean",
+  "citas": [
+   "LIRPFN DA37",
+   "LIRPFN DT26"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-001"
+  ],
+  "descripcion": "Los 11 apartados de la DA 37.ª: hecho imponible, exención de 20.000 € (cuantía vigente), tipo del 20 %, base y sujetos, con la DT 26.ª para los premios de 2018 y 2019. Casos: premio de 50.000 € → base 30.000 € y cuota 6.000 €; premio de 15.000 € (exento); premio de 20.000 € exactos (base cero); premio de un juego celebrado antes del 5-7-2018.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-050",
+  "titulo": "Regímenes transitorios vigentes (DT 1.ª a 31.ª)",
+  "fichero": "LeyEspanola/IRPFNavarra/RegimenesTransitorios.lean",
+  "citas": [
+   "LIRPFN DT1",
+   "LIRPFN DT7",
+   "LIRPFN DT8",
+   "LIRPFN DT15",
+   "LIRPFN DT17",
+   "LIRPFN DT22",
+   "LIRPFN DT25",
+   "LIRPFN DT31"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-016",
+   "f1-018"
+  ],
+  "descripcion": "Los regímenes que siguen produciendo efectos en 2025: valor fiscal de IIC en paraísos (DT 1.ª), coeficientes reductores de elementos anteriores a 1994 (DT 7.ª), vivienda habitual transitoria (DT 8.ª, 15.ª y 17.ª), empresas jóvenes (DT 22.ª), prestaciones de planes con contingencias anteriores a 2018 (DT 25.ª) y ayudas del sector primario pendientes de imputar (DT 31.ª). Las DT puramente históricas ya figuran como fuera de alcance en la tabla de cobertura. Casos: venta de un piso comprado en 1990 con coeficiente reductor; prestación de plan de pensiones con contingencia de 2015; ayuda agraria pendiente de imputar a 1-1-2024.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-051",
+  "titulo": "Reglamento: vivienda habitual, cuentas vivienda y límites (arts. 40, 51 a 55)",
+  "fichero": "LeyEspanola/IRPFNavarra/ReglamentoVivienda.lean",
+  "citas": [
+   "RIRPFN 40",
+   "RIRPFN 51",
+   "RIRPFN 52",
+   "RIRPFN 53",
+   "RIRPFN 54",
+   "RIRPFN 55"
+  ],
+  "fuente": "https://www.lexnavarra.navarra.es/detalle.asp?r=10615",
+  "depende_de": [
+   "f1-028"
+  ],
+  "descripcion": "Concepto de vivienda habitual (art. 51), base de la deducción y sus reglas de prorrateo (art. 52), cuentas vivienda (art. 53), límite de las deducciones empresariales (art. 54) y pérdida del derecho a deducir (art. 55). Casos: vivienda habitada en 9 meses del año (prorrateo); cuenta vivienda con 6.000 € aportados; deducción por actividades que supera el límite del art. 54.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-052",
+  "titulo": "Reglamento: estimación directa, amortizaciones y módulos (arts. 21 a 38)",
+  "fichero": "LeyEspanola/IRPFNavarra/ReglamentoEstimacionDirecta.lean",
+  "citas": [
+   "RIRPFN 21",
+   "RIRPFN 25",
+   "RIRPFN 26",
+   "RIRPFN 27",
+   "RIRPFN 28",
+   "RIRPFN 36",
+   "RIRPFN 38"
+  ],
+  "fuente": "https://www.lexnavarra.navarra.es/detalle.asp?r=10615",
+  "depende_de": [
+   "f1-013"
+  ],
+  "descripcion": "Elementos afectos (art. 21), regímenes de determinación e incompatibilidades (arts. 23 y 24), amortización del inmovilizado y tablas (arts. 25 y 26), amortización mínima (art. 27), ámbito y renuncia de la estimación objetiva (arts. 28 y 33) y determinación del rendimiento neto por módulos (art. 36). Casos: amortización lineal de un ordenador al 25 %; tabla de un turismo; renuncia a módulos en diciembre; rendimiento por módulos de una panadería.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-053",
+  "titulo": "Modelo F-90: casillas y cuadres de la liquidación",
+  "fichero": "LeyEspanola/IRPFNavarra/ModeloF90.lean",
+  "citas": [
+   "F90 liquidacion",
+   "LIRPFN 61",
+   "LIRPFN 66",
+   "LIRPFN 68 quinquies"
+  ],
+  "fuente": "https://www.navarra.es/documents/48192/35409067/Manual+de+Renta+Online+-+C%C3%B3mo+rellenar+los+campos+del+paso+2+%28datos+econ%C3%B3micos%29.pdf/2b5c9e04-a2e8-99d9-4c17-6f25d10e2699",
+  "depende_de": [
+   "f1-037",
+   "f1-041"
+  ],
+  "descripcion": "Declara la estructura del modelo como estructura Lean: una casilla por magnitud con su número (los que da el manual de campos: 60 a 66, 81 a 83, 163, 535, 1162 y 1163; el resto, etiquetado como pendiente), y los cuadres como teoremas: cuota líquida = cuota íntegra − deducciones; cuota diferencial = cuota líquida − DDI − retenciones − pagos fraccionados; resultado = cuota diferencial. Los números de casilla no verificados van en un campo `numeroDeCasilla : Option Nat` para no inventarlos. Casos: una declaración con solo rendimientos del trabajo cuadra de arriba abajo; una con deducciones que exceden la cuota líquida deja la cuota líquida en cero.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-054",
+  "titulo": "Liquidación completa de una declaración navarra (integración de extremo a extremo)",
+  "fichero": "LeyEspanola/IRPFNavarra/Liquidacion.lean",
+  "citas": [
+   "LIRPFN 12",
+   "LIRPFN 53",
+   "LIRPFN 55",
+   "LIRPFN 59",
+   "LIRPFN 62",
+   "LIRPFN 66"
+  ],
+  "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-la-ley-foral-del-impuesto-sobre-la-renta-de-las-personas-f%C3%ADsicas-dfl-4/2008-de-2-de-junio-",
+  "depende_de": [
+   "f1-026",
+   "f1-027",
+   "f1-037",
+   "f1-041",
+   "f1-042"
+  ],
+  "descripcion": "Encadena el motor completo con una estructura de entrada (rentas por clase, circunstancias familiares, pagos a cuenta) y devuelve base imponible, base liquidable, cuota íntegra, cuota líquida, cuota diferencial y resultado. Sirve de prueba de integración: cada eslabón llama al módulo correspondiente, sin duplicar reglas. Casos: asalariado con dos hijos y vivienda en alquiler; autónomo en estimación directa; pensionista con viudedad; matrimonio en tributación conjunta; comprobar que el resultado coincide con el ejemplo del manual 2025 que se elija como referencia.",
+  "tamano": "M"
+ },
+ {
+  "id": "f1-055",
+  "titulo": "Pruebas adversariales del IRPF navarro",
+  "fichero": "LeyEspanola/Pruebas/AdversarialesIRPFNavarra.lean",
+  "citas": [
+   "LIRPFN 55.4",
+   "LIRPFN 59",
+   "LIRPFN 62",
+   "LIRPFN 66"
+  ],
+  "fuente": "https://www.navarra.es/documents/48192/35409067/Manual+te%C3%B3rico+de+la+campa%C3%B1a+de+2025.pdf/c9e11ce5-ae6f-eb9a-040b-265f1f040525",
+  "depende_de": [
+   "f1-054"
+  ],
+  "descripcion": "Batería independiente que intenta romper el modelo: escalas en los puntos exactos de cambio de tramo (4.458, 334.344), límites de deducción que se superan por un céntimo, mínimo familiar con descendiente que cumple y que no cumple el IPREM, anualidades por alimentos con custodia compartida, y la comparación conjunta frente a individual. Cada prueba declara el resultado que da el texto y el que daría una implementación ingenua, para que la diferencia se vea.",
+  "tamano": "M"
+ }
+]

@@ -1,0 +1,977 @@
+[
+  {
+    "id": "s3f-001",
+    "titulo": "Navarra ISD: exenciones mortis causa (empresa individual, negocio profesional, participaciones, vivienda habitual)",
+    "norma": "DFL 250/2002 (Navarra), art. 11",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISD.lean",
+    "citas": [
+      "[NISD 11]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-las-disposiciones-del-impuesto-sobre-sucesiones-y-donaciones-decreto-foral-legislativo-250/2002-de-16-de-diciembre-",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Modelar la lista de exenciones del art. 11 con su requisito de mantenimiento (5 años) y el parentesco exigido. Caso que cumple: hijo que recibe la empresa familiar y la mantiene 5 años -> exento. Caso que no: la vende al año siguiente -> no exento. El plazo y el grado de parentesco son parámetros/entradas; los importes de valoración no entran.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-002",
+    "titulo": "Navarra ISD: reducciones de la base (95 % espacios naturales, seguros pre-1992, discapacidad)",
+    "norma": "DFL 250/2002 (Navarra), arts. 29-32 bis",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISD.lean",
+    "citas": [
+      "[NISD 29]",
+      "[NISD 30]",
+      "[NISD 31]",
+      "[NISD 32]",
+      "[NISD 32bis]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-las-disposiciones-del-impuesto-sobre-sucesiones-y-donaciones-decreto-foral-legislativo-250/2002-de-16-de-diciembre-",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Función baseLiquidable con reducciones acumulables y no negativa. Verificar: 95 % sobre 200.000 € de terreno protegido -> base liquidable 10.000 €; y sin declaración de espacio natural -> 200.000 €. Discapacidad: 60.000 € (33 %-64 %) y 180.000 € (>=65 %) se aplican DESPUÉS de las demás.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-003",
+    "titulo": "Navarra ISD: grupos de parentesco y título de la adquisición",
+    "norma": "DFL 250/2002 (Navarra), art. 33",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISD.lean",
+    "citas": [
+      "[NISD 33]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-las-disposiciones-del-impuesto-sobre-sucesiones-y-donaciones-decreto-foral-legislativo-250/2002-de-16-de-diciembre-",
+    "depende_de": [
+      "s3f-002"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tipo inductivo Grupo (conyuge/pareja, linea recta, afinidad, colaterales 2-3, colaterales 4 y extranos) con instancia Decidable y función grupoDe. Casos: hermano -> colateral 2.º; suegro -> afinidad; primo -> colateral 4.º. Es el selector de la tarifa del art. 34.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-004",
+    "titulo": "Navarra ISD: tarifa del cónyuge o pareja estable (mortis causa y donación)",
+    "norma": "DFL 250/2002 (Navarra), art. 34.1.a) 1.º y 2.º",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISD.lean",
+    "citas": [
+      "[NISD 34.1.a.1]",
+      "[NISD 34.1.a.2]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-las-disposiciones-del-impuesto-sobre-sucesiones-y-donaciones-decreto-foral-legislativo-250/2002-de-16-de-diciembre-",
+    "depende_de": [
+      "s3f-003"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reutiliza lo ya verificado en RegimenesForales.tarifasNavarra* pero como módulo propio del impuesto y sin la reducción ficticia. Casos: herencia 400.000 -> 1.200 €; donación 400.000 -> 3.200 €; herencia 249.999 -> 0 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-005",
+    "titulo": "Navarra ISD: tarifa de ascendientes y descendientes en línea recta (mortis causa y donación)",
+    "norma": "DFL 250/2002 (Navarra), art. 34.1.a) 3.º y 4.º",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISD.lean",
+    "citas": [
+      "[NISD 34.1.a.3]",
+      "[NISD 34.1.a.4]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-las-disposiciones-del-impuesto-sobre-sucesiones-y-donaciones-decreto-foral-legislativo-250/2002-de-16-de-diciembre-",
+    "depende_de": [
+      "s3f-003"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Las dos escalas de cinco tramos con cuota acumulada. Casos verificados con el texto: 500.000 mortis causa -> 5.000 €; 1.200.000 -> 41.000 €; 250.000 en donación -> 2.000 €; 300.000 en donación -> 3.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-006",
+    "titulo": "Navarra ISD: tarifa de colaterales de segundo y tercer grado",
+    "norma": "DFL 250/2002 (Navarra), art. 34.1.b)",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISD.lean",
+    "citas": [
+      "[NISD 34.1.b]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-las-disposiciones-del-impuesto-sobre-sucesiones-y-donaciones-decreto-foral-legislativo-250/2002-de-16-de-diciembre-",
+    "depende_de": [
+      "s3f-003",
+      "s3f-007"
+    ],
+    "prioridad": "media",
+    "descripcion": "Hasta 7.813,16 € al 0,80 % y el exceso con la tarifa de las letras c), d) y e). Casos: 7.813,16 -> 62,51 €; 8.000 -> 62,51 + tipo de la letra c) sobre 186,84. Verificar el redondeo a dos decimales del texto.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-007",
+    "titulo": "Navarra ISD: tarifas de afinidad, colaterales de cuarto grado y extraños",
+    "norma": "DFL 250/2002 (Navarra), art. 34.1.c), d) y e)",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISD.lean",
+    "citas": [
+      "[NISD 34.1.c]",
+      "[NISD 34.1.d]",
+      "[NISD 34.1.e]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-las-disposiciones-del-impuesto-sobre-sucesiones-y-donaciones-decreto-foral-legislativo-250/2002-de-16-de-diciembre-",
+    "depende_de": [
+      "s3f-003"
+    ],
+    "prioridad": "media",
+    "descripcion": "Escalas de tramos fijos del texto (6.010,12 / 12.020,24 / 30.050,61 / 60.101,21 / 90.151,82 / 120.202,42 / 150.253,03 / 300.506,05) con tipos 6-16 % y las superiores. Caso que cumple: suegro 60.000 -> tramo 30.050,62-60.101,21 al 10 %; caso que no: 6.000 -> 6 %. Leer el texto completo de las letras d) y e) antes de fijar los tramos altos.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-008",
+    "titulo": "Navarra ISD: seguros de vida (casos del art. 8 y regla de liquidación)",
+    "norma": "DFL 250/2002 (Navarra), arts. 8.c)-e) y 34.1",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISD.lean",
+    "citas": [
+      "[NISD 8.c]",
+      "[NISD 8.d]",
+      "[NISD 8.e]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-las-disposiciones-del-impuesto-sobre-sucesiones-y-donaciones-decreto-foral-legislativo-250/2002-de-16-de-diciembre-",
+    "depende_de": [
+      "s3f-004",
+      "s3f-005"
+    ],
+    "prioridad": "media",
+    "descripcion": "Determinar qué ordinal del art. 34.1.a) se aplica a cada caso del art. 8 (muerte del asegurado vs. supervivencia) y comprobar que el seguro para caso de muerte del cónyuge usa el 1.º y no el 2.º. Caso: 300.000 de seguro para caso de muerte al cónyuge -> 0 % hasta 250.000 y 0,80 % del resto = 400 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-009",
+    "titulo": "Navarra ISD: devengo y plazo de autoliquidación",
+    "norma": "DFL 250/2002 (Navarra), arts. 36 y 54-59",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISD.lean",
+    "citas": [
+      "[NISD 36]",
+      "[NISD 54]",
+      "[NISD 59]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-las-disposiciones-del-impuesto-sobre-sucesiones-y-donaciones-decreto-foral-legislativo-250/2002-de-16-de-diciembre-",
+    "depende_de": [],
+    "prioridad": "baja",
+    "descripcion": "Días hábiles de plazo por título (mortis causa y donación) y regla de cómputo desde el día siguiente al devengo. Caso: donación el 1 de marzo -> vence el plazo hábil siguiente al vigésimo día hábil. Confirmar en el texto si el plazo mortis causa es de 6 meses o distinto: NO VERIFICADO.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-010",
+    "titulo": "Navarra ISD: presentador del documento, liquidaciones parciales y aplazamiento",
+    "norma": "DFL 250/2002 (Navarra), arts. 53-61",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISD.lean",
+    "citas": [
+      "[NISD 54]",
+      "[NISD 58]",
+      "[NISD 58bis]",
+      "[NISD 61]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-de-las-disposiciones-del-impuesto-sobre-sucesiones-y-donaciones-decreto-foral-legislativo-250/2002-de-16-de-diciembre-",
+    "depende_de": [
+      "s3f-009"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Obligación de presentar, legitimación del presentador y supuestos de liquidación parcial a cuenta en herencias con poder testatorio. Caso: herencia bajo testamento mancomunado sin comisario -> presentador es el heredero; con comisario -> el comisario.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-011",
+    "titulo": "Navarra ITPAJD: tipo general de TPO sobre inmuebles (6 %)",
+    "norma": "DFL 129/1999 (Navarra), art. 8.a)",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean",
+    "citas": [
+      "[NITPAJD 8.a]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-del-impuesto-sobre-transmisiones-patrimoniales-y-actos-jur%C3%ADdicos-documentados-dfl-129/1999-de-26-de-abril-",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Cuota = 6 % de la base liquidable (valor real). Casos: 300.000 -> 18.000 €; 0 -> 0 €. Añadir el tipo como parámetro del ejercicio.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-012",
+    "titulo": "Navarra ITPAJD: tipo reducido del 5 % para vivienda de unidad familiar con dos o más hijos",
+    "norma": "DFL 129/1999 (Navarra), art. 8.b) 1.º",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean",
+    "citas": [
+      "[NITPAJD 8.b.1]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-del-impuesto-sobre-transmisiones-patrimoniales-y-actos-jur%C3%ADdicos-documentados-dfl-129/1999-de-26-de-abril-",
+    "depende_de": [
+      "s3f-011"
+    ],
+    "prioridad": "alta",
+    "descripcion": "El 5 % se aplica sobre una base máxima de 180.304 € por unidad familiar y vivienda; el exceso va al tipo general. Cuatro condiciones acumulativas (a'-d'). Casos: base 180.000 -> 9.000 €; base 200.000 -> 5 % x 180.304 + 6 % x 19.696 = 10.196,96 €; sin dos hijos -> 12.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-013",
+    "titulo": "Navarra ITPAJD: tipo del 4 % para vivienda habitual en municipio en riesgo de despoblación",
+    "norma": "DFL 129/1999 (Navarra), art. 8.b) 2.º",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean",
+    "citas": [
+      "[NITPAJD 8.b.2]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-del-impuesto-sobre-transmisiones-patrimoniales-y-actos-jur%C3%ADdicos-documentados-dfl-129/1999-de-26-de-abril-",
+    "depende_de": [
+      "s3f-011"
+    ],
+    "prioridad": "media",
+    "descripcion": "El tipo depende de que el municipio esté declarado en riesgo de despoblación por orden foral: la declaración es una ENTRADA (lista de municipios), no una constante. Caso: municipio declarado y 150.000 € -> 6.000 €; mismo importe en Pamplona -> 9.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-014",
+    "titulo": "Navarra ITPAJD: cuota de actos jurídicos documentados (0,5 % y 0,50 %)",
+    "norma": "DFL 129/1999 (Navarra), arts. 31 y 34",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean",
+    "citas": [
+      "[NITPAJD 31]",
+      "[NITPAJD 34]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-del-impuesto-sobre-transmisiones-patrimoniales-y-actos-jur%C3%ADdicos-documentados-dfl-129/1999-de-26-de-abril-",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Primeras copias de escrituras y actas: 0,5 % si el documento tiene por objeto cosa valuable y acto inscribible; anotaciones preventivas: 0,50 %. Caso: escritura de 200.000 € -> 1.000 €; anotación sobre 200.000 -> 1.000 €; documento sin acto inscribible -> 0. Formalizar la excepción que el texto navarro introduce tras la regla general.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-015",
+    "titulo": "Navarra ITPAJD: beneficios fiscales y exenciones subjetivas",
+    "norma": "DFL 129/1999 (Navarra), arts. 35 y ss.",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean",
+    "citas": [
+      "[NITPAJD 35]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-del-impuesto-sobre-transmisiones-patrimoniales-y-actos-jur%C3%ADdicos-documentados-dfl-129/1999-de-26-de-abril-",
+    "depende_de": [
+      "s3f-011"
+    ],
+    "prioridad": "media",
+    "descripcion": "Lista de exenciones y bonificaciones con su hecho habilitante. Caso: transmisión a la Administración -> exenta y cuota 0; transmisión entre particulares -> 6 %. Dejar como entrada cualquier remisión a otra norma.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-016",
+    "titulo": "Navarra ITPAJD: gestión, presentador del documento y plazos",
+    "norma": "DFL 129/1999 (Navarra), arts. 49-55",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ITPAJD.lean",
+    "citas": [
+      "[NITPAJD 54]",
+      "[NITPAJD 55]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/texto-refundido-del-impuesto-sobre-transmisiones-patrimoniales-y-actos-jur%C3%ADdicos-documentados-dfl-129/1999-de-26-de-abril-",
+    "depende_de": [],
+    "prioridad": "baja",
+    "descripcion": "Quién presenta y plazo (30 días hábiles en la regla general: confirmar en el texto). Caso: escritura de 2 de mayo -> plazo hasta el vigésimo día hábil siguiente. Plazo como parámetro del ejercicio.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-017",
+    "titulo": "Navarra IP: base liquidable con mínimo exento de 550.000 €",
+    "norma": "LF 13/1992 (Navarra), art. 28.1",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/IP.lean",
+    "citas": [
+      "[NIP 28.1]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/ley-foral-13/1992-de-19-de-noviembre-del-impuesto-sobre-el-patrimonio",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Base liquidable = max(0, base imponible - 550.000). Casos: 550.000 -> 0; 600.000 -> 50.000; 1.000.000 -> 450.000. El mínimo es parámetro del ejercicio (el texto recoge versiones de 311.023,76, 700.000 y 800.000 como anteriores).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-018",
+    "titulo": "Navarra IP: escala del ejercicio (DA 1.ª, versión 2025)",
+    "norma": "LF 13/1992 (Navarra), DA 1.ª («Escala del Impuesto sobre el Patrimonio en 2025»)",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/IP.lean",
+    "citas": [
+      "[NIP DA1]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/ley-foral-13/1992-de-19-de-noviembre-del-impuesto-sobre-el-patrimonio",
+    "depende_de": [
+      "s3f-017"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Escala 2025: 0,16 % hasta 155.511,88; 0,24 % con cuota 248,82 hasta 311.023,76; 0,40 % con 622,04 hasta 622.047,53; 0,72 % con 1.866,13 hasta 1.244.095,06; 1,04 % con 6.344,87 hasta 2.488.190,11; 1,36 % con 19.283,46 hasta 4.976.380,22; 1,68 % con 53.122,84 hasta 9.952.760,45; 2,00 % con 136.726,02 hasta 11.003.784,50; 3,50 % con 157.746,50 en adelante. La escala CAMBIA cada año por la Ley de Presupuestos: entra como parámetro por ejercicio. Casos: base 450.000 -> 1.177,94 €; base 155.511,88 -> 248,82 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-019",
+    "titulo": "Navarra IP: límite conjunto con el IRPF y deducción por impuestos extranjeros",
+    "norma": "LF 13/1992 (Navarra)",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/IP.lean",
+    "citas": [
+      "[NIP 35]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/ley-foral-13/1992-de-19-de-noviembre-del-impuesto-sobre-el-patrimonio",
+    "depende_de": [
+      "s3f-018"
+    ],
+    "prioridad": "media",
+    "descripcion": "Localizar el artículo del límite (IRPF + IP) y su porcentaje, y la deducción por impuestos satisfechos en el extranjero con el tipo medio efectivo. NO VERIFICADO: el porcentaje debe leerse en el texto antes de fijarlo. Caso tipo: cuota conjunta 100.000, límite 60 % de 150.000 = 90.000 -> se reduce la cuota del IP en 10.000 con el tope de la reducción máxima.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-020",
+    "titulo": "Navarra IP: exenciones y reglas de valoración de la base imponible",
+    "norma": "LF 13/1992 (Navarra), capítulos de exenciones y base imponible",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/IP.lean",
+    "citas": [
+      "[NIP 6]",
+      "[NIP 14]"
+    ],
+    "fuente": "https://www.navarra.es/es/web/normativa-hacienda/-/ley-foral-13/1992-de-19-de-noviembre-del-impuesto-sobre-el-patrimonio",
+    "depende_de": [
+      "s3f-017"
+    ],
+    "prioridad": "media",
+    "descripcion": "Exención de participaciones en entidades (con requisitos de porcentaje y funciones de dirección) y reglas de valoración por clases de bienes. Los coeficientes y valores de referencia son DATO EXTERNO: entran como función de valoración, no como constante. Caso: 10 % del capital con funciones de dirección -> exento; 3 % sin dirección -> no exento.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-021",
+    "titulo": "Navarra ISGF: modelo paramétrico del impuesto ante la ausencia de norma foral",
+    "norma": "Convenio (Ley 28/1990), DA 8; Ley 38/2022 estatal como supletorio",
+    "fichero": "LeyEspanola/Territorial/Foral/Navarra/ISGF.lean",
+    "citas": [
+      "[CEN DA8]",
+      "[CEN 17]"
+    ],
+    "fuente": "fuentes/es/BOE-A-1990-31117.md",
+    "depende_de": [],
+    "prioridad": "media",
+    "descripcion": "No se localiza norma foral navarra del ITSGF. Modelar el impuesto con los parámetros estatales como entrada (mínimo 700.000, exención 3.000.000, tipos 1,7/2,1/3,5) y dejar el hueco documentado: si Navarra aprueba norma, se sustituyen los parámetros. Caso: patrimonio 3.500.000 -> base 3.500.000-700.000 = 2.800.000, exenta por no superar 3.000.000 -> cuota 0. Marcar en el docstring SIN VERIFICAR la inexistencia de norma foral.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-022",
+    "titulo": "Álava ISD: reducción por parentesco del grupo 0 (400.000 €, solo título sucesorio)",
+    "norma": "NF 11/2005 (Álava), art. 22.1 grupo 0",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ISD.lean",
+    "citas": [
+      "[AISD 22.1]"
+    ],
+    "fuente": "https://web.araba.eus/documents/1247685/1248441/INDICE_NORMA+FORAL+SOBRE+SUCESIONES+Y+DONACIONES-CAS+(6).pdf/59d3f622-3026-21d1-8a6b-af2d1524d847",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "La reducción de 400.000 € se aplica a adquisiciones mortis causa o por cualquier otro título sucesorio, NO a donaciones. Casos: herencia 500.000 al hijo -> base liquidable 100.000; donación de 500.000 al hijo -> base liquidable 500.000 (la diferencia con el repo es de 6.000 € de cuota).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-023",
+    "titulo": "Álava ISD: reducciones de los grupos I y II",
+    "norma": "NF 11/2005 (Álava), art. 22.1 grupos I y II",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ISD.lean",
+    "citas": [
+      "[AISD 22.1]"
+    ],
+    "fuente": "https://web.araba.eus/documents/1247685/1248441/INDICE_NORMA+FORAL+SOBRE+SUCESIONES+Y+DONACIONES-CAS+(6).pdf/59d3f622-3026-21d1-8a6b-af2d1524d847",
+    "depende_de": [
+      "s3f-022"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Grupo I (colaterales 2.º y 3.º, afinidad): 38.156 €. Grupo II (colaterales 4.º, afinidad 2.º-3.º, extraños): sin reducción. Casos: hermano con 100.000 -> base 61.844; primo con 100.000 -> base 100.000. Álava usa grupos 0/I/II, no I-IV: no copiar el enum de Bizkaia.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-024",
+    "titulo": "Álava ISD: tipo fijo del 1,5 % del grupo 0",
+    "norma": "NF 11/2005 (Álava), artículo de cuota íntegra («tipo fijo»), grupo 0 del art. 22.1",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ISD.lean",
+    "citas": [
+      "[AISD 25]"
+    ],
+    "fuente": "https://web.araba.eus/documents/1247685/1248441/INDICE_NORMA+FORAL+SOBRE+SUCESIONES+Y+DONACIONES-CAS+(6).pdf/59d3f622-3026-21d1-8a6b-af2d1524d847",
+    "depende_de": [
+      "s3f-022"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Cuota = 1,5 % de la base liquidable del grupo 0, sin escala. Casos: base 100.000 -> 1.500 €; base 0 -> 0 €. El tipo es parámetro del ejercicio (la norma no lo indexa).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-025",
+    "titulo": "Álava ISD: tarifas I y II de los grupos I y II",
+    "norma": "NF 11/2005 (Álava), tarifas I y II del artículo de cuota íntegra",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ISD.lean",
+    "citas": [
+      "[AISD 25]"
+    ],
+    "fuente": "https://web.araba.eus/documents/1247685/1248441/INDICE_NORMA+FORAL+SOBRE+SUCESIONES+Y+DONACIONES-CAS+(6).pdf/59d3f622-3026-21d1-8a6b-af2d1524d847",
+    "depende_de": [
+      "s3f-023",
+      "s3f-024"
+    ],
+    "prioridad": "media",
+    "descripcion": "TAREA DE EXTRACCION PREVIA: los tramos no se han verificado en el texto leído. Leer el artículo completo y transcribir tarifa I (grupo I) y tarifa II (grupo II) con cuota acumulada. Caso a probar una vez extraída: base en el primer tramo -> cuota del primer tramo; base 0 -> 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-026",
+    "titulo": "Álava ISD: reducciones en seguros de vida",
+    "norma": "NF 11/2005 (Álava), art. 22.2",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ISD.lean",
+    "citas": [
+      "[AISD 22.2]"
+    ],
+    "fuente": "https://web.araba.eus/documents/1247685/1248441/INDICE_NORMA+FORAL+SOBRE+SUCESIONES+Y+DONACIONES-CAS+(6).pdf/59d3f622-3026-21d1-8a6b-af2d1524d847",
+    "depende_de": [
+      "s3f-022"
+    ],
+    "prioridad": "media",
+    "descripcion": "400.000 € para el grupo 0; 50 % con límite 200.000 € para el grupo I; 10 % con límite 40.000 € para el grupo II, según el parentesco entre contratante y beneficiario. Casos: 300.000 al cónyuge -> 0; 300.000 al hermano -> 50 % con tope 200.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-027",
+    "titulo": "Álava ISD: plazo de autoliquidación de donaciones (30 días hábiles)",
+    "norma": "NF 11/2005 (Álava), art. 38",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ISD.lean",
+    "citas": [
+      "[AISD 38]"
+    ],
+    "fuente": "https://web.araba.eus/documents/1247685/1248441/INDICE_NORMA+FORAL+SOBRE+SUCESIONES+Y+DONACIONES-CAS+(6).pdf/59d3f622-3026-21d1-8a6b-af2d1524d847",
+    "depende_de": [],
+    "prioridad": "baja",
+    "descripcion": "Donaciones y demás transmisiones lucrativas: 30 días hábiles desde el día siguiente al hecho imponible. Caso: donación el 3 de febrero -> vence el día hábil 30 contado desde el 4. Comprobar el plazo del mortis causa en el mismo texto antes de formalizarlo.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-028",
+    "titulo": "Álava ITPAJD: tipos de TPO (7 %, 4 %, 6 %, 2,5 %, 1,5 %)",
+    "norma": "NF 11/2003 (Álava), artículo de tipos de TPO",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ITPAJD.lean",
+    "citas": [
+      "[AITPAJD 11]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral-itp-ajd-cas-2-pdf",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Inmuebles 7 %; viviendas 4 % con el requisito de no ser titular de más de 5 viviendas en más del 50 %; 6 % si se incumple; 2,5 % para viviendas de <=120 m2 construidos o 96 m2 útiles y para familia numerosa; 1,5 % en el tercer supuesto de vivienda; 2,5 % para bienes afectos a una nueva actividad económica. Casos: 200.000 en vivienda -> 8.000 €; 200.000 en local -> 14.000 €; incumplimiento -> 12.000 €. Superficie y número de viviendas son entradas.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-029",
+    "titulo": "Álava ITPAJD: cuota de AJD (0,5 % y 0,50 %)",
+    "norma": "NF 11/2003 (Álava), artículo de AJD de documentos notariales y art. 68",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ITPAJD.lean",
+    "citas": [
+      "[AITPAJD 31]",
+      "[AITPAJD 68]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral-itp-ajd-cas-2-pdf",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Primeras copias de escrituras y actas: 0,5 % con las condiciones de cosa valuable y acto inscribible; anotaciones preventivas: 0,50 % en metálico. Casos: 100.000 -> 500 €; documento sin acto inscribible -> 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-030",
+    "titulo": "Álava ITPAJD: beneficios fiscales y exenciones",
+    "norma": "NF 11/2003 (Álava), art. 69 y ss.",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ITPAJD.lean",
+    "citas": [
+      "[AITPAJD 69]"
+    ],
+    "fuente": "https://web.araba.eus/documents/d/araba/indice_norma-foral-itp-ajd-cas-2-pdf",
+    "depende_de": [
+      "s3f-028"
+    ],
+    "prioridad": "media",
+    "descripcion": "Lista de exenciones objetivas y subjetivas con su hecho habilitante, incluida la remisión a la normativa de reestructuraciones. Caso: transmisión a una Administración -> cuota 0; misma transmisión entre particulares -> 7 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-031",
+    "titulo": "Álava IP: base liquidable con mínimo exento de 800.000 €",
+    "norma": "NF 9/2013 (Álava), art. 30",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/IP.lean",
+    "citas": [
+      "[AIP 30]"
+    ],
+    "fuente": "https://www.araba.eus/botha/Boletines/2013/034/2013_034_01378.pdf",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Base liquidable = max(0, base imponible - 800.000). Casos: 800.000 -> 0; 1.000.000 -> 200.000; 700.000 -> 0. Mínimo como parámetro del ejercicio.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-032",
+    "titulo": "Álava IP: escala de la cuota íntegra",
+    "norma": "NF 9/2013 (Álava), artículo de cuota íntegra",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/IP.lean",
+    "citas": [
+      "[AIP 31]"
+    ],
+    "fuente": "https://www.araba.eus/botha/Boletines/2013/034/2013_034_01378.pdf",
+    "depende_de": [
+      "s3f-031"
+    ],
+    "prioridad": "alta",
+    "descripcion": "TAREA DE EXTRACCION PREVIA: la escala no se ha verificado (el texto leído solo cubre hasta el art. 31). Leerla y transcribirla; comprobar después las reformas de BOTHA 44/2025 y 147/2025 (y descartar las de 2026). Caso a probar: base liquidable 200.000 -> cuota del primer tramo; base 0 -> 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-033",
+    "titulo": "Álava IP: plazo de presentación del modelo 714 de 2025",
+    "norma": "Orden foral de campaña 2025 (Diputación Foral de Álava)",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/IP.lean",
+    "citas": [
+      "[AIP 37]"
+    ],
+    "fuente": "https://web.araba.eus/es/hacienda/patrimonio",
+    "depende_de": [
+      "s3f-031"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Campaña 2025: inicio 7 de abril; fin 17 de junio para cuota domiciliada, 25 de junio para pago por pasarela/carta de pago y para declaraciones nulas. Fechas como ENTRADA del ejercicio, no como constante del módulo.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-034",
+    "titulo": "Álava ISGF: hecho imponible (>3.000.000 €) y mínimo exento de 800.000 €",
+    "norma": "NF 23/2023 (Álava), arts. 4 y 28",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ISGF.lean",
+    "citas": [
+      "[AISGF 4]",
+      "[AISGF 28]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2023/150/2023_150_03738_C.pdf",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "No hay sujeto si el patrimonio neto no supera 3.000.000 €; si lo supera, base liquidable = patrimonio - 800.000. Casos: 3.000.000 -> no sujeto; 3.500.000 -> base 2.700.000 (y cuota 0 por el primer tramo de la escala); 5.000.000 -> base 4.200.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-035",
+    "titulo": "Álava ISGF: escala (1,70 / 2,10 / 2,50 / 3,50)",
+    "norma": "NF 23/2023 (Álava), art. 30",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ISGF.lean",
+    "citas": [
+      "[AISGF 30]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2023/150/2023_150_03738_C.pdf",
+    "depende_de": [
+      "s3f-034"
+    ],
+    "prioridad": "alta",
+    "descripcion": "0 % hasta 3.200.000; 1,70 % hasta 6.400.000 (cuota 54.400); 2,10 % hasta 12.800.000 (188.800); 2,50 % hasta 14.500.000 (231.300); 3,50 % en adelante. Casos: base 3.200.000 -> 0; base 6.400.000 -> 54.400 €; base 14.500.000 -> 231.300 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-036",
+    "titulo": "Álava ISGF: límite conjunto IRPF + IP + ISGF (60 % y 80 %)",
+    "norma": "NF 23/2023 (Álava), art. 31",
+    "fichero": "LeyEspanola/Territorial/Foral/Alava/ISGF.lean",
+    "citas": [
+      "[AISGF 31]"
+    ],
+    "fuente": "https://www.araba.eus/BOTHA/Boletines/2023/150/2023_150_03738_C.pdf",
+    "depende_de": [
+      "s3f-035"
+    ],
+    "prioridad": "media",
+    "descripcion": "La suma de las tres cuotas no puede exceder el 60 % de la base del IRPF; la reducción del ISGF no puede pasar del 80 %. Casos: cuotas que suman 100.000 con límite 90.000 -> reducción de 10.000; si la reducción necesaria fuera 90.000, el tope del 80 % la deja en 80.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-037",
+    "titulo": "Bizkaia ISD: reducciones por parentesco de los grupos I a IV y por discapacidad",
+    "norma": "NF 4/2015 (Bizkaia), art. 43.1",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean",
+    "citas": [
+      "[BISD 43.1]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_4_2015.pdf/b6d32212-4007-7fff-588f-207247783372",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Grupo I 400.000 € (solo mortis causa o título sucesorio); grupo II 40.000 €; grupo III 20.000 €; grupo IV 0; discapacidad +100.000 €. Casos: herencia 500.000 al hijo -> base 100.000; donación 500.000 al hijo -> base 500.000; sobrino con 100.000 -> base 60.000; amigo con 100.000 -> base 100.000.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-038",
+    "titulo": "Bizkaia ISD: reducciones en seguros de vida",
+    "norma": "NF 4/2015 (Bizkaia), art. 43.2",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean",
+    "citas": [
+      "[BISD 43.2]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_4_2015.pdf/b6d32212-4007-7fff-588f-207247783372",
+    "depende_de": [
+      "s3f-037"
+    ],
+    "prioridad": "media",
+    "descripcion": "400.000 € en el grupo I; 50 % con límite 200.000 € en los grupos II y III; 10 % con límite 40.000 € en el grupo IV; en seguros colectivos se atiende al parentesco entre asegurado y beneficiario. Casos: 300.000 al cónyuge -> 0; 300.000 al hermano -> 50 % de 300.000 con tope 200.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-039",
+    "titulo": "Bizkaia ISD: reducción del 95 % por empresa individual, negocio profesional o participaciones",
+    "norma": "NF 4/2015 (Bizkaia), art. 43.3",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean",
+    "citas": [
+      "[BISD 43.3]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_4_2015.pdf/b6d32212-4007-7fff-588f-207247783372",
+    "depende_de": [
+      "s3f-037"
+    ],
+    "prioridad": "alta",
+    "descripcion": "95 % de la base imponible para cónyuge, pareja de hecho, ascendientes, descendientes y colaterales hasta 4.º grado, con mantenimiento de 5 años (o fallecimiento del adquirente o liquidación concursal). El plazo es dato: modelarlo como entrada. Casos: empresa de 1.000.000 al hijo -> base 50.000; si se vende a los 2 años -> se regulariza.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-040",
+    "titulo": "Bizkaia ISD: tipo único del 1,5 % del grupo I",
+    "norma": "NF 4/2015 (Bizkaia), art. 47.a)",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean",
+    "citas": [
+      "[BISD 47.a]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_4_2015.pdf/b6d32212-4007-7fff-588f-207247783372",
+    "depende_de": [
+      "s3f-037"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Grupo I: 1,5 % sobre la base liquidable, sin escala. Sustituye al uso genérico de RegimenesForales.tarifaVascaGrupoI, que hoy también grava donaciones y grupos II-IV con esta tarifa. Casos: base 100.000 -> 1.500 €; base 0 -> 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-041",
+    "titulo": "Bizkaia ISD: tarifas I y II de los grupos II, III y IV",
+    "norma": "NF 4/2015 (Bizkaia), art. 47.b)",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean",
+    "citas": [
+      "[BISD 47.b]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_4_2015.pdf/b6d32212-4007-7fff-588f-207247783372",
+    "depende_de": [
+      "s3f-037",
+      "s3f-040"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tarifa I (grupos II y III): 5,70 % hasta 9.230 (526,11); 7,98 % hasta 18.450 (1.998,42); 10,26 %; 12,54 %; 15,58 %; 19,38 %; 23,18 %; 28,50 %; 34,58 % en adelante (578.755,12 en 2.305.420). Tarifa II (grupo IV): 7,60 % hasta 9.230 (701,48) hasta 42,56 % en adelante (731.959,34 en 2.305.420). Casos: base 9.230 en el grupo II -> 526,11 €; base 0 -> 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-042",
+    "titulo": "Bizkaia ISD: plazo de un año en las adquisiciones mortis causa",
+    "norma": "NF 4/2015 (Bizkaia), art. 69.1",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ISD.lean",
+    "citas": [
+      "[BISD 69.1]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_4_2015.pdf/b6d32212-4007-7fff-588f-207247783372",
+    "depende_de": [],
+    "prioridad": "media",
+    "descripcion": "Un año desde el fallecimiento, desde la firmeza de la declaración de fallecimiento o desde el devengo en pactos sucesorios con eficacia de presente. Caso: fallecimiento el 10-1-2025 -> vence el 10-1-2026; donación -> plazo distinto (leerlo en el mismo artículo antes de formalizar).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-043",
+    "titulo": "Bizkaia ITPAJD: tipos de TPO (7 %, 4 %, 6 %, 2,5 %, 1 %, 0 %)",
+    "norma": "NF 1/2011 (Bizkaia), artículo de tipos de TPO",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ITPAJD.lean",
+    "citas": [
+      "[BITPAJD]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_1_2011.pdf/50b78491-3852-b68f-f9d5-2db574a48917",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "CONFIRMAR ANTES EL NÚMERO DE ARTÍCULO de la cuota del TPO: el PDF de la Diputación parte los encabezados y no se ha podido leer. Inmuebles 7 %; viviendas 4 % (garajes máx. 2, anexos, caseríos y parientes tronqueros) con el límite de 5 viviendas al 50 %; 6 % si se incumple; 2,5 % para viviendas de <=120 m2 y para familia numerosa; 1 % para garantías, pensiones, fianzas, préstamos y cesión de créditos; 0 % en el supuesto de la letra f). Casos: 200.000 en vivienda -> 8.000 €; 200.000 en local -> 14.000 €; préstamo de 100.000 -> 1.000 €. Superficie y número de viviendas son entradas.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-044",
+    "titulo": "Bizkaia ITPAJD: cuota de AJD (0,50 %)",
+    "norma": "NF 1/2011 (Bizkaia), artículo de AJD de documentos notariales",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ITPAJD.lean",
+    "citas": [
+      "[BITPAJD]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_1_2011.pdf/50b78491-3852-b68f-f9d5-2db574a48917",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "CONFIRMAR ANTES EL NÚMERO DE ARTÍCULO del AJD en la NF 1/2011: el PDF parte los encabezados. Primeras copias de escrituras y actas: 0,50 % con las condiciones de cosa valuable y acto inscribible; anotaciones preventivas: 0,50 % en metálico. Casos: 100.000 -> 500 €; copia de acta sin contenido valuable -> 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-045",
+    "titulo": "Bizkaia IP: mínimo exento de 800.000 € y escala de la cuota íntegra",
+    "norma": "NF 2/2013 (Bizkaia), arts. 30 y 32",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/IP.lean",
+    "citas": [
+      "[BIP 30]",
+      "[BIP 32]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_2_2013.pdf/7562e4a0-44c4-7875-7eae-0e59a8f88fd2",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Base liquidable = max(0, base - 800.000). Escala: 0,20 % hasta 800.000 (1.600); 0,60 % hasta 1.600.000 (6.400); 1,00 % hasta 3.200.000 (22.400); 1,50 % hasta 6.400.000 (70.400); 1,75 % hasta 12.800.000 (182.400); 2,00 % en adelante. Casos: 1.000.000 -> base 200.000 -> 400 €; 800.000 -> 0 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-046",
+    "titulo": "Bizkaia IP: límite conjunto con el IRPF (65 % y 75 %)",
+    "norma": "NF 2/2013 (Bizkaia), art. 33",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/IP.lean",
+    "citas": [
+      "[BIP 33]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_2_2013.pdf/7562e4a0-44c4-7875-7eae-0e59a8f88fd2",
+    "depende_de": [
+      "s3f-045"
+    ],
+    "prioridad": "media",
+    "descripcion": "IRPF + IP no puede exceder el 65 % de la base imponible del IRPF; la reducción del IP no puede superar el 75 %. Casos: cuotas 100.000 con límite 90.000 -> reducción 10.000; reducción necesaria 80.000 -> tope 75 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-047",
+    "titulo": "Bizkaia ISGF: hecho imponible (>3.000.000 €) y mínimo exento de 800.000 €",
+    "norma": "NF 9/2023 (Bizkaia), arts. 1, 3 y 27",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ISGF.lean",
+    "citas": [
+      "[BISGF 1]",
+      "[BISGF 3]",
+      "[BISGF 27]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_9_2023.pdf/5800d79a-5281-b59d-bac4-cd8b264e8dd8",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Sujeto si el patrimonio neto supera 3.000.000 €; base liquidable = patrimonio - 800.000. Casos: 3.000.000 -> no sujeto; 5.000.000 -> base 4.200.000; 3.500.000 -> base 2.700.000 -> cuota 0 por el primer tramo.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-048",
+    "titulo": "Bizkaia ISGF: escala (1,50 / 1,75 / 2,00 / 3,50)",
+    "norma": "NF 9/2023 (Bizkaia), art. 29",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ISGF.lean",
+    "citas": [
+      "[BISGF 29]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_9_2023.pdf/5800d79a-5281-b59d-bac4-cd8b264e8dd8",
+    "depende_de": [
+      "s3f-047"
+    ],
+    "prioridad": "alta",
+    "descripcion": "0 % hasta 3.200.000; 1,50 % hasta 6.400.000 (48.000); 1,75 % hasta 12.800.000 (160.000); 2,00 % hasta 14.500.000 (194.000); 3,50 % en adelante. Casos: base 6.400.000 -> 48.000 €; base 14.500.000 -> 194.000 €. OJO: estos tipos NO son los de Álava ni los de Gipuzkoa (1,70 / 2,10 / 2,50 / 3,50): no compartir parámetros entre Haciendas.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-049",
+    "titulo": "Bizkaia ISGF: límite conjunto IRPF + IP + ISGF (60 % y 80 %)",
+    "norma": "NF 9/2023 (Bizkaia), art. 30",
+    "fichero": "LeyEspanola/Territorial/Foral/Bizkaia/ISGF.lean",
+    "citas": [
+      "[BISGF 30]"
+    ],
+    "fuente": "https://www.bizkaia.eus/documents/880307/15187815/ca_9_2023.pdf/5800d79a-5281-b59d-bac4-cd8b264e8dd8",
+    "depende_de": [
+      "s3f-048"
+    ],
+    "prioridad": "media",
+    "descripcion": "Suma de las tres cuotas <= 60 % de la base del IRPF; reducción del ISGF con tope del 80 %. Casos: cuotas 100.000 con límite 90.000 -> reducción 10.000; reducción necesaria 90.000 -> 80.000 por el tope.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-050",
+    "titulo": "Gipuzkoa ISD: reducciones por parentesco de los grupos I, II y III y por discapacidad",
+    "norma": "NF 2/2022 (Gipuzkoa), art. 44.1",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean",
+    "citas": [
+      "[GISD 44.1]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/2847867/NF+2-2022+(2023-2).pdf/1cee10a6-b9b2-a684-a2af-5a5cd3ad5445",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Grupo I 400.000 € (solo mortis causa); grupo II (colaterales 2.º y 3.º, afinidad) 16.150 €; grupo III (colaterales 4.º, afinidad 2.º-3.º, extraños) 8.075 €; discapacidad +80.000 €. Casos: herencia 500.000 al hijo -> base 100.000; donación 500.000 al hijo -> base 500.000; hermano con 100.000 -> base 83.850.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-051",
+    "titulo": "Gipuzkoa ISD: reducciones en seguros de vida",
+    "norma": "NF 2/2022 (Gipuzkoa), art. 44.2",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean",
+    "citas": [
+      "[GISD 44.2]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/2847867/NF+2-2022+(2023-2).pdf/1cee10a6-b9b2-a684-a2af-5a5cd3ad5445",
+    "depende_de": [
+      "s3f-050"
+    ],
+    "prioridad": "media",
+    "descripcion": "400.000 € en el grupo I; 16.150 € más el 25 % del resto en el grupo II; 8.075 € en el grupo III; el seguro debe haberse concertado al menos 2 años antes salvo que sea colectivo. Casos: 300.000 al cónyuge con 3 años de antigüedad -> 0; con 1 año -> sin reducción.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-052",
+    "titulo": "Gipuzkoa ISD: reducción del 95 % por empresa individual, negocio profesional o participaciones",
+    "norma": "NF 2/2022 (Gipuzkoa), art. 44.3",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean",
+    "citas": [
+      "[GISD 44.3]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/2847867/NF+2-2022+(2023-2).pdf/1cee10a6-b9b2-a684-a2af-5a5cd3ad5445",
+    "depende_de": [
+      "s3f-050"
+    ],
+    "prioridad": "alta",
+    "descripcion": "95 % para cónyuge, pareja de hecho, ascendientes, descendientes y colaterales hasta el 4.º grado, con mantenimiento de 5 años (o fallecimiento o liquidación concursal); la base de la reducción se limita a la proporción de activos afectos. Casos: empresa de 1.000.000 al hijo -> base 50.000; si el 40 % del activo no está afecto, la reducción se calcula solo sobre el 60 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-053",
+    "titulo": "Gipuzkoa ISD: reducción del 95 % por vivienda habitual con límite de 220.000 €",
+    "norma": "NF 2/2022 (Gipuzkoa), art. 45",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean",
+    "citas": [
+      "[GISD 45]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/2847867/NF+2-2022+(2023-2).pdf/1cee10a6-b9b2-a684-a2af-5a5cd3ad5445",
+    "depende_de": [
+      "s3f-050"
+    ],
+    "prioridad": "alta",
+    "descripcion": "95 % sobre un máximo de 220.000 € cuando el adquirente convivió con el transmitente los dos años anteriores y la vivienda era habitual para ambos. Casos: vivienda de 200.000 con convivencia acreditada -> reducción 190.000; sin convivencia -> 0 de reducción; vivienda de 300.000 -> reducción 209.000 (95 % de 220.000).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-054",
+    "titulo": "Gipuzkoa ISD: reducción por donaciones para la vivienda habitual de menores de 36 años",
+    "norma": "NF 2/2022 (Gipuzkoa), art. 45 bis (añadido por NF 1/2024, de 10 de mayo)",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean",
+    "citas": [
+      "[GISD 45bis]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/2847867/NF+2-2022+(2023-2).pdf/1cee10a6-b9b2-a684-a2af-5a5cd3ad5445",
+    "depende_de": [
+      "s3f-050"
+    ],
+    "prioridad": "media",
+    "descripcion": "TAREA DE EXTRACCION PREVIA: leer el artículo completo (importe máximo, límite de edad y destino). Caso a probar una vez extraído: donación de 30.000 a un hijo de 30 años para vivienda -> reducción aplicable; a un hijo de 40 años -> no. La edad y el importe máximo son parámetros.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-055",
+    "titulo": "Gipuzkoa ISD: tarifa del 1,5 % del grupo I y tarifas II y III",
+    "norma": "NF 2/2022 (Gipuzkoa), art. 47",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ISD.lean",
+    "citas": [
+      "[GISD 47]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/2847867/NF+2-2022+(2023-2).pdf/1cee10a6-b9b2-a684-a2af-5a5cd3ad5445",
+    "depende_de": [
+      "s3f-050"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Grupo I: 1,5 %. Tarifa II (grupos II y III): 5,70 % hasta 8.200 (467,40); 7,98 % hasta 16.390 (1.775,32); 10,26 %; 12,54 %; 15,58 %; 19,38 %; 23,18 %; 28,50 %; 34,58 % en adelante (514.414,70 en 2.049.130). Tarifa III (grupo III): 7,60 % hasta 8.200 (623,20) hasta 42,56 % en adelante (650.587,36 en 2.049.130). Casos: base 8.200 en el grupo II -> 467,40 €; base 8.200 en el grupo III -> 623,20 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-056",
+    "titulo": "Gipuzkoa ITPAJD: tipos de TPO tras la NF 1/2025 (7 %, 4 %, 6 %, 2,5 %)",
+    "norma": "NF 18/1987 (Gipuzkoa), art. 11, con la redacción de la NF 1/2025, de 9 de mayo",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ITPAJD.lean",
+    "citas": [
+      "[GITPAJD 11]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/2854433/NF+18-1987+(2025).pdf/fd85880e-c8c0-641d-eead-3869889f88ad",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Inmuebles 7 %; viviendas 4 % con el límite de 5 viviendas al 50 %; 6 % si se incumple; 2,5 % para viviendas de <=120 m2 construidos o 96 m2 útiles y para familia numerosa, con requisitos de no ser titular de otra vivienda en más del 25 % y destino a vivienda habitual (regularización si no se transmite en 2 años). La NF 1/2025 elevó el tipo general al 7 %: un modelo con 4 % es incorrecto para 2025. Casos: 200.000 en vivienda -> 8.000 €; 200.000 en local -> 14.000 €; 200.000 en vivienda de 100 m2 -> 5.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-057",
+    "titulo": "Gipuzkoa ITPAJD: cuota de AJD (0,5 % y 0,50 %)",
+    "norma": "NF 18/1987 (Gipuzkoa), arts. 29 y 40",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ITPAJD.lean",
+    "citas": [
+      "[GITPAJD 29]",
+      "[GITPAJD 40]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/2854433/NF+18-1987+(2025).pdf/fd85880e-c8c0-641d-eead-3869889f88ad",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Primeras copias de escrituras y actas: 0,5 %; anotaciones preventivas: 0,50 % en metálico. Casos: 100.000 -> 500 €; anotación sobre 50.000 -> 250 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-058",
+    "titulo": "Gipuzkoa IP: mínimo exento de 700.000 € y escala (0,20 %-2,50 %)",
+    "norma": "NF 2/2018 (Gipuzkoa), arts. 30 y 32 (escala modificada por la NF 1/2025)",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/IP.lean",
+    "citas": [
+      "[GIP 30]",
+      "[GIP 32]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/86625828/NF+2-2018+(2025-1).pdf/e952d5a9-a9eb-769b-022f-d63a2db1f8a4",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Base liquidable = max(0, base - 700.000). Escala: 0,20 % hasta 200.000 (400); 0,30 % hasta 400.000 (1.000); 0,50 % hasta 800.000 (3.000); 0,90 % hasta 1.600.000 (10.200); 1,30 % hasta 3.200.000 (31.000); 1,70 % hasta 6.400.000 (85.400); 2,10 % hasta 12.800.000 (219.800); 2,50 % en adelante. Casos: 750.000 -> base 50.000 -> 100 €; 900.000 -> base 200.000 -> 400 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3f-059",
+    "titulo": "Gipuzkoa IP: límite conjunto con el IRPF (65 % y 75 %)",
+    "norma": "NF 2/2018 (Gipuzkoa), art. 33",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/IP.lean",
+    "citas": [
+      "[GIP 33]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/86625828/NF+2-2018+(2025-1).pdf/e952d5a9-a9eb-769b-022f-d63a2db1f8a4",
+    "depende_de": [
+      "s3f-058"
+    ],
+    "prioridad": "media",
+    "descripcion": "IRPF + IP no puede exceder el 65 % de la base imponible del IRPF; la reducción del IP tiene el tope del 75 %. Casos: cuotas 100.000 con límite 90.000 -> reducción 10.000; reducción necesaria 80.000 -> tope 75 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-060",
+    "titulo": "Gipuzkoa ISGF: hecho imponible (>3.000.000 €), base liquidable por remisión al IP y ámbito",
+    "norma": "NF 3/2023 (Gipuzkoa), arts. 1-3 y bloque de base liquidable",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ISGF.lean",
+    "citas": [
+      "[GISGF 1]",
+      "[GISGF 2]",
+      "[GISGF 3]",
+      "[GISGF 9]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/80345221/NF+3-2023+(2024-0)-ES.pdf/88873228-09af-f0ae-9291-9d0db5abe95e",
+    "depende_de": [],
+    "prioridad": "alta",
+    "descripcion": "Sujeto si el patrimonio neto supera 3.000.000 €. La base liquidable NO tiene mínimo propio: el art. 9 remite al capitulo V de la NF 2/2018 del IP, cuyo art. 30 fija el minimo exento en 700.000 EUR (no 800.000: esa cifra es la de Bizkaia y Alava). Ambito por remision al art. 2 de la NF 2/2018 y deduccion de la cuota del IP. Casos: 3.000.000 -> no sujeto; 3.500.000 -> base 2.800.000 y cuota 0 por el primer tramo; 5.000.000 -> base 4.300.000. La remision al minimo del IP debe comprobarse en el BOG antes de fijar el importe.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-061",
+    "titulo": "Gipuzkoa ISGF: escala (1,70 / 2,10 / 2,50 / 3,50)",
+    "norma": "NF 3/2023 (Gipuzkoa), art. 11",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ISGF.lean",
+    "citas": [
+      "[GISGF 11]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/80345221/NF+3-2023+(2024-0)-ES.pdf/88873228-09af-f0ae-9291-9d0db5abe95e",
+    "depende_de": [
+      "s3f-060"
+    ],
+    "prioridad": "alta",
+    "descripcion": "0 % hasta 3.200.000; 1,70 % hasta 6.400.000 (54.400); 2,10 % hasta 12.800.000 (188.800); 2,50 % hasta 14.500.000 (231.300); 3,50 % en adelante. Casos: base 6.400.000 -> 54.400 €; base 14.500.000 -> 231.300 €. Coincide con Álava y difiere de Bizkaia: no unificar escalas.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3f-062",
+    "titulo": "Gipuzkoa ISGF: límite conjunto IRPF + IP + ISGF (60 % y 80 %)",
+    "norma": "NF 3/2023 (Gipuzkoa), art. 12",
+    "fichero": "LeyEspanola/Territorial/Foral/Gipuzkoa/ISGF.lean",
+    "citas": [
+      "[GISGF 12]"
+    ],
+    "fuente": "https://www.gipuzkoa.eus/documents/2456431/80345221/NF+3-2023+(2024-0)-ES.pdf/88873228-09af-f0ae-9291-9d0db5abe95e",
+    "depende_de": [
+      "s3f-061"
+    ],
+    "prioridad": "media",
+    "descripcion": "Suma de las tres cuotas <= 60 % de la base del IRPF; reducción del ISGF con tope del 80 %, con las reglas de límite del IP. Casos: cuotas 100.000 con límite 90.000 -> reducción 10.000; reducción necesaria 90.000 -> 80.000.",
+    "tamano": "S"
+  }
+]

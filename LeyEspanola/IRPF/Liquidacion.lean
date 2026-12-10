@@ -31,7 +31,9 @@ para obtener la cuota diferencial. Los pasos, por orden:
    por arrendamiento de vivienda (`CapitalInmobiliario.reduccionPorArrendamientoDeVivienda`).
 3. Imputación de rentas inmobiliarias: art. 85, con la renta que el módulo del capital inmobiliario
    calcula para el conjunto de los inmuebles del contribuyente
-   (`CapitalInmobiliario.rentaImputadaConjunta`).
+   (`CapitalInmobiliario.rentaImputadaConjunta`): llega ya calculada en `Datos.imputacionesInmobiliarias`
+   o se calcula aquí desde la lista `Datos.inmueblesImputados` (`imputacionesArt85`); las dos se suman,
+   así que se usa una u otra.
 4. Rendimientos de actividades económicas: arts. 27 a 32, con el rendimiento neto que determina
    `ActividadesEconomicas.rendimientoNetoActividad`.
 5. Rendimientos del capital mobiliario: arts. 25 y 26, con los gastos deducibles del art. 26.1
@@ -88,9 +90,10 @@ Caso: 5 céntimos de base de donativos del art. 68.3. Con el reparto del flujo e
 `aplicarPB 5 5000 = 2` y la comunidad `(5+1)/2 = 3`, y se deducen los 5. Si la cuota líquida autonómica
 se calcula con el criterio por defecto de `CuotaYEscalas`, la comunidad resta `5/2 = 2` y solo se
 deducen 4: falta un céntimo.
-Fuente: LIRPF arts. 67.1.a) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las
-deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68». El texto fija el porcentaje pero no
-el redondeo del céntimo impar.
+Fuente: LIRPF arts. 67.1.b) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las
+deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68». El 67.1.a) resta íntegras las de
+los apartados 1 y 6 del art. 68, sin porcentaje. El texto fija el porcentaje pero no el redondeo del
+céntimo impar.
 
 Fricción: la base liquidable general es un saldo con signo en el módulo que la calcula y un importe sin
 signo en el módulo que grava. `BaseImponibleYLiquidable.BaseLiquidable.general` es un `Saldo`, porque el
@@ -160,18 +163,18 @@ nuevos sobre el texto: son desacuerdos entre dos módulos sobre el mismo precept
 resolver para poder sumar las dos cuotas. -/
 structure Criterios where
   /-- Reparto del céntimo impar de la mitad de las deducciones de los apartados 2 a 5 del art. 68 entre
-  las cuotas íntegras estatal y autonómica (arts. 67.1.a) y 77.1.a). `true` = la comunidad resta la
+  las cuotas íntegras estatal y autonómica (arts. 67.1.b) y 77.1.a). `true` = la comunidad resta la
   mitad redondeada al alza, que es el complemento exacto de la mitad truncada que le da al Estado
   `Deducciones.DeduccionesArt68.totalEstatal` (lectura adoptada por el flujo); `false` = se usa el
   criterio por defecto de `CuotaYEscalas`, que también da la mitad truncada a la comunidad y deja un
   céntimo sin deducir.
   Caso: 5 céntimos de base de donativos del art. 68.3. Con `true` se deducen los 5 (Estado 2, comunidad
   3); con `false` se deducen 4 (Estado 2, comunidad 2).
-  Fuente: LIRPF arts. 67.1.a) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las
+  Fuente: LIRPF arts. 67.1.b) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las
   deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68». -/
   centimoImparDelArt68ALaComunidad : Bool := true
 
-/-- [LIRPF 67.1.a)] [LIRPF 77.1.a)] Criterios del gravamen autonómico que corresponden a los del flujo:
+/-- [LIRPF 67.1.b)] [LIRPF 77.1.a)] Criterios del gravamen autonómico que corresponden a los del flujo:
 la comunidad resta la mitad alzada del art. 68 justo cuando el flujo le da el céntimo impar. -/
 def criteriosAutonomicos (c : Criterios := {}) : CuotaYEscalas.Criterios :=
   { centimoImparDeLaMitadAlEstado := !c.centimoImparDelArt68ALaComunidad }
@@ -244,6 +247,21 @@ structure Datos where
   deduccionesArt68 : Deducciones.DeduccionesArt68 := {}
   /-- [LIRPF 77.1.b)] Deducciones establecidas por la comunidad autónoma. -/
   deduccionesDeLaComunidad : Centimos := 0
+  /-- [LIRPF 85.1] Ejercicio a que se refiere la liquidación. El art. 85.1 tiene dos redacciones —el tipo
+  único hasta 2026 y la escala desde el 1 de enero de 2027— y el año decide cuál se aplica. -/
+  anioImpositivo : Nat := 2025
+  /-- [LIRPF 85.1] Inmuebles urbanos no arrendados ni afectos a actividades económicas, excluida la vivienda
+  habitual, por los que el contribuyente imputa renta, con sus días de posesión en el período. -/
+  inmueblesImputados : List CapitalInmobiliario.Inmueble := []
+  /-- [LIRPF 85.1] Año de la última revisión catastral de los inmuebles, que decide el porcentaje de
+  imputación mientras rige el tipo único. -/
+  revisionCatastral : CapitalInmobiliario.AnioDeRevisionCatastral := none
+  /-- [LIRPF 99.5, párrafo segundo] Retenciones e ingresos a cuenta que no se practicaron, o se
+  practicaron por un importe inferior al debido, por causa imputable exclusivamente al retenedor: el
+  perceptor «deducirá de la cuota la cantidad que debió ser retenida». No es una letra del art. 79 —por eso
+  no viaja en `minoraciones`—: el modelo 100 la resta de la cuota líquida incrementada total en su casilla
+  `[0591]`, antes de los pagos a cuenta de `[0609]`. -/
+  retencionesNoPracticadas : Centimos := 0
   /-- [LIRPF 79] Pagos a cuenta y demás importes que minoran la cuota líquida total. -/
   minoraciones : CuotaYEscalas.MinoracionesCuotaDiferencial := {}
 
@@ -259,7 +277,7 @@ theorem partePositiva_de_noPositivo {s : Saldo} (h : s ≤ 0) : partePositiva s 
     rfl
   | negSucc n => rfl
 
-/-- La mitad del art. 67.1.a) en puntos básicos es la división entera por dos: `aplicarPB x 5000 = x / 2`. -/
+/-- La mitad del art. 67.1.b) en puntos básicos es la división entera por dos: `aplicarPB x 5000 = x / 2`. -/
 theorem aplicarPB_mitad (x : Centimos) : aplicarPB x 5000 = x / 2 :=
   Nat.mul_div_mul_right (m := 5000) x 2 (by decide)
 
@@ -268,7 +286,7 @@ theorem div2_dosMasUno (q : Nat) : (2 * q + 1) / 2 = q := by
   have h : 0 < 2 := by decide
   rw [Nat.mul_add_div h q 1, Nat.div_eq_of_lt (show (1 : Nat) < 2 by decide), Nat.add_zero]
 
-/-- Las dos mitades de la mitad del art. 67.1.a) de un importe cualquiera reconstruyen su total:
+/-- Las dos mitades de la mitad del art. 67.1.b) de un importe cualquiera reconstruyen su total:
 `x / 2 + (x + 1) / 2 = x`. Se separa por la paridad de `x`: par, y los dos cocientes son `x / 2`; impar,
 y el segundo es `x / 2 + 1`. -/
 theorem div2_add_div2_succ (x : Nat) : x / 2 + (x + 1) / 2 = x := by
@@ -330,6 +348,21 @@ def reduccionInmobiliaria (d : Datos) : Centimos :=
 def rendimientoInmobiliario (d : Datos) : Saldo :=
   rendimientoInmobiliarioNeto d - (reduccionInmobiliaria d : Saldo)
 
+/-- [LIRPF 85.1] Rentas imputadas por los inmuebles urbanos no arrendados ni afectos a actividades
+económicas: la escala del texto consolidado se aplica una sola vez sobre la suma de los valores catastrales
+de todos ellos, no inmueble a inmueble. La regla no se repite aquí: es la única de
+`CapitalInmobiliario.rentaImputadaConjunta`, que aplica la redacción del art. 85 que corresponde al
+ejercicio.
+
+Caso: dos pisos urbanos de 60.000 euros de valor catastral imputan, con la redacción con efectos desde
+2027, 1.400 euros —1.100 del primer tramo y el 1,5 por ciento de los 20.000 restantes— y no los 1.320 que
+daría aplicar la escala a cada uno por separado.
+Fuente: LIRPF art. 85.1, texto consolidado (BOE-A-2006-20764), consultado en la API de legislación
+consolidada del BOE
+(https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a85). -/
+def imputacionesArt85 (d : Datos) : Centimos :=
+  CapitalInmobiliario.rentaImputadaConjunta d.inmueblesImputados d.anioImpositivo d.revisionCatastral
+
 /-- [LIRPF 25] [LIRPF 26.1] Rendimiento neto del capital mobiliario, antes de repartirlo entre las dos
 clases de renta: el íntegro menos los gastos que el art. 26.1 admite para su clase. -/
 def capitalMobiliario (d : Datos) : Saldo :=
@@ -369,10 +402,13 @@ Caso: una imputación inmobiliaria de 618,79 euros y un rendimiento de actividad
 euros dan un compartimento a) de 5.618,79 y un tope del 25 por ciento de 1.404,69; sin la imputación el
 tope sería 1.250 euros.
 Fuente: LIRPF arts. 45 y 48.a), en los que las «imputaciones de renta a que se refieren los artículos 85,
-91, 92 y 95» forman la renta general y se integran en el saldo del compartimento a) sin limitación. -/
+91, 92 y 95» forman la renta general y se integran en el saldo del compartimento a) sin limitación. La imputación
+entra por `Datos.imputacionesInmobiliarias` (importe ya calculado) o por `imputacionesArt85` (desde la
+lista de inmuebles); las dos se suman, así que se usa una u otra. -/
 def saldosGenerales (d : Datos) : BaseImponibleYLiquidable.SaldosGenerales :=
   { compartimentoA := rendimientoTrabajo d + rendimientoInmobiliario d + capitalMobiliarioGeneral d +
-      (d.imputacionesInmobiliarias : Saldo) + d.actividadesEconomicas
+      (d.imputacionesInmobiliarias : Saldo) + (imputacionesArt85 d : Saldo) +
+      d.actividadesEconomicas
     compartimentoB := d.gananciaSinTransmision }
 
 /-- [LIRPF 49.1] Saldos del ahorro: los rendimientos del capital mobiliario de los apartados 1 a 3 del
@@ -432,9 +468,10 @@ def cuotaIntegraTotal (d : Datos) : Centimos :=
 
 /-! ## Cuota líquida: arts. 67, 68 y 77 -/
 
-/-- [LIRPF 67.1] Cuota líquida estatal: la cuota íntegra estatal menos las deducciones del art. 68 con
-la regla del art. 67.1, que resta íntegros los apartados 1 y 6 y al 50 por ciento los apartados 2 a 5. El
-céntimo impar no llega aquí: el reparto del art. 68 lo absorbe la cuota autonómica. -/
+/-- [LIRPF 67.1.a)] [LIRPF 67.1.b)] Cuota líquida estatal: la cuota íntegra estatal menos las deducciones
+del art. 68 con la regla del art. 67.1, que resta íntegros los apartados 1 y 6 —letra a)— y al 50 por
+ciento los apartados 2 a 5 —letra b)—. El céntimo impar no llega aquí: el reparto del art. 68 lo absorbe
+la cuota autonómica. -/
 def cuotaLiquidaEstatal (d : Datos) : Centimos :=
   Deducciones.cuotaLiquidaEstatal (cuotaIntegraEstatal d) d.deduccionesArt68
 
@@ -823,7 +860,7 @@ theorem cuotaLiquidaTotal_noSuperaLaIntegra (d : Datos) (c : Criterios) :
   exact Nat.add_le_add (Deducciones.cuotaLiquidaEstatal_le_cuotaIntegra _ _)
     (CuotaYEscalas.cuotaLiquidaAutonomica_le _ _ _)
 
-/-- [LIRPF 67.1.a)] Si las deducciones caben en la cuota íntegra estatal, lo que resta la cuota líquida
+/-- [LIRPF 67.1.b)] Si las deducciones caben en la cuota íntegra estatal, lo que resta la cuota líquida
 estatal es exactamente el importe del art. 68 con el reparto del art. 67.1: el flujo no aplica dos veces
 la misma deducción. -/
 theorem cuotaLiquidaEstatal_descuentaElArt68 (d : Datos) (c : Criterios)
@@ -899,7 +936,7 @@ theorem repartoArt56_acotaLaParteDelAhorro (bg bla m : Centimos) :
   · rw [ite_eq_right h]
     simp [minCentimos, h]
 
-/-- [LIRPF 67.1.a)] [LIRPF 77.1.a)] Con el reparto que adopta el flujo, las dos mitades de las deducciones
+/-- [LIRPF 67.1.b)] [LIRPF 77.1.a)] Con el reparto que adopta el flujo, las dos mitades de las deducciones
 de los apartados 2 a 5 del art. 68 reconstruyen su importe total: no se pierde ni se duplica ningún
 céntimo. -/
 theorem elArt68SeRestaUnaSolaVez (x : Centimos) :
@@ -909,7 +946,7 @@ theorem elArt68SeRestaUnaSolaVez (x : Centimos) :
   show x / 2 + (x + 1) / 2 = x
   exact div2_add_div2_succ x
 
-/-- [LIRPF 67.1.a)] [LIRPF 77.1.a)] Con el reparto por defecto de `CuotaYEscalas`, las dos mitades dejan
+/-- [LIRPF 67.1.b)] [LIRPF 77.1.a)] Con el reparto por defecto de `CuotaYEscalas`, las dos mitades dejan
 sin deducir el céntimo impar de un importe impar: es la fricción que el flujo cierra con su criterio. -/
 theorem elRepartoPorDefectoPierdeElCentimoImpar (k : Centimos) :
     aplicarPB (2 * k + 1) 5000 +

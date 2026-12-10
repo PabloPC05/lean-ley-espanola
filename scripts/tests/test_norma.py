@@ -322,7 +322,8 @@ class NormasReales(unittest.TestCase):
         ficheros = sorted((norma.RAIZ / "fuentes/es").glob("BOE-*.md"))
         self.assertGreaterEqual(len(ficheros), 18)
         citable = re.compile(r"^(?:\d+(?:bis|ter|quater|quinquies|sexies|septies|octies|nonies|"
-                             r"decies)?\d*|unico|D[ATDF]\d*)$")
+                             r"decies|undecies|duodecies|terdecies|quaterdecies|quindecies|sexdecies|septendecies|"
+                             r"octodecies|novodecies|vicies)?\d*|unico|D[ATDF]\d*)$")
         for f in ficheros:
             preceptos = norma.leer(f)
             self.assertTrue(preceptos, f.name)

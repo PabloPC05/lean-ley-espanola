@@ -1,0 +1,322 @@
+[
+  {
+    "id": "c2-001",
+    "titulo": "Art. 85.1, párrafo tercero: el 1,1 por ciento cuando falta el valor catastral",
+    "fichero": "LeyEspanola/IRPF/CapitalInmobiliario.lean",
+    "citas": [
+      "[LIRPF 85.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a85",
+    "depende_de": [],
+    "descripcion": "La redacción vigente en 2025 del párrafo tercero no solo sustituye la base (50 por ciento del mayor entre el valor comprobado y el de adquisición): fija además que, en ese caso, «el porcentaje será del 1,1 por ciento». Hoy `tipoUnicoDeImputacion` decide el tipo solo por el año de revisión catastral, así que un inmueble sin valor catastral en un municipio sin revisión tributa al 2 por ciento. Añadir un parámetro que exprese si hay valor catastral y, en la redacción `tipoUnico`, devolver 110 cuando falte. Casos con decide: inmueble sin valor catastral, valor comprobado 300.000 €, 365 días, sin revisión → 1.650 € (1,1 por ciento de 150.000 €) y no 3.000 €; el mismo inmueble con valor catastral de 100.000 € sin revisión → 2.000 €; y en la redacción `escala` (2027) el tipo no depende de que haya valor catastral, porque el párrafo tercero ya no fija porcentaje. Teorema: sin valor catastral la renta imputada nunca supera el 1,1 por ciento de la base sustitutiva.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-002",
+    "titulo": "Art. 24 en la redacción de 2025: mínimo por las reglas del art. 85, con prorrateo por días",
+    "fichero": "LeyEspanola/IRPF/CapitalInmobiliario.lean",
+    "citas": [
+      "[LIRPF 24]",
+      "[LIRPF 85.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a24",
+    "depende_de": [
+      "c2-001"
+    ],
+    "descripcion": "La redacción de 2025 del art. 24 remite a «las reglas del artículo 85», no a un porcentaje medio efectivo: el suelo es la renta imputada que resultaría de aplicar el art. 85 al inmueble (tipo del 2 o del 1,1 por ciento, base sustitutiva del 50 por ciento si falta valor catastral, y prorrateo por los días que correspondan en el período). El módulo aplica hoy la redacción con efectos desde 2027 (`porcentajeMedioEfectivo`) y no prorratea por días. Parametrizar por año: hasta 2026, `rendimientoMinimoPorParentesco` toma la renta imputada del art. 85 del inmueble, con el prorrateo; desde 2027, el porcentaje medio efectivo. Casos con decide: piso alquilado a un hermano, valor catastral 100.000 €, sin revisión, 365 días → mínimo 2.000 €; el mismo piso poseído 73 días → mínimo 400 € (2 por ciento de 20.000 €), no 2.000 €; sin valor catastral y con valor comprobado 300.000 € en 2025 → mínimo 1.650 €. Teorema: el mínimo de 2025 nunca supera el 2 por ciento del valor catastral.",
+    "tamano": "M"
+  },
+  {
+    "id": "c2-003",
+    "titulo": "Art. 23.2.b).1.º de 2025: la condición «alquilado por primera vez» en el 70 por ciento",
+    "fichero": "LeyEspanola/IRPF/CapitalInmobiliario.lean",
+    "citas": [
+      "[LIRPF 23.2.b).1.º]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a23",
+    "depende_de": [],
+    "descripcion": "La letra b).1.º vigente en 2025 exige tres cosas a la vez: que el contribuyente hubiera alquilado la vivienda por primera vez, que esté en zona de mercado residencial tensionado y que el arrendatario tenga entre 18 y 35 años. `reduccionDel2025` solo comprueba las dos últimas y concede el 70 por ciento a un arrendador que ya tenía la vivienda alquilada antes. Añadir `primeraVezQueSeAlquila` a la candidata del 70 por ciento y retirar el campo del cálculo de la redacción de 2026 en adelante si allí no opera. Casos con decide: 1.000 € de neto positivo, zona tensionada, arrendatario de 30 años, primera vez → 700 € de reducción; el mismo caso con `primeraVezQueSeAlquila := false` → 350 € (cae a la letra d); y sin zona tensionada pero con primera vez y 30 años → 350 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-004",
+    "titulo": "RIRPF arts. 101.1 y 107: tipo de la retención y del ingreso a cuenta por derechos de imagen",
+    "fichero": "LeyEspanola/IRPF/ReglamentoIRPF.lean",
+    "citas": [
+      "[RIRPF 101.1]",
+      "[RIRPF 107]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a101",
+    "depende_de": [],
+    "descripcion": "El art. 92.8 LIRPF remite el tipo del ingreso a cuenta al reglamento y el art. 107 del RD 439/2007 lo fija en el 19 por ciento; el art. 101.1 fija en el 24 por ciento la retención sobre los rendimientos procedentes de la cesión del derecho a la explotación de la imagen. Ninguno de los dos porcentajes está formalizado: el módulo recibe el tipo como parámetro. Formalizar los dos tipos como constantes con su cita, la base sobre la que se aplican (ingresos íntegros satisfechos) y la regla de que la retención del 24 por ciento no depende de la calificación del rendimiento. Casos con decide: 10.000 € de contraprestación en metálico → ingreso a cuenta de 1.900 € y retención de 2.400 €; 3.000 € en especie valorados según el art. 43 → 570 € de ingreso a cuenta sobre el valor. Teorema: el ingreso a cuenta del art. 107 no puede exceder del 19 por ciento de los ingresos íntegros.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-005",
+    "titulo": "Art. 92.8: ingreso a cuenta con el tipo reglamentario, en metálico y en especie",
+    "fichero": "LeyEspanola/IRPF/RegimenesInternacionales.lean",
+    "citas": [
+      "[LIRPF 92.8]",
+      "[RIRPF 107]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a92",
+    "depende_de": [
+      "c2-004"
+    ],
+    "descripcion": "El módulo ya formaliza la obligación, la base y la valoración de la contraprestación en especie, pero deja el tipo como dato libre. Sustituir el parámetro por el tipo del art. 107 del Reglamento y encadenar la valoración del art. 43 con el ingreso a cuenta. Casos con decide: contraprestación de 5.000 € en metálico → 950 €; contraprestación en especie de 5.000 € → 950 € sobre el valor; contraprestación de 0 € → 0 €. Teorema: el ingreso a cuenta es exactamente el 19 por ciento de la base.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-006",
+    "titulo": "Nuevo módulo: integración de las imputaciones de los arts. 91, 92 y 95 en la base imponible general",
+    "fichero": "LeyEspanola/IRPF/ImputacionesEspeciales.lean",
+    "citas": [
+      "[LIRPF 45]",
+      "[LIRPF 48.a)]",
+      "[LIRPF 91.5]",
+      "[LIRPF 92.5]",
+      "[LIRPF 95.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a45",
+    "depende_de": [],
+    "descripcion": "Los arts. 45 y 48.a) integran en la renta general «las imputaciones de renta a que se refieren los artículos 85, 91, 92 y 95» y el Capítulo II del Título VII del texto refundido del Impuesto sobre Sociedades, pero `Liquidacion.saldosGenerales` solo suma la del art. 85: una declaración con transparencia fiscal internacional, derechos de imagen o IIC en paraísos fiscales calcula hoy una base imponible general demasiado baja. Crear el módulo con un tipo `Imputacion` (origen: art. 85, 91, 92, 95, AIE/UTE), la regla de que todas van al compartimento a) de la base general y nunca al ahorro, y la suma con las del art. 85. Casos con decide: 3.000 € del art. 91, 1.500 € del art. 92 y 800 € del art. 95 suman 5.300 € al compartimento a), y 0 al compartimento del ahorro; una imputación de 0 € no altera la base. Teorema: ninguna imputación de estos regímenes entra en la base del ahorro.",
+    "tamano": "M"
+  },
+  {
+    "id": "c2-007",
+    "titulo": "Liquidacion: llevar las imputaciones de los regímenes especiales a `saldosGenerales`",
+    "fichero": "LeyEspanola/IRPF/Liquidacion.lean",
+    "citas": [
+      "[LIRPF 45]",
+      "[LIRPF 48.a)]",
+      "[LIRPF 85]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a48",
+    "depende_de": [
+      "c2-006"
+    ],
+    "descripcion": "Añadir a `Datos` un campo con la lista de imputaciones de los regímenes especiales (arts. 91, 92, 95 y AIE/UTE) y sumarlo en `saldosGenerales` mediante el módulo nuevo. Mantener el art. 85 como está para no mover los importes ya comprobados. Casos con decide: trabajo 20.000 €, capital inmobiliario 0 €, imputación del art. 91 de 4.000 € → base imponible general 24.000 €; sin imputaciones → 20.000 €; una imputación negativa (no existe en estos regímenes) no puede reducir la base: el tipo de dato es un importe no negativo. Teorema: la base general con imputaciones es la base sin ellas más su suma.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-008",
+    "titulo": "Nuevo módulo: imputación de las agrupaciones de interés económico y uniones temporales al socio persona física",
+    "fichero": "LeyEspanola/IRPF/AgrupacionesYUnionesTemporales.lean",
+    "citas": [
+      "[LIS 43.1.b]",
+      "[LIS 43.3]",
+      "[LIS 43.4]",
+      "[LIS 45.1]",
+      "[LIRPF 45]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-12328/texto/bloque/a43",
+    "depende_de": [],
+    "descripcion": "El régimen está formalizado en `LeyEspanola/IS/RegimenesEspecialesEmpresas.lean` desde la entidad (las cinco partidas del art. 43.1.b, el círculo de socios, la no sujeción de los dividendos del 43.3, el valor de adquisición del 43.4 y las exclusiones del 43.5 y 44.2), pero no desde el socio persona física: qué importe integra en su base imponible, con qué naturaleza y cómo juegan los dividendos y el valor de adquisición. Formalizar: la base imponible imputada y las deducciones y retenciones imputadas como partidas separadas; la naturaleza de renta general por el art. 45 LIRPF; que el dividendo del art. 43.3 no tributa y no aumenta el valor de adquisición, mientras que el socio que adquirió después minora su valor de adquisición; y que los beneficios imputados sin distribuir aumentan el valor de adquisición en la transmisión (43.4). Casos con decide: base imputada de 10.000 € con 1.200 € de retenciones → 10.000 € a la base general y 1.200 € deducibles; dividendo de 2.000 € cubierto por renta ya imputada → 0 € a la base y valor de adquisición sin cambio; socio que compra después de la imputación con dividendo de 2.000 € → valor de adquisición 2.000 € menor. Teorema: la suma de la base imputada y del dividendo no tributa dos veces por el mismo importe.",
+    "tamano": "M"
+  },
+  {
+    "id": "c2-009",
+    "titulo": "Casillas del bloque C por inmueble: identificación, situación y renta imputada ([0063] a [0089])",
+    "fichero": "LeyEspanola/AEAT/CasillasInmuebles.lean",
+    "citas": [
+      "[LIRPF 85.1]",
+      "[LIRPF 85.2]",
+      "[LIRPF 22.1]",
+      "[LIRPF 23.2]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "El modelo 100 declara una fila por inmueble y la proyección actual es plana: no hay fila, así que no se pueden consignar [0063] porcentaje de propiedad, [0064] usufructo, [0065] clave de situación, [0066] referencia catastral, [0067] urbana, [0068] rústica, [0069] dirección, [0070] vivienda habitual, [0071] vivienda del excónyuge, [0072] afecto a actividad económica, [0073] a disposición de los titulares, [0074] inmueble accesorio, [0075] arrendamiento, [0076] a [0082] días por uso, [0083] valor catastral, [0084] revisado, [0085] días a disposición, [0086] marca de uso mixto, [0087] porcentaje a disposición, [0088] días de la renta imputada y [0089] renta inmobiliaria imputada. Definir la estructura `InmuebleModelo100` con esos campos tipados como el esquema (`P032`, `P030`, `P102`, `LGC`, `X`) y la función que la llena desde `CapitalInmobiliario.Inmueble` y `Titularidad`, calculando [0089] con `rentaImputada` y no con el agregado. Casos con decide: inmueble urbano, 100 por ciento de propiedad, 100.000 € de valor catastral sin revisión, 365 días → [0083] = 100.000, [0085] = 365, [0089] = 2.000; el mismo inmueble al 50 por ciento mar revistas [0063] = 50 pero [0085] y [0089] no cambian (el prorrateo por titularidad es del art. 85.2, no del valor); suelo no edificado → [0089] = 0. Teorema: la suma de [0089] de las filas es [0155].",
+    "tamano": "M"
+  },
+  {
+    "id": "c2-010",
+    "titulo": "Casillas del bloque C por inmueble: ingresos, gastos y rendimiento neto ([0102] a [0154])",
+    "fichero": "LeyEspanola/AEAT/CasillasInmuebles.lean",
+    "citas": [
+      "[LIRPF 22.2]",
+      "[LIRPF 23.1]",
+      "[LIRPF 23.1.a.1.º]",
+      "[LIRPF 23.2]",
+      "[LIRPF 23.3]",
+      "[LIRPF 24]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c2-009",
+      "c2-011"
+    ],
+    "descripcion": "Completar la fila con [0102] ingresos íntegros, [0103] y [0104] excesos de los cuatro ejercicios anteriores, [0105] intereses y financiación, [0106] reparación y conservación, [0107] lo aplicado, [0108] lo que pasa a los cuatro siguientes, [0109] a [0114] los cinco gastos sin condición, [0115] tributos, [0116] dudoso cobro, [0117] amortización de bienes muebles, [0131] amortización del inmueble y [0148] otros gastos, más [0149] rendimiento neto y [0154] rendimiento neto reducido, con las fórmulas del diccionario: [0149] resta de [0102] todos los gastos y [0154] es el mayor de ([0149] − [0150] − [0151]) y [0152]. Casos con decide: [0102] 12.000 €, [0105] 2.000 €, [0106] 1.000 €, [0115] 300 €, [0131] 2.100 € → [0149] = 6.600 €; con [0150] 3.300 €, [0151] 0 y [0152] 2.000 € → [0154] = 3.300 €; con neto negativo de −500 € y [0152] 2.000 € → [0154] = 2.000 €. Teorema: [0154] nunca es inferior a [0152].",
+    "tamano": "M"
+  },
+  {
+    "id": "c2-011",
+    "titulo": "`Gasto`: los cinco gastos necesarios del art. 23.1.a) que hoy no se pueden declarar",
+    "fichero": "LeyEspanola/IRPF/CapitalInmobiliario.lean",
+    "citas": [
+      "[LIRPF 23.1.a)]",
+      "[RIRPF 13.b)]",
+      "[RIRPF 13.c)]",
+      "[RIRPF 13.d)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a23",
+    "depende_de": [],
+    "descripcion": "`Gasto` solo admite los conceptos con condición del art. 23.1 (los del número 1.º, tributos, dudoso cobro, servicios personales y las dos amortizaciones), de modo que una declaración con 600 € de gastos de comunidad, 200 € de formalización del contrato, 150 € de defensa jurídica, 900 € de suministros o 180 € de seguros no se puede representar y el rendimiento neto sale más alto. Añadir los cinco constructores sin condición (comunidad, formalización del contrato, defensa jurídica, servicios y suministros, primas de seguro), deducibles íntegramente por la cláusula general de la letra a) y por las letras b) a g) del art. 13 del Reglamento, y conectarlos con `ArrendamientoDetallado.GastosDelInmueble`, que ya los calcula. Casos con decide: 12.000 € de ingresos, 600 € de comunidad y 900 € de suministros → neto 10.500 €; un gasto de comunidad de 0 € no altera el neto; los cinco conceptos suman exactamente lo que resta `importeDeducible`. Teorema: añadir un gasto de estos nunca aumenta el rendimiento neto.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-012",
+    "titulo": "Casillas del bloque C: inmueble accesorio y totales ([0090], [0122] a [0147], [0155], [0156], [0598])",
+    "fichero": "LeyEspanola/AEAT/CasillasInmuebles.lean",
+    "citas": [
+      "[LIRPF 22.2]",
+      "[LIRPF 23.1.b]",
+      "[LIRPF 85.1]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c2-010"
+    ],
+    "descripcion": "El bloque accesorio ([0090] referencia catastral del inmueble principal, [0122] días arrendado, [0123] a [0130] valor catastral, valor de la construcción, porcentaje, importe de adquisición, gastos y tributos, mejoras de años anteriores, mejoras del ejercicio y base de amortización, [0131] y [0132] amortización, y [0133] a [0147] el mismo detalle en el accesorio) no existe en Lean, y los tres totales del bloque ([0155] suma de rentas imputadas, [0156] suma de rendimientos netos reducidos y [0598] suma de retenciones de [0153]) se dan hoy como importe agregado. Formalizar cada casilla y su fórmula, con el accesorio sumando al principal en [0149] y no en una fila aparte. Casos con decide: dos inmuebles con [0154] de 3.300 € y −500 € → [0156] = 2.800 €; tres filas con [0089] de 2.000, 600 y 0 → [0155] = 2.600 €; dos retenciones de 120 € y 60 € → [0598] = 180 €. Teorema: [0156] es la suma de las [0154] de las filas.",
+    "tamano": "M"
+  },
+  {
+    "id": "c2-013",
+    "titulo": "CasillasModelo100: llenar [0109] a [0114] y [0152] con las reglas ya formalizadas",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100.lean",
+    "citas": [
+      "[LIRPF 23.1.a)]",
+      "[LIRPF 24]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c2-011",
+      "c2-002"
+    ],
+    "descripcion": "La proyección deja a cero [0109] gastos de comunidad, [0110] formalización del contrato, [0111] defensa jurídica, [0113] servicios y suministros y [0114] primas de seguro porque `CapitalInmobiliario.Gasto` no los tenía, y hoy toma [0152] como dato. Con los constructores de c2-011 y el mínimo de c2-002, proyectarlos desde `Datos` y comprobar las dos fórmulas oficiales ([0149] los resta y [0154] toma el mayor con [0152]). Sin solape con c2-020: esta tarea toca los campos `c0109`–`c0114`, `c0152` y las fórmulas de `c0149` y `c0154`; c2-020 toca `c0589`, `c0590` y la fórmula de `c0595`. Casos con decide: 12.000 € de ingresos con 600 € de comunidad y 900 € de suministros → [0109] = 600, [0113] = 900, [0149] = 10.500; piso alquilado a un hermano con mínimo de 2.000 € y neto de 1.000 € → [0152] = 2.000 y [0154] = 2.000; sin gastos de comunidad → [0109] = 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-014",
+    "titulo": "Casillas del régimen de atribución de rentas: bloque F1 ([1561] a [1609], [0161] a [0164], [0384], [1615] a [1622])",
+    "fichero": "LeyEspanola/AEAT/CasillasRegimenesEspeciales.lean",
+    "citas": [
+      "[LIRPF 86]",
+      "[LIRPF 87.1]",
+      "[LIRPF 88]",
+      "[LIRPF 89.1.1.ª]",
+      "[LIRPF 89.2]",
+      "[LIRPF 89.3]",
+      "[LIRPF 89.4]",
+      "[LIRPF 90.1]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "El régimen de los arts. 86 a 90 está formalizado en `LeyEspanola/IRPF/Gestion.lean` (catálogo de entidades, conservación de la naturaleza de la renta, reglas de reparto, reducciones que no se aplican en la entidad, retenciones deducibles, arrastre de rentas negativas de fuente extranjera y umbral de la declaración informativa), pero ninguna de sus casillas del modelo 100 existe: [1561] a [1576] por entidad, [1577] a [1583] actividades económicas, [1584] a [1600] ganancias y retenciones, [0161] a [0164] régimen de estimación, [0384] rendimientos artísticos excepcionales y [1615] a [1622] detalle de los inmuebles atribuidos. Definir la fila `EntidadEnAtribucion` con esos campos y su proyección desde el modelo de Gestion, incluyendo que la reducción del art. 23.2 no se aplica en la entidad y sí en la declaración del miembro ([1573] frente a [0150]) y que el reparto por partes iguales solo procede si no constan pactos fehacientes. Casos con decide: renta neta atribuida de 10.000 € al 50 por ciento → [1564] = 50 y [1565] = 10.000; la misma entidad con pacto del 70 por ciento → [1564] = 70; renta con reducción del art. 23.2 de 3.000 € → [1573] = 0 en la entidad y el miembro aplica los 3.000 € en [0150]. Teorema: la suma de los porcentajes de los miembros no supera el 100 por ciento.",
+    "tamano": "M"
+  },
+  {
+    "id": "c2-015",
+    "titulo": "Casillas del régimen de agrupaciones de interés económico y uniones temporales ([0256] a [0265])",
+    "fichero": "LeyEspanola/AEAT/CasillasRegimenesEspeciales.lean",
+    "citas": [
+      "[LIS 43.1.b]",
+      "[LIS 43.1.b.4.º]",
+      "[LIS 45.1]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c2-008"
+    ],
+    "descripcion": "El bloque F2 no está proyectado: faltan [0256] titular, [0257] NIF de la entidad, [0258] clave del criterio de imputación temporal, [0259] base imponible imputada, [0260] deducciones por inversión empresarial, [0261] deducciones por creación de empleo, [0262] deducción por rentas de Ceuta o Melilla, [0263] deducción por doble imposición internacional, [0264] retenciones imputadas y el total [0265]. Hoy solo existe [0601], con las retenciones como dato suelto. Proyectar cada campo desde el modelo de c2-008 y aplicar la fórmula oficial [0265] = suma de [0259]. Casos con decide: dos entidades con bases imputadas de 10.000 € y −4.000 € → [0265] = 6.000 €; una base imputada negativa no se trunca en cero; una entidad sin deducciones imputadas → [0260] a [0263] = 0. Teorema: [0265] es la suma de las [0259] de las filas.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-016",
+    "titulo": "Casillas de la transparencia fiscal internacional ([0267] a [0270])",
+    "fichero": "LeyEspanola/AEAT/CasillasRegimenesEspeciales.lean",
+    "citas": [
+      "[LIRPF 91.5]",
+      "[LIRPF 91.7]",
+      "[LIRPF 91.11]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Faltan [0267] titular, [0268] denominación de la entidad no residente, [0269] importe de la imputación y el total [0270] = suma de [0269]. La regla del importe ya está en `RegimenesInternacionales` (`importeAImputar91`, con la proporción de participación, el tipo de cambio y el límite de la renta total): la casilla no debe recalcularla. Casos con decide: renta total de 100.000 € con participación del 20 por ciento → [0269] = 20.000 y [0270] = 20.000; dos entidades con 20.000 € y 7.500 € → [0270] = 27.500 €; renta imputada de 0 € → [0269] = 0. Teorema: [0270] es la suma de las [0269] de las filas.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-017",
+    "titulo": "Casillas de derechos de imagen y de IIC en paraísos fiscales ([0271] a [0280])",
+    "fichero": "LeyEspanola/AEAT/CasillasRegimenesEspeciales.lean",
+    "citas": [
+      "[LIRPF 92.3]",
+      "[LIRPF 92.8]",
+      "[LIRPF 95.1]",
+      "[LIRPF 95.3]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Faltan [0271] titular, [0272] primera cesionaria, [0273] entidad con la relación laboral, [0274] cantidad a imputar y [0275] = suma de [0274]; y [0276] titular, [0277] denominación de la IIC, [0278] importe de la imputación y [0280] = suma de [0278]. Las dos cantidades ya las calculan `cantidadAImputar92` y `diferenciaQueSeImputa95`: la proyección no debe rehacerlas. Casos con decide: contraprestación de 5.000 € más ingreso a cuenta de 950 € y primera cesión de 1.000 € → [0274] = 4.950 €; valor liquidativo de 11.500 € sobre un valor de adquisición de 10.000 € → [0278] = 1.500 €; sin diferencia positiva → [0278] = 0. Teorema: [0275] y [0280] son las sumas de sus columnas.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-018",
+    "titulo": "Art. 89.1.2.ª: renta atribuible de la entidad constituida en el extranjero",
+    "fichero": "LeyEspanola/IRPF/Gestion.lean",
+    "citas": [
+      "[LIRPF 89.1.2.ª]",
+      "[LIRPF 89.1.1.ª]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a89",
+    "depende_de": [],
+    "descripcion": "El módulo declara expresamente fuera del alcance la regla 2.ª del apartado 1, que es una regla de remisión con contenido propio: la parte de renta atribuible a los miembros contribuyentes por el IRPF o sujetos pasivos del IS que formen parte de una entidad en régimen de atribución constituida en el extranjero se determina «de acuerdo con lo señalado en la regla 1.ª anterior». Formalizarla como igualdad con el resultado de la regla 1.ª para la misma entidad, sin introducir ninguna corrección por la residencia de la entidad. Casos con decide: entidad extranjera con renta determinada de 8.000 € y porcentaje del 25 por ciento → 2.000 €, igual que si fuera española; y con el 100 por ciento → 8.000 €. Teorema: la renta atribuible no depende de que la entidad se haya constituido en el extranjero.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-019",
+    "titulo": "Art. 91.10: renta de la transmisión con las reglas de la DT 10.ª de la LIS",
+    "fichero": "LeyEspanola/IRPF/RegimenesInternacionales.lean",
+    "citas": [
+      "[LIRPF 91.10]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a91",
+    "depende_de": [],
+    "descripcion": "El apartado está formalizado solo en parte: el módulo trata los beneficios sociales como la renta positiva imputada, pero no la regla de la letra a) del apartado 2 de la DT 10.ª de la Ley 27/2014, que fija qué parte del beneficio social se tiene en cuenta al transmitir la participación. Formalizar el ajuste al valor de adquisición con el importe de la renta positiva imputada, el límite de que el ajuste no convierta la renta en negativa y la constancia de que el precepto remitido es la DT 10.ª.2.a) de la LIS y no una regla de la LIRPF. Casos con decide: valor de transmisión 50.000 €, valor de adquisición 30.000 € y renta imputada de 10.000 € → renta de la transmisión 10.000 € con el ajuste y 20.000 € sin él; sin renta imputada → 20.000 €. Teorema: el ajuste nunca aumenta la renta de la transmisión.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-020",
+    "titulo": "CasillasModelo100: [0589] y [0590] calculadas por los arts. 91.9 y 92.4",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100.lean",
+    "citas": [
+      "[LIRPF 91.9]",
+      "[LIRPF 92.4]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c2-016",
+      "c2-017"
+    ],
+    "descripcion": "Las dos deducciones de la cuota líquida por doble imposición de estos regímenes se toman hoy como importes ya calculados (`deduccionArt9110` y `deduccionArt924`); las reglas existen en `RegimenesInternacionales` (deducción del art. 91.9 con el límite de la cuota íntegra y la exclusión de jurisdicciones no cooperativas; las cinco deducciones del art. 92.4 con su límite conjunto) pero no se aplican. Proyectarlas desde esas reglas y comprobar la fórmula oficial de [0595], que las resta. Sin solape con c2-013: esta tarea toca solo `c0589`, `c0590` y la fórmula de `c0595`. Casos con decide: impuesto extranjero de 900 € con cuota íntegra de la renta imputada de 1.200 € → [0589] = 900; impuesto de 1.500 € con cuota de 1.200 € → 1.200; impuesto satisfecho en jurisdicción no cooperativa → 0. Teorema: [0589] y [0590] nunca superan la cuota íntegra de la renta imputada.",
+    "tamano": "S"
+  },
+  {
+    "id": "c2-021",
+    "titulo": "CasillasModelo100: [0104], [0151], [0153] y el máximo de [0154]",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100.lean",
+    "citas": [
+      "[LIRPF 23.1.a.1.º]",
+      "[LIRPF 23.3]",
+      "[LIRPF 24]",
+      "[LIRPF 99.2]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c2-002",
+      "c2-007"
+    ],
+    "descripcion": "Cuatro huecos de la proyección del bloque inmobiliario: [0104] (importe de los excesos de los cuatro ejercicios anteriores que se aplica en esta declaración, hoy cero duro) debe salir de una función nueva en `CapitalInmobiliario` que devuelva la parte consumida de los pendientes; [0151] (reducción del art. 23.3) debe proyectar `reduccionPorIrregularidad` con un campo de `Datos` para el período de generación y la irregularidad, como ya lo hace el art. 23.2 con `inmoviliarioArrendamiento`; [0153] (retenciones del capital inmobiliario) necesita un campo en `Datos`, porque hoy no existe y `[0598]` suma siempre cero; y [0154] debe aplicar la fórmula oficial, el mayor de ([0149] − [0150] − [0151]) y [0152], en lugar de `rendimientoInmobiliario`, que con neto negativo devuelve un importe negativo. Coordinar con c2-007, que también añade un campo a `Datos` (por eso depende de ella) y no toca estas casillas. Casos con decide: neto de −500 € con [0152] = 0 → [0154] = 0 y no −500 €; íntegros de 3.000 €, intereses de 5.000 € y pendientes de 2.000 € → [0104] = 1.000 y [0108] = 1.000; neto de 10.000 € con período de generación de tres años → [0151] = 3.000 y [0154] = 7.000; retenciones de 180 € → [0153] = 180 y [0598] = 180. Teorema: [0154] nunca es negativo y nunca es inferior a [0152].",
+    "tamano": "M"
+  }
+]

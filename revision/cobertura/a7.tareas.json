@@ -1,0 +1,623 @@
+[
+  {
+    "id": "a7-001",
+    "titulo": "Vocabulario común: deducción porcentual con tope, tramos por base imponible, reparto por mitad y límite en la cuota",
+    "fichero": "LeyEspanola/Territorial/DeduccionesAutonomicasVocabulario.lean",
+    "citas": [
+      "Ley22/2009 46.1.c)",
+      "Murcia 1",
+      "La Rioja 32"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2009-20375/texto/bloque/a46",
+    "depende_de": [
+      "LeyEspanola.IRPF.Tipos",
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA"
+    ],
+    "descripcion": "Módulo nuevo con el vocabulario que necesitan las 51 unidades que faltan de las dos comunidades, sin tocar el de `Variante`: (a) `GastoAcreditable` con los importes que las normas comprueban (vivienda, donativos por tipo, inversión, gastos de consumo, cuotas de empleados de hogar) en céntimos; (b) `DeduccionPorcentual` con `porcentajePB`, `baseMaxima`, `topeIndividual`, `topeConjunto` y `topePorUnidad` (el tope por hijo del art. 1.Tres murciano y el tope por menor del 32.3 riojano), con su función de importe truncando en céntimos como `LeyEspanola.IRPF.Tipos`; (c) `TramoPorBaseImponible` para las deducciones escalonadas sobre la suma de bases (arts. 1.Cinco y 1.Diecinueve murcianos), con umbrales por defecto exclusivos y el último tramo sin porcentaje para «no habrá derecho»; (d) `repartoPorMitad` para los preceptos que dividen la cuantía entre progenitores o entre dos contribuyentes con derecho a la misma persona; (e) `limitadaALaCuota`, que no deja la cuota líquida autonómica por debajo de cero (art. 32.16 riojano). Comprobaciones con `decide`: el 20 % de 3.000 € da 600 € y el tope de 400 € lo deja en 400; el 10 % de 300 € da 30 €; el reparto por mitad de 303 € da 151,50 € a cada uno; con base 35.000 € el tramo es el segundo y con 34.999 € el primero; una cuota de 100 € con 250 € de deducción deja la cuota en 0 y el exceso en 150.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-002",
+    "titulo": "Murcia, art. 1.Uno y DT 1.ª: inversión en vivienda habitual de jóvenes y régimen transitorio",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaVivienda.lean",
+    "citas": [
+      "Murcia 1.Uno",
+      "Murcia DT1",
+      "LIRPF DA18"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.IRPF.Deducciones",
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar el 5 % sobre la base de deducción del art. 1.Uno con sus cuatro filtros —edad igual o inferior a 40 años al devengo, base imponible inferior a 40.000 €, base imponible del ahorro no superior a 1.800 € y residencia habitual en la Región—, la base máxima (el límite estatal de la DA 18.ª de la LIRPF minorado en lo que sea base de la deducción estatal, sin resultado negativo) y el tope de 300 €/año; los conceptos de vivienda nueva (primera transmisión posterior a la declaración de obra nueva, dentro de los tres años) y de rehabilitación de las letras a) y b) del apartado 5; y el régimen transitorio de la DT 1.ª (2 %, o 3 % si la base imponible general menos el mínimo personal y familiar es inferior a 24.200 € con ahorro no superior a 1.800 €) para quien consolidó las deducciones de 1998 a 2000. `Interpretación:` el apartado 1 dice «cuya base imponible sea inferior a 40.000 euros» sin precisar cuál, y se toma la general, como en el resto de la norma, con Caso y Fuente en el docstring. Casos: 40 años cumple y 41 no; base general de 39.999 € cumple y 40.000 € no; base del ahorro de 1.800 € cumple y 1.800,01 € no; 6.000 € satisfechos dan 300 € por el tope y 4.000 € dan 200 €; con el régimen transitorio, base general menos mínimo de 24.199 € da el 3 % y 24.200 € el 2 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-003",
+    "titulo": "Murcia, art. 1.Quince: nueva vivienda habitual o ampliación por familias numerosas",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaVivienda.lean",
+    "citas": [
+      "Murcia 1.Quince"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.Territorial.DeduccionesIRPFMurciaVivienda"
+    ],
+    "descripcion": "Formalizar el 10 % de las cantidades destinadas a la adquisición de una nueva vivienda habitual, que pasa al 15 % si la familia numerosa es de categoría especial, con base máxima de 5.000 €/año y los requisitos del precepto (vivienda nueva, superficie útil superior en más del 10 % a la anterior, residencia habitual en la Región). Debe distinguir las dos categorías de familia numerosa con el tipo `CategoriaFamiliaNumerosa` ya existente. Casos: familia general con 20.000 € satisfechos deduce 500 € —el tope de la base—; la misma familia de categoría especial deduce 750 €; con 3.000 € satisfechos la general deduce 300 € y la especial 450 €; sin título de familia numerosa, 0 €; una vivienda con superficie útil solo un 8 % mayor no da derecho.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-004",
+    "titulo": "Murcia, art. 1.Trece completo: arrendamiento con la base minorada en el mínimo personal y familiar y el tope por contrato",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaVivienda.lean",
+    "citas": [
+      "Murcia 1.Trece"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA",
+      "LeyEspanola.IRPF.Minimos",
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Completar la instancia existente de `DeduccionesIRPFRestoCCAA` con un módulo propio que aplique el art. 1.Trece tal como está escrito: el 10 % de las cantidades no subvencionadas con tope de 300 € **por contrato de arrendamiento** (prorrateado entre los cotitulares del mismo contrato), y el requisito 3.4) sobre la base imponible general **menos el mínimo personal y familiar** inferior a 40.000 € con base del ahorro no superior a 1.800 €. Necesita el mínimo personal y familiar del ejercicio, que `LeyEspanola.IRPF.Minimos` ya calcula. Casos: base general 41.000 € con 5.100 € de mínimo por dos descendientes cumple y deduce 200 € por 2.000 € de alquiler; el mismo contribuyente sin descendientes no deduce; dos inquilinos de un alquiler de 4.000 € deducen 200 € cada uno sin rebasar los 300 € del contrato; con base del ahorro de 1.801 € no hay deducción.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-005",
+    "titulo": "Murcia, art. 1.Dos: las tres deducciones por donaciones",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaDonaciones.lean",
+    "citas": [
+      "Murcia 1.Dos",
+      "Murcia 1.Dos.1",
+      "Murcia 1.Dos.2",
+      "Murcia 1.Dos.3",
+      "Murcia 1.Dos.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "descripcion": "Formalizar las tres deducciones del apartado Dos: (1) 50 % de las donaciones dinerarias puras al mecenazgo cultural del art. 3 de la Ley de Mecenazgo murciana; (2) 50 % de las donaciones a la investigación biosanitaria de la Ley 4/1994, con el elenco de entidades beneficiarias; (3) 15 % de la donación de bienes inscritos en el Inventario del Patrimonio Cultural, con base = valor contable y límite el valor normal de mercado, que entra como dato. En las tres, la base se minora en las cantidades que sean base de la deducción estatal por donativos (letra d del apartado 1 y del 2), y el apartado 4 las hace incompatibles con el crédito fiscal del art. 12 de la Ley de Mecenazgo, que se recibe como bandera. Casos: 1.000 € donados al mecenazgo dan 500 €; de esos 1.000 €, 400 € ya son base de la deducción estatal y la autonómica sale de 600 € (300 €); un bien con valor contable de 10.000 € y valor de mercado de 8.000 € da 1.200 € y no 1.500 €; con el crédito fiscal aplicado, 0 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-006",
+    "titulo": "Murcia, art. 1.Ocho: material escolar y libros de texto con los dos juegos de límites",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean",
+    "citas": [
+      "Murcia 1.Ocho"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.IRPF.Minimos"
+    ],
+    "descripcion": "Formalizar los 120 € por cada descendiente escolarizado en segundo ciclo de educación infantil, primaria o ESO, con los dos juegos de límites que el precepto separa: 20.000 € individuales y 40.000 € conjuntas para quien no forma parte de una familia numerosa, y 33.000 € y 53.000 € para quien sí. El número de descendientes y las etapas educativas entran como datos; la norma no prorratea entre progenitores, de modo que el módulo debe documentar que la deducción se aplica por el contribuyente que la genera. Casos: dos descendientes escolarizados dan 240 €; base de 25.000 € individual sin familia numerosa da 0 €; la misma base con título de familia numerosa da 240 €; en conjunta, 53.000 € dan 240 € y 53.001 € dan 0 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-007",
+    "titulo": "Murcia, art. 1.Dieciséis: familia monoparental con descendientes a cargo",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean",
+    "citas": [
+      "Murcia 1.Dieciséis"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar los 303 € del art. 1.Dieciséis: contribuyente con descendientes a su cargo que no conviva con otra persona ajena —con las excepciones del precepto y la regla de que la convivencia con descendientes que no dan derecho a la deducción no la hace perder si sus rentas no superan el umbral— y límite de 35.240 € de base imponible más anualidades por alimentos exentas. Los hechos (convivencia, rentas de los descendientes, anualidades) se reciben calificados, con `Caso` y `Fuente`. Casos: contribuyente monoparental con dos hijos y 30.000 € deduce 303 €; con 35.240 € sigue deduciendo y con 35.241 € no; conviviendo con una persona ajena, 0 €; con descendientes que no dan derecho pero con rentas de 8.000 €, mantiene los 303 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-008",
+    "titulo": "Murcia, art. 1.Catorce: deducción para mujeres trabajadoras",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean",
+    "citas": [
+      "Murcia 1.Catorce"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar las cuantías del art. 1.Catorce por cada hijo menor de 18 años o persona dependiente a cargo —300 € el primero, 350 € el segundo, 400 € el tercero y siguientes y 400 € por persona dependiente, entendida como ascendiente mayor de 75 años o persona con discapacidad igual o superior al 65 %— con el requisito de alta en la Seguridad Social o mutualidad por actividad propia o ajena y el límite de 20.000 € individuales y 40.000 € conjuntas de la suma de bases. Casos: una mujer con dos hijos menores deduce 650 €; con tres, 1.050 €; con un hijo menor y un ascendiente de 80 años a cargo, 700 €; con bases de 40.000 € en conjunta deduce y con 40.001 € no.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-009",
+    "titulo": "Murcia, art. 1.Once: conciliación con descendientes menores y con ascendientes mayores de 65 años",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean",
+    "citas": [
+      "Murcia 1.Once",
+      "Murcia 1.Once.3",
+      "Murcia 1.Once.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.IRPF.Minimos"
+    ],
+    "descripcion": "Formalizar el 20 % de las cuotas ingresadas por el Sistema Especial de Empleados de Hogar con tope de 400 €/año por cada una de las dos deducciones —descendientes menores de 12 años y ascendientes con mínimo por ascendientes, esta última añadida por la Ley 3/2025 con efectos 1-1-2025—, el límite de 34.000 € de la suma de bases, y la regla del punto 4: la aplicación simultánea exige personas contratadas distintas y tiene un tope conjunto de 800 €. El módulo debe llevar los meses del período en que se cumple el requisito del hijo menor de 12 años como dato. Casos: 1.000 € de cuotas dan 200 €; 3.000 € dan 400 € por el tope; con las dos deducciones a 400 € cada una el total es 800 € y no 800 € más el exceso; con una sola persona contratada no cabe la simultánea; bases de 34.000 € cumplen y 34.001 € no.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-010",
+    "titulo": "Murcia, art. 1.Doce: acogimiento no remunerado, y art. 1.Diez: contribuyentes con discapacidad",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean",
+    "citas": [
+      "Murcia 1.Doce",
+      "Murcia 1.Diez"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.IRPF.Minimos"
+    ],
+    "descripcion": "Formalizar los 600 € por cada persona mayor de 65 años o con discapacidad igual o superior al 33 % acogida sin contraprestación durante más de 183 días al año y sin ayudas de la Comunidad (art. 1.Doce), incluida la exclusión del acogimiento de mayores cuando proceda el mínimo por ascendientes, y los 150 € del art. 1.Diez para el contribuyente con grado de discapacidad igual o superior al 33 % y suma de bases no superior a 40.000 €, en individual y en conjunta. Casos: dos personas acogidas dan 1.200 €; 183 días exactos no dan derecho y 184 sí; una persona acogida que percibe una ayuda autonómica da 0 €; un contribuyente con grado 33 % y 40.000 € de bases deduce 150 € y con 40.001 € no.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-011",
+    "titulo": "Murcia, art. 1.Tres: guardería con el tope de 1.000 € por hijo y el límite de renta",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaFamilia.lean",
+    "citas": [
+      "Murcia 1.Tres",
+      "Murcia 1.Tres.1",
+      "Murcia 1.Tres.3",
+      "Murcia 1.Tres.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA",
+      "LeyEspanola.IRPF.Minimos",
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Sustituir la parametrización actual —un solo tope de 1.000 € al conjunto— por el modelo fiel: 20 % de las cantidades satisfechas por gastos educativos de los hijos con derecho al mínimo por descendientes del art. 58 de la LIRPF, con tope de 1.000 € **por cada hijo** y límite de 30.000 € individuales y 50.000 € conjuntas sobre la suma de la base imponible general y la del ahorro. Debe documentar en el docstring la relación con `LeyEspanola.IRPF.Minimos` (hijos que dan derecho al mínimo) y recibir el gasto por hijo; añadir el prorrateo por partes iguales entre progenitores del apartado 5 cuando el menor convive con más de uno y la minoración de la base en becas y ayudas públicas. Casos: dos hijos con 3.000 € cada uno dan 600 € por hijo (1.200 en total) y no 1.000 €; un hijo con 8.000 € de gasto da 1.000 € por el tope; bases de 30.000 € en individual dan derecho y 30.001 € no; en conjunta, 50.000 € sí y 50.001 € no.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-012",
+    "titulo": "Murcia, arts. 1.Seis, 1.Siete y 1.Veinticuatro: inversión en acciones nuevas, MAB y entidades de economía social",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaInversiones.lean",
+    "citas": [
+      "Murcia 1.Seis",
+      "Murcia 1.Siete",
+      "Murcia 1.Veinticuatro"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar las tres deducciones por inversión con tope absoluto: 20 % con límite de 4.000 € en acciones o participaciones de entidades nuevas o de reciente creación (art. 1.Seis, con participación máxima del 40 %, sociedad constituida en los tres años anteriores y permanencia de tres años); 20 % con límite de 10.000 € en acciones del segmento de empresas en expansión del MAB (art. 1.Siete, con participación máxima del 10 %); y 20 % con límite de 4.000 € en aportaciones a entidades de economía social (art. 1.Veinticuatro, con participación máxima del 40 %). Los requisitos societarios se reciben como banderas del sujeto. Casos: 25.000 € invertidos en una sociedad nueva dan 4.000 € por el tope; 60.000 € en el MAB dan 10.000 €; 1.000 € en economía social dan 200 €; una participación del 41 % en el art. 1.Seis y del 11 % en el 1.Siete no dan derecho.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-013",
+    "titulo": "Murcia, art. 1.Cuatro: dispositivos domésticos de ahorro de agua",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaEnergia.lean",
+    "citas": [
+      "Murcia 1.Cuatro"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar el 20 % de las inversiones en dispositivos domésticos de ahorro de agua, con base máxima de 300 €/año y deducción que en ningún caso supere 60 €/año. Casos: 1.000 € de inversión dan 60 € por el tope de la deducción y no 200 €; 200 € dan 40 €; 400 € dan 60 € (el 20 % de la base máxima de 300 €); sin inversión, 0 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-014",
+    "titulo": "Murcia, art. 1.Cinco: instalaciones de energías renovables con tramos por base imponible y remanente",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaEnergia.lean",
+    "citas": [
+      "Murcia 1.Cinco",
+      "Murcia 1.Cinco.5",
+      "Murcia 1.Cinco.6"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "descripcion": "Formalizar el porcentaje escalonado del art. 1.Cinco según la suma de la base imponible general y la del ahorro —50 % por debajo de 35.000 €, 37,50 % de 35.000 a 44.999,99 €, 25 % de 45.000 a 59.999,99 € y nada desde 60.000 € en individual; 50 %, 37,50 % y 25 % con los umbrales 50.000, 75.000 y 95.000 € en conjunta—, el tope de 7.000 €, la exigencia de instalación en vivienda habitual y el arrastre del remanente a los dos ejercicios siguientes, que entra como dato de entrada junto con el importe ya aplicado. Casos: 10.000 € de inversión con base de 30.000 € dan 5.000 €; con 40.000 € dan 3.750 €; con 50.000 € dan 2.500 €; con 60.000 € dan 0 €; con 20.000 € de inversión y base de 30.000 € el tope de 7.000 € recorta la deducción.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-015",
+    "titulo": "Murcia, art. 1.Diecinueve: vehículos eléctricos con techos por categoría y tramos por base",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaMovilidad.lean",
+    "citas": [
+      "Murcia 1.Diecinueve"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "descripcion": "Formalizar la deducción por adquisición de vehículo eléctrico: base = valor de adquisición menos subvenciones con techos por categoría (10.000 € en motocicletas, 3.000 € en ciclomotores y los demás del precepto), porcentaje escalonado por la suma de bases —30 % por debajo de 35.000 €, 22,50 % de 35.000 a 44.999,99 €, 15 % de 45.000 a 59.999,99 € y nada desde 60.000 €, con los umbrales propios de la conjunta—, tope de 7.000 € por vehículo y arrastre del remanente dos ejercicios. Casos: base de 30.000 € con un vehículo de 30.000 € da 7.000 € por el tope; con base de 35.000 € el porcentaje es 22,50 % y con 34.999 € el 30 %; una motocicleta de 20.000 € tiene base 10.000 €; con base de 60.000 € no hay deducción y con 59.999 € se aplica el 15 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-016",
+    "titulo": "Murcia, art. 1.Veinte: infraestructuras de recarga con tope de 4.000 € y remanente de tres años",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaMovilidad.lean",
+    "citas": [
+      "Murcia 1.Veinte"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar la deducción por instalación de infraestructura de recarga de vehículo eléctrico: la deducción es igual a la base —coste con gastos y tributos, minorado en subvenciones— con tope de 4.000 €, sin porcentaje, con exigencia de titularidad y funcionamiento durante dos años y arrastre del remanente a los tres ejercicios siguientes. Casos: una instalación de 5.000 € sin subvención da 4.000 € por el tope; 3.000 € dan 3.000 €; 5.000 € con 1.000 € de subvención dan 4.000 €; con una cuota íntegra autonómica de 1.000 €, el remanente de 3.000 € se arrastra.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-017",
+    "titulo": "Murcia, arts. 1.Diecisiete y 1.Dieciocho: enseñanza de idiomas y acceso a Internet",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaConsumoSalud.lean",
+    "citas": [
+      "Murcia 1.Diecisiete",
+      "Murcia 1.Dieciocho"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar el 15 % de los gastos de enseñanza de idiomas con tope de 300 € y con el límite de 25.000 € individuales y 40.000 € conjuntas (art. 1.Diecisiete), y el 30 % de las cantidades satisfechas por la contratación de líneas de alta velocidad con tope de 300 € y sin límite de base (art. 1.Dieciocho). Casos: 2.000 € de idiomas dan 300 € por el tope; 1.000 € dan 150 €; con bases de 25.000 € hay deducción y con 25.001 € no; 1.500 € de Internet dan 300 € y 800 € dan 240 €, sin límite de base.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-018",
+    "titulo": "Murcia, arts. 1.Veintiuno, 1.Veinticinco y 1.Veintitrés: cristales graduados, veterinarios y enfermedades raras",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaConsumoSalud.lean",
+    "citas": [
+      "Murcia 1.Veintiuno",
+      "Murcia 1.Veinticinco",
+      "Murcia 1.Veintitrés"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar las tres deducciones de gasto con tope de 100 € y 300 €: 30 % de cristales graduados, lentes de contacto y soluciones de limpieza con tope de 100 € (art. 1.Veintiuno); 30 % de servicios veterinarios a animales de compañía con tope de 100 € y límite de 25.000 € individuales y 40.000 € conjuntas (art. 1.Veinticinco); y las cantidades destinadas al tratamiento y cuidado de afectados por enfermedades raras con tope de 300 € (art. 1.Veintitrés). Casos: 500 € de cristales dan 100 €; 200 € de veterinario dan 60 € y con bases de 25.001 € no dan nada; 400 € de gasto por enfermedad rara dan 300 € por el tope y 1.200 € dan 300 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-019",
+    "titulo": "Murcia, art. 1.Veintidós: práctica del deporte con tipo del 100 % para mayores de 65 años",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaConsumoSalud.lean",
+    "citas": [
+      "Murcia 1.Veintidós"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar el 30 % de los gastos en servicios de ejercicio físico y práctica deportiva, que pasa al 100 % para los mayores de 65 años, con tope anual de 150 € y límite de 25.000 € individuales y 40.000 € conjuntas. Casos: un contribuyente de 40 años con 500 € de gasto deduce 150 € por el tope; uno de 66 años con 100 € de gasto deduce 100 € y con 200 € deduce 150 €; con bases de 25.000 € hay deducción y con 25.001 € no; en conjunta, 40.000 € sí y 40.001 € no.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-020",
+    "titulo": "Murcia: agregado de las 28 deducciones del art. 1 y de la DT 1.ª y casilla [0564]",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurciaTotal.lean",
+    "citas": [
+      "Murcia 1",
+      "Murcia DT1",
+      "LIRPF 77.1",
+      "Ley22/2009 46.1.c)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a1",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMurciaVivienda",
+      "LeyEspanola.Territorial.DeduccionesIRPFMurciaDonaciones",
+      "LeyEspanola.Territorial.DeduccionesIRPFMurciaFamilia",
+      "LeyEspanola.Territorial.DeduccionesIRPFMurciaInversiones",
+      "LeyEspanola.Territorial.DeduccionesIRPFMurciaEnergia",
+      "LeyEspanola.Territorial.DeduccionesIRPFMurciaMovilidad",
+      "LeyEspanola.Territorial.DeduccionesIRPFMurciaConsumoSalud",
+      "LeyEspanola.AEAT.CasillasModelo100"
+    ],
+    "descripcion": "Módulo agregador que reúne las 28 deducciones murcianas del art. 1 (la DT 1.ª comparte la casilla `[1052]`) con su casilla del diccionario 2025 (`[1052]`, `[1053]`, `[1054]`, `[1055]`, `[1056]`, `[1057]`, `[1058]`, `[1059]`, `[1060]`, `[0846]`, `[0847]`, `[1073]`, `[1157]`, `[1158]`, `[1161]`, `[1171]`, `[0991]`, `[2033]`, `[2035]`, `[2036]`, `[2037]`, `[2149]`, `[2150]`, `[2151]`, `[2152]`, `[2153]`, `[2155]`, `[2157]`) y calcula el total de la casilla `[0564]`, con la minoración de la cuota íntegra autonómica sujeta al límite del art. 77.1 de la LIRPF de modo que no resulte negativa. Debe producir la lista de deducciones aplicadas con su importe para poder contrastarla casilla a casilla. Casos: un sujeto con nacimiento (100 €) y guardería (600 €) da 700 € en `[0564]`; el total nunca es negativo y nunca supera la cuota íntegra autonómica; la suma de los componentes coincide con `[0564]`; un sujeto sin hechos que las activen da 0 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-021",
+    "titulo": "La Rioja, art. 31 bis: incremento del 10 % del mínimo por discapacidad de descendientes",
+    "fichero": "LeyEspanola/Territorial/MinimosAutonomicosLaRioja.lean",
+    "citas": [
+      "La Rioja 31 bis",
+      "LIRPF 60.2",
+      "LIRPF 61"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-12",
+    "depende_de": [
+      "LeyEspanola.IRPF.Minimos",
+      "LeyEspanola.IRPF.Tipos",
+      "LeyEspanola.Territorial.IRPFAutonomicoNorte"
+    ],
+    "descripcion": "Módulo nuevo que formalice el art. 31 bis: el mínimo por discapacidad de descendientes del art. 60.2 de la LIRPF pasa de 3.000 € a 3.300 € y de 9.000 € a 9.900 € cuando se acredita un grado igual o superior al 65 %, sin alterar los 3.000 € del concepto «gastos de asistencia». No cabe en `ParametrosIRPFAutonomico` —no tiene campo para el mínimo por discapacidad—, de modo que el módulo define la función de incremento sobre el mínimo estatal de `LeyEspanola.IRPF.Minimos` y deja el campo para una futura ampliación, con la sección «Propuestas para el núcleo» al final. Debe documentar que el 10 % se aplica sobre las cuantías estatales y no sobre el mínimo por descendientes del art. 58. Casos: un descendiente con grado 33 % da 3.300 €; con grado 65 % da 9.900 €; sin discapacidad, 0 €; los gastos de asistencia siguen en 3.000 €; dos descendientes con grado 33 % dan 6.600 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-022",
+    "titulo": "La Rioja, anexo I: lista de pequeños municipios y su predicado decidible",
+    "fichero": "LeyEspanola/Territorial/MunicipiosLaRioja.lean",
+    "citas": [
+      "La Rioja AnexoI",
+      "La Rioja 32.2",
+      "La Rioja 32.3",
+      "La Rioja 32.5",
+      "La Rioja 32.12"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/ai",
+    "depende_de": [
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "descripcion": "Formalizar el anexo I —relación de pequeños municipios de La Rioja a los efectos de los apartados 2, 3, 5 y 12 del art. 32— como lista cerrada de municipios con su predicado de pertenencia decidible (comparación de `String` o de un tipo inductivo generado), más el teorema de que la lista no está vacía y los casos de pertenencia. Debe citarse el número de municipios que publica el anexo y comprobarse contra la lista transcrita. Casos: Ábalos es municipio pequeño y Logroño no; la lista tiene más de un elemento; `decide` resuelve la pertenencia de todos los municipios transcritos. Si el anexo supera las 150 líneas, se parte en dos ficheros —mitad norte y mitad sur— con un módulo que reúne las dos listas.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-023",
+    "titulo": "La Rioja, anexo II: municipios con derecho a la deducción por segunda vivienda en el medio rural",
+    "fichero": "LeyEspanola/Territorial/MunicipiosLaRioja.lean",
+    "citas": [
+      "La Rioja AnexoII",
+      "La Rioja DT1.c"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/ai-2",
+    "depende_de": [
+      "LeyEspanola.Territorial.MunicipiosLaRioja"
+    ],
+    "descripcion": "Formalizar el anexo II —relación de municipios con derecho a la deducción por adquisición o rehabilitación de segunda vivienda en el medio rural de la DT 1.ª c)— con su predicado decidible, y demostrar que **no** coincide con el anexo I: hay municipios en uno y no en el otro, que es lo que impide reutilizar una sola lista. Casos: un municipio del anexo II que no está en el anexo I satisface `esMunicipioSegundaViviendaRural` y no `esMunicipioPequeno`; la pertenencia se resuelve con `decide`; la intersección de las dos listas no es vacía.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-024",
+    "titulo": "La Rioja, arts. 32.2 y 32.11: vivienda habitual en pequeños municipios y vivienda de jóvenes",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaVivienda.lean",
+    "citas": [
+      "La Rioja 32.2",
+      "La Rioja 32.11",
+      "La Rioja AnexoI"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.MunicipiosLaRioja",
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar el 5 % de las cantidades invertidas en adquisición, construcción o rehabilitación de vivienda habitual en municipios del anexo I, con tope de 452 € y base máxima de 9.040 € (art. 32.2, incompatible con el apartado 11), y el 15 % de las cantidades satisfechas por adquisición o rehabilitación de vivienda habitual por menores de 36 años, con base máxima de 9.000 € (art. 32.11, con sus requisitos de base liquidable general y del ahorro). Documentar la incompatibilidad entre ambas como una elección del contribuyente. Casos: 9.040 € invertidos en un municipio del anexo I dan 452 €; 4.000 € dan 200 €; la misma inversión en Logroño por el art. 32.2 da 0 €; un joven de 35 años con 12.000 € satisfechos deduce 1.350 € por el art. 32.11 y uno de 36 años, 0 €; aplicar las dos es imposible por la incompatibilidad. El emparejamiento entre las casillas de municipio del diccionario 2025 (`[1064]`, `[1067]`) y las de importe (`[1065]`, `[1068]`) debe confirmarse contra el formulario del modelo 100 antes de fijar el número en el docstring.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-025",
+    "titulo": "La Rioja, DT 1.ª a), b) y d) y DT 2.ª: deducciones consolidadas de vivienda habitual",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaVivienda.lean",
+    "citas": [
+      "La Rioja DT1",
+      "La Rioja DT1.a",
+      "La Rioja DT1.b",
+      "La Rioja DT1.d",
+      "La Rioja DT2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/dt",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.IRPF.Deducciones"
+    ],
+    "descripcion": "Formalizar las deducciones que la DT 1.ª mantiene para quien consolidó el régimen estatal anterior: obras de rehabilitación de vivienda habitual (letra a, con el 5 % para jóvenes y el tramo reforzado del precepto), adquisición o construcción de vivienda habitual por jóvenes (letra b) y obras de adecuación de la vivienda habitual para personas con discapacidad (letra d), con los requisitos de la normativa estatal vigente a 31-12-2012 que impone la DT 2.ª y con la base máxima conjunta de 9.040 € minorada en lo que sea base de la deducción estatal por vivienda habitual (DT 2.ª, apartado 2). Casos: 9.040 € de obras dan el 5 % (452 €) y 10.000 € no elevan la base; un joven con base liquidable general de 18.030 € aplica el tramo reforzado y con 18.031 € el general; una obra de adecuación por discapacidad con 3.000 € satisfechos da el porcentaje de la letra d sobre 3.000 €. El emparejamiento entre las casillas de municipio del diccionario 2025 (`[1064]`, `[1067]`) y las de importe (`[1065]`, `[1068]`) debe confirmarse contra el formulario del modelo 100 antes de fijar el número en el docstring.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-026",
+    "titulo": "La Rioja, DT 1.ª c): segunda vivienda en el medio rural con el anexo II",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaVivienda.lean",
+    "citas": [
+      "La Rioja DT1.c",
+      "La Rioja AnexoII",
+      "La Rioja DT2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/dt",
+    "depende_de": [
+      "LeyEspanola.Territorial.MunicipiosLaRioja",
+      "LeyEspanola.Territorial.DeduccionesIRPFLaRiojaVivienda"
+    ],
+    "descripcion": "Formalizar la deducción por adquisición o rehabilitación de segunda vivienda en los municipios del anexo II, limitada a las adquisiciones anteriores al 1 de enero de 2013 o con los requisitos cumplidos a esa fecha, con el porcentaje del precepto y la base máxima de la DT 2.ª (9.040 € minorados en la base de la deducción estatal por vivienda habitual). Casos: una segunda vivienda adquirida en 2010 en un municipio del anexo II da derecho y la misma en un municipio solo del anexo I no; una adquisición de 2015 no da derecho; con 9.040 € de base la deducción es la del porcentaje aplicado al tope. El emparejamiento entre las casillas de municipio del diccionario 2025 (`[1064]`, `[1067]`) y las de importe (`[1065]`, `[1068]`) debe confirmarse contra el formulario del modelo 100 antes de fijar el número en el docstring.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-027",
+    "titulo": "La Rioja, art. 32.1 completo y art. 32.4: nacimiento con partos múltiples y acogimiento familiar",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaFamilia.lean",
+    "citas": [
+      "La Rioja 32.1",
+      "La Rioja 32.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA",
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Completar el art. 32.1 con lo que la instancia actual no modela: el incremento de 60 € por hijo en los partos o adopciones múltiples y la regla de reparto del párrafo segundo —mitad en cada progenitor cuando el hijo convive con ambos, salvo declaración conjunta; con órdenes distintos, se aplica la cuantía que corresponda al número de hijos preexistente—, y formalizar el art. 32.4: 300 € por menor en acogimiento familiar de urgencia, temporal o permanente o guarda con fines de adopción, que quedan en 150 € cuando la deducción se distribuye entre dos contribuyentes. Casos: un parto de mellizos primeros hijos da 600 € + 750 € + 120 € de incremento; en conjunta, los mismos mellizos no se reparten; en individual con dos progenitores, cada uno aplica la mitad; un menor acogido da 300 € y dos contribuyentes con derecho al mismo menor, 150 € cada uno.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-028",
+    "titulo": "La Rioja, art. 32.5 (100 € mensuales por hijo de 0 a 3 años) y cierre de los arts. 32.3 y 32.6",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaFamilia.lean",
+    "citas": [
+      "La Rioja 32.5",
+      "La Rioja 32.3",
+      "La Rioja 32.6",
+      "La Rioja AnexoI"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA",
+      "LeyEspanola.Territorial.MunicipiosLaRioja",
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar los 100 € por cada mes en que el contribuyente resida en un municipio del anexo I con un hijo de 0 a 3 años —con la obligación de mantener la residencia tres años, que entra como dato— introduciendo el eje temporal mensual que el modelo actual no tiene, y completar los arts. 32.3 y 32.6 con los requisitos que hoy faltan: que el gasto sea no subvencionado y que los progenitores ejerzan actividad laboral fuera del domicilio familiar en el 32.3. Casos: residencia de 12 meses con un hijo de 2 años da 1.200 €; 7 meses dan 700 €; el traslado en julio da 600 €; un gasto de escuela infantil subvencionado al 50 % reduce la base; sin actividad laboral fuera del domicilio, el 32.3 da 0 € y el 32.6 sigue dando el 20 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-029",
+    "titulo": "La Rioja, arts. 32.9 y 32.10 (jóvenes emancipados) y cierre del art. 32.12",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaJovenes.lean",
+    "citas": [
+      "La Rioja 32.9",
+      "La Rioja 32.10",
+      "La Rioja 32.12"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA",
+      "LeyEspanola.Territorial.MunicipiosLaRioja",
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar el 30 % (y el 40 % del supuesto ampliado) de los gastos anuales de acceso a Internet de los jóvenes emancipados (art. 32.9), el 15 %, 20 % o 25 % de los gastos de luz y gas según el supuesto (art. 32.10) y completar el art. 32.12 con la minoración de la base en las cantidades subvencionadas y el carácter de base **liquidable** que el precepto exige, con los límites de 18.030/30.050 € y 1.800 € de ahorro. Casos: 600 € de Internet dan 180 € y en el supuesto ampliado 240 €; 1.000 € de luz y gas dan 150 €, 200 € o 250 € según el tramo; 5.000 € de alquiler en un municipio del anexo I dan 400 € y en Logroño 300 €; un alquiler subvencionado en 1.000 € reduce la base.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-030",
+    "titulo": "La Rioja, arts. 32.14, 32.15 y 32.16: mecenazgo, patrimonio histórico y límite de la cuota líquida",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaPatrimonioCultural.lean",
+    "citas": [
+      "La Rioja 32.14",
+      "La Rioja 32.15",
+      "La Rioja 32.16"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "descripcion": "Formalizar las cuatro letras del art. 32.14 —donaciones para la promoción y estímulo de las actividades de mecenazgo (15 % con tope de 500 €), para la investigación, conservación y difusión del patrimonio histórico, donaciones a empresas culturales y donación de bienes culturales por sus autores o herederos, cada una con su porcentaje y tope—, el 15 % del art. 32.15 con tope de 500 € y la regla del art. 32.16: la cuota líquida autonómica no puede quedar negativa por estas deducciones y las de los apartados 14 y 15 son incompatibles en los términos que fija el precepto. Casos: 4.000 € donados dan 500 € por el tope; 2.000 € dan 300 €; con cuota líquida de 200 € y 500 € de deducción, la cuota queda en 0 y el exceso no se aplica; un mismo donativo no se deduce por dos letras.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-031",
+    "titulo": "La Rioja, arts. 32.13, 32.17, 32.18 y 32.20: bicicletas, deporte, ELA y celiaquía",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaConsumoSalud.lean",
+    "citas": [
+      "La Rioja 32.13",
+      "La Rioja 32.17",
+      "La Rioja 32.18",
+      "La Rioja 32.20"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario"
+    ],
+    "descripcion": "Formalizar cuatro deducciones de consumo y salud: el 15 % del importe de bicicletas de pedaleo no asistido con tope de 50 € por vehículo y dos vehículos por unidad familiar, con la regla de gananciales (art. 32.13); el 30 % de los gastos de ejercicio físico, que pasa al 100 % con grado de discapacidad igual o superior al 33 %, con tope de 300 € (art. 32.17); el 50 % de los gastos de diagnóstico y tratamiento de la ELA con tope de 2.000 € (art. 32.18); y los 250 € por cada persona de la unidad familiar con enfermedad celiaca diagnosticada, con reparto por partes iguales y certificado médico (art. 32.20, añadido por la Ley 9/2025 con efectos retroactivos desde el 1 de enero de 2025: citarlo así en el docstring). Casos: una bicicleta de 500 € da 50 € y tres bicicletas dan 100 €; 1.500 € de deporte dan 300 € y con grado 33 % también 300 € por el tope; 5.000 € de gasto de ELA dan 2.000 €; una unidad familiar de tres miembros con dos celiacos da 500 € y dos contribuyentes con derecho por la misma persona, 125 € cada uno.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-032",
+    "titulo": "La Rioja, arts. 32.7, 32.8 y 32.19 y DA 3.ª: vehículo eléctrico, medio rural y cuotas agrarias",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaMedioRural.lean",
+    "citas": [
+      "La Rioja 32.7",
+      "La Rioja 32.8",
+      "La Rioja 32.19",
+      "La Rioja DA3",
+      "La Rioja DA7"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.IRPF.Deducciones"
+    ],
+    "descripcion": "Formalizar el 15 % del importe de los vehículos eléctricos nuevos con los topes del precepto (300 € y 225 €) y el catálogo de categorías (art. 32.7), con la incompatibilidad de la DA 3.ª: el apartado no se aplica, salvo para las categorías que exceptúa, mientras esté vigente la deducción estatal de la DA 58.ª de la LIRPF, que se recibe como bandera; los 1.000 € del art. 32.8 por iniciar actividad agraria por cuenta propia en un municipio riojano, con la condición de mantenimiento; y los 100 € del art. 32.19 por cuotas a organizaciones profesionales agrarias (100 € por cada contribuyente en conjunta), con certificación como dato. La DA 7.ª se documenta como remisión de los conceptos «actividad agraria» y «organización profesional agraria» a la Ley 19/1977, la Ley 19/1995, la Ley 49/2003 y el TR de la Ley del Catastro, sin regla cuantitativa propia. Casos: un vehículo de 25.000 € da 300 € y con la deducción estatal vigente da 0 € salvo que sea de una categoría exceptuada; un matrimonio en conjunta con cuotas agrarias deduce 200 €; el inicio de actividad agraria da 1.000 € en el ejercicio de inicio.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-033",
+    "titulo": "La Rioja, DA 2.ª: deducción por intereses de préstamos hipotecarios (2023-2025)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaIntereses.lean",
+    "citas": [
+      "La Rioja DA2",
+      "LIRPF DA18",
+      "La Rioja 32.2",
+      "La Rioja 32.11"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/da-2",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesAutonomicasVocabulario",
+      "LeyEspanola.IRPF.Deducciones"
+    ],
+    "descripcion": "Formalizar el 15 % de los intereses satisfechos por préstamos o créditos hipotecarios destinados a la vivienda habitual adquirida a partir del 1 de enero de 2013 en La Rioja, con base máxima de 5.000 € anuales por vivienda, la minoración de las cantidades obtenidas por instrumentos de cobertura del riesgo de tipo variable, el concepto de vivienda habitual del precepto (residencia efectiva la mayor parte del año) y la vigencia limitada a los ejercicios 2023, 2024 y 2025 —de modo que el módulo debe fijar el ejercicio y no aplicar la deducción en 2026—, más sus incompatibilidades con los apartados 2 y 11 del art. 32 y con la DT 18.ª de la LIRPF. Casos: 4.000 € de intereses dan 600 €; 6.000 € dan 750 € por el tope de la base; 1.000 € de cobertura reducen la base a 3.000 €; con ejercicio 2026 el importe es 0; aplicar el art. 32.11 y esta deducción a la vez es imposible.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-034",
+    "titulo": "La Rioja: agregado de las deducciones del art. 32, de las DAs y de las DT y casilla [0564]",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRiojaTotal.lean",
+    "citas": [
+      "La Rioja 31",
+      "La Rioja 32",
+      "La Rioja DA2",
+      "La Rioja DT1",
+      "Ley22/2009 46.1.c)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFLaRiojaVivienda",
+      "LeyEspanola.Territorial.DeduccionesIRPFLaRiojaFamilia",
+      "LeyEspanola.Territorial.DeduccionesIRPFLaRiojaJovenes",
+      "LeyEspanola.Territorial.DeduccionesIRPFLaRiojaPatrimonioCultural",
+      "LeyEspanola.Territorial.DeduccionesIRPFLaRiojaConsumoSalud",
+      "LeyEspanola.Territorial.DeduccionesIRPFLaRiojaMedioRural",
+      "LeyEspanola.Territorial.DeduccionesIRPFLaRiojaIntereses",
+      "LeyEspanola.Territorial.MinimosAutonomicosLaRioja",
+      "LeyEspanola.AEAT.CasillasModelo100"
+    ],
+    "descripcion": "Módulo agregador de las deducciones riojanas con su casilla del diccionario 2025 (`[1061]`, `[1062]`, `[1063]`, `[1065]`, `[1066]`, `[1068]`, `[1069]`, `[1072]`, `[1075]`, `[1079]`, `[1080]`, `[1081]`, `[1163]`, `[1165]`, `[1166]`, `[1167]`, `[1168]`, `[1785]`, `[2056]`, `[2057]`, `[2248]`, `[0250]` a `[0255]`), el total de la casilla `[0564]`, el límite del art. 32.16 sobre la cuota líquida autonómica y el mínimo propio del art. 31 bis, de modo que la cuota líquida autonómica riojana se obtenga con una sola llamada. Casos: un sujeto con nacimiento (600 €) y celiaquía (250 €) da 850 € en `[0564]`; la cuota líquida nunca es negativa; la suma por casillas coincide con el total; aplicar la DT 1.ª y el art. 32.11 no se suma: la incompatibilidad se resuelve antes del agregado.",
+    "tamano": "M"
+  },
+  {
+    "id": "a7-035",
+    "titulo": "Enganchar los módulos autonómicos de Murcia y La Rioja al agregador territorial",
+    "fichero": "LeyEspanola/Territorial.lean",
+    "citas": [
+      "Murcia 2",
+      "La Rioja 31",
+      "Ley22/2009 46"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2011-10542/texto/bloque/a2",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMurciaTotal",
+      "LeyEspanola.Territorial.DeduccionesIRPFLaRiojaTotal",
+      "LeyEspanola.Territorial.IRPFAutonomicoSurEspanaInsular",
+      "LeyEspanola.Territorial.IRPFAutonomicoNorte"
+    ],
+    "descripcion": "Añadir los `import` de los módulos de escalas y deducciones autonómicas al agregador `LeyEspanola/Territorial.lean` y ampliar su docstring: hoy solo importa `IRPFAutonomico`, `ISDyIPAutonomico`, `ITPAJDAutonomico` y `RegimenesForales`, de modo que ninguno de los siete módulos de `DeduccionesIRPF*` ni las dos capas de escalas del norte y del sur son alcanzables desde el artefacto raíz ni desde ninguna prueba. Es un fichero compartido: el cambio se limita a la lista de `import` y a una línea de docstring, sin tocar las declaraciones de los demás. Casos: `#check` de `parametrosMurcia`, `parametrosLaRioja` y de los dos totales de deducciones tras el cambio; el docstring enumera la unidad a7 y su alcance.",
+    "tamano": "S"
+  },
+  {
+    "id": "a7-036",
+    "titulo": "Pruebas adversariales de las deducciones y escalas de Murcia y La Rioja",
+    "fichero": "LeyEspanola/Pruebas/AdversarialesMurciaYLaRioja.lean",
+    "citas": [
+      "Murcia 1",
+      "Murcia 2",
+      "Murcia DT1",
+      "La Rioja 31",
+      "La Rioja 31 bis",
+      "La Rioja 32",
+      "La Rioja DA2",
+      "La Rioja DT1"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2017-13750/texto/bloque/a3-4",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFMurciaTotal",
+      "LeyEspanola.Territorial.DeduccionesIRPFLaRiojaTotal",
+      "LeyEspanola.Territorial.IRPFAutonomicoSurEspanaInsular",
+      "LeyEspanola.Territorial.IRPFAutonomicoNorte"
+    ],
+    "descripcion": "Módulo de pruebas independiente, con el estilo de `LeyEspanola/Pruebas/AdversarialesCCAA.lean`: casos límite de las dos comunidades que hoy no ejerce ninguna prueba —edad 40 y 41 en el art. 1.Uno murciano, base 40.000 € exactos, base del ahorro 1.800 € exactos, tope de 300 € del alquiler y su prorrateo, tope de 1.000 € por hijo de la guardería, tramos 35.000/45.000/60.000 del art. 1.Cinco, tope conjunto de 800 € de la conciliación, 3.300/9.900 € del art. 31 bis riojano, 452 € y 9.040 € del art. 32.2, 250 € de celiaquía con reparto, límite de cuota líquida del art. 32.16 y no aplicación de la DA 2.ª en 2026— más los teoremas de seguridad: ninguna deducción supera su tope, ninguna deja la cuota negativa y el total de `[0564]` es la suma de sus componentes. Casos: 40 años cumple y 41 no; 1.800 € de ahorro cumple y 1.800,01 € no; 60.000 € de base en el art. 1.Cinco da 0 €; en 2026 la DA 2.ª riojana da 0 €.",
+    "tamano": "M"
+  }
+]

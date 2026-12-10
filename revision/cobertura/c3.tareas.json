@@ -1,0 +1,1005 @@
+[
+  {
+    "id": "c3-001",
+    "titulo": "RIRPF 22.1: la lista reglamentaria de elementos afectos y su cierre negativo",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 22.1.a)",
+      "[RIRPF 22.1.b)",
+      "[RIRPF 22.1.c)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a22",
+    "depende_de": [],
+    "descripcion": "El reglamento añade a la ley dos cosas que hoy no están: la afectación «con independencia de que su titularidad, en caso de matrimonio, resulte común a ambos cónyuges» y el cierre con los activos de fondos propios, cesión de capitales, esparcimiento y uso particular. Definir `AfectoReglamentario` reutilizando `TipoElemento` de [LIRPF 29.1] y probar con decide: local donde se ejerce la actividad → afecto; participación en un fondo de inversión → nunca afecto; bicicleta de recreo del titular → no afecta; bien comprado por el cónyuge y usado en la actividad → afecto. Teorema: ningún activo financiero es afecto. Importa `LeyEspanola.IRPF.ActividadesEconomicas`.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-002",
+    "titulo": "RIRPF 22.2: uso simultáneo y bienes fuera de la contabilidad",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 22.2.1.º]",
+      "[RIRPF 22.2.2.º]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a22",
+    "depende_de": [
+      "c3-001"
+    ],
+    "descripcion": "Dos reglas de prueba que la ley no tiene: (1.º) los bienes de uso simultáneo para la actividad y para necesidades privadas no están afectos salvo que el uso privado sea accesorio y notoriamente irrelevante conforme al art. 22.4; (2.º) no están afectos los que, siendo del contribuyente, no figuran en la contabilidad o registros oficiales, salvo prueba en contrario. Modelar `UsoSimultaneo` con el juicio de accesoriedad como dato y probar: ordenador usado también en casa los fines de semana → no afecto; el mismo ordenador con uso privado «accesorio y notoriamente irrelevante» → afecto; maquinaria no anotada en el libro registro pero con prueba en contrario → afecta. Teorema: sin accesoriedad acreditada, el uso simultáneo excluye la afectación.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-003",
+    "titulo": "RIRPF 22.3: aprovechamiento separado e independiente en la afectación parcial",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 22.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a22",
+    "depende_de": [
+      "c3-001"
+    ],
+    "descripcion": "El reglamento concreta la afectación parcial de [LIRPF 29.2] en una condición que la ley no escribe: sólo se afectan las partes «susceptibles de un aprovechamiento separado e independiente del resto». Añadir `aprovechamientoSeparado : Bool` a `ElementoPatrimonial` o a una estructura propia y probar: vivienda con una habitación destinada a despacho con puerta independiente → afectación parcial del 20 %; piso sin divisiones que se usa un 20 % para la actividad → no hay afectación parcial; plaza de garaje separada → afecta al 100 %. Teorema: sin aprovechamiento separado no hay porcentaje afecto.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-004",
+    "titulo": "RIRPF 22.4: el uso privado accesorio y la lista cerrada de vehículos",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 22.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a22",
+    "depende_de": [
+      "c3-002"
+    ],
+    "descripcion": "Es la regla a la que remite [LIRPF 29.2, párr. 2] y hoy no está formalizada. Formalizar: los bienes de inmovilizado adquiridos para la actividad y usados personalmente «en días u horas inhábiles» se consideran accesorios y notoriamente irrelevantes; la excepción no vale para automóviles de turismo, remolques, ciclomotores, motocicletas, aeronaves y embarcaciones deportivas, salvo los cinco supuestos de las letras a) a e) (vehículos mixtos de mercancías, transporte de viajeros con contraprestación, enseñanza de conductores, desplazamientos de representantes, cesión de uso habitual y onerosa) y salvo los todoterreno, que el precepto equipara siempre. Casos con decide: furgoneta mixta de reparto usada el domingo → afecta; turismo usado el domingo → no afecta; turismo cedido con habitualidad y onerosidad → afecta; todoterreno sin ninguno de los cinco supuestos → no afecta.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-005",
+    "titulo": "RIRPF 23: valor de afectación y de desafectación",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 23.1]",
+      "[RIRPF 23.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a23",
+    "depende_de": [],
+    "descripcion": "La afectación se hace por el valor de adquisición de los arts. 35.1 y 36 de la ley y la desafectación por el valor contable, «calculado de acuerdo con las amortizaciones que hubieran sido fiscalmente deducibles, computándose en todo caso la amortización mínima». Enlazar con `GananciasPatrimoniales` (valor de adquisición) y con [RIRPF 40.2] ya formalizado. Casos con decide: local comprado por 200.000 €, afectado y desafectado tras 5 años con amortización deducible de 30.000 € → vuelve al patrimonio por 170.000 €; si no se practicó amortización, se computa igualmente la mínima del 1,5 % anual durante 5 años → 185.000 €. Teorema: el valor de desafectación nunca supera el de adquisición.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-006",
+    "titulo": "RIRPF 24: la cifra de negocios de las entidades en régimen de atribución",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 24]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a24",
+    "depende_de": [],
+    "descripcion": "A efectos de determinar el resultado de las actividades de una entidad del art. 87 de la ley, el importe neto de la cifra de negocios del art. 108 LIS «tendrá en cuenta exclusivamente el conjunto de las actividades económicas ejercidas por dichas entidades». Formalizar la exclusión de los demás socios y probar: entidad con dos socios, uno con 500.000 € de facturación propia y otro sin actividad → la cifra de la entidad es sólo la de la entidad; dos actividades en la entidad (una de 400.000 y otra de 250.000) → 650.000 y supera el umbral de la simplificada. Teorema: la cifra de la entidad no incluye las actividades personales de los socios. Importa `ActividadesEconomicas` (`cifraNegociosConjunto`).",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-007",
+    "titulo": "RIRPF 25: catálogo cerrado de rendimientos notoriamente irregulares",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 25.a)",
+      "[RIRPF 25.b)",
+      "[RIRPF 25.c)",
+      "[RIRPF 25.d]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a25",
+    "depende_de": [],
+    "descripcion": "Hoy [RIRPF 25] sólo aparece como un `Bool` en `RendimientoIrregular.notoriamenteIrregular`: el catálogo es «exclusivamente» el de las letras a) a d), con la exclusión expresa de las contraprestaciones por cesión de propiedad intelectual o industrial y de las que las sustituyan. Modelar `IrregularReglamentario` (subvención de capital para inmovilizado no amortizable, indemnización por cese, premio literario/artístico/científico no exento, indemnización por derechos económicos de duración indefinida) y engancharlo a `cumpleReduccion32_1`. Casos con decide: indemnización de 40.000 € por cese de actividad → irregular y reducible; finiquito por despido → no; anticipo de 30.000 € por derechos de autor → no; premio literario de 10.000 € exento por el art. 7.n) → no hay reducción.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-008",
+    "titulo": "RIRPF 26: requisitos y tributación conjunta de la reducción del art. 32.2.1.º",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 26.1]",
+      "[RIRPF 26.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a26",
+    "depende_de": [
+      "c3-007"
+    ],
+    "descripcion": "El art. 26.1 remite a los requisitos del art. 32.2.2.º de la ley y a las obligaciones formales del art. 68 del reglamento; el 26.2 resuelve la declaración conjunta: la reducción se aplica si se cumplen «individualmente» los requisitos, es única y no supera el rendimiento neto de los miembros que los cumplen, y se calcula con las rentas de la unidad familiar. Formalizar la regla de la conjunta y probar: matrimonio en tributación conjunta, ambos cónyuges con un único cliente no vinculado y rendimientos de 20.000 y 5.000 € → reducción única (2.000 + 6.498 según su propio tramo) limitada al rendimiento que cumple; sólo uno cumple → la reducción no se duplica. Teorema: en conjunta la reducción nunca excede el rendimiento de los que cumplen.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-009",
+    "titulo": "RIRPF 27: los métodos del reglamento y su jerarquía",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 27.1.1.º]",
+      "[RIRPF 27.1.2.º]",
+      "[RIRPF 27.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a27",
+    "depende_de": [],
+    "descripcion": "Cierra el hueco de [LIRPF 16.2]: aquí los métodos son dos, estimación directa con dos modalidades y estimación objetiva, y el contribuyente aplica el que resulte de los límites, incompatibilidades, renuncia y exclusión de los artículos siguientes. Formalizar `metodoReglamentario` con las incompatibilidades de los arts. 28.3, 34, 35 y 36 y probar: actividad en módulos y otra en directa normal → todas por directa normal; renuncia a los módulos en diciembre → todas por simplificada si la cifra lo permite. Teorema: el reglamento no admite mezclar métodos para el mismo contribuyente salvo las excepciones del año de inicio.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-010",
+    "titulo": "RIRPF 28.1 y 28.2: ámbito de la simplificada, elevación al año y año sin actividad",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 28.1]",
+      "[RIRPF 28.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a28",
+    "depende_de": [
+      "c3-009"
+    ],
+    "descripcion": "Tres reglas que la ley no tiene: la cifra de negocios se define «de acuerdo al artículo 191 del texto refundido de la Ley de Sociedades Anónimas», se eleva al año cuando la actividad se inició el año anterior y, si no hubo actividad, se aplica la simplificada «salvo que se renuncie». `procedeSimplificada` de [LIRPF 30.1] sólo compara con 600.000. Añadir la elevación al año de la cifra (reutilizando `elevarAlAnio` de `ActividadesEconomicas`) y probar: actividad iniciada el 1 de julio con 200.000 € → 405.479 € elevados y sigue en simplificada; 400.000 € en seis meses → 810.958 € y pasa a normal; primer año sin actividad → simplificada. Teorema: la elevación al año nunca reduce la cifra declarada.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-011",
+    "titulo": "RIRPF 28.3: la incompatibilidad de las modalidades y la excepción del año de inicio",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 28.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a28",
+    "depende_de": [
+      "c3-010"
+    ],
+    "descripcion": "Quien determina alguna actividad por la normal determina todas por la normal, pero la incompatibilidad «no surtirá efectos para ese año respecto a las actividades que se venían realizando con anterioridad» cuando en el año se inicia una actividad por la que se renuncia a la simplificada. Formalizar la excepción con las actividades previas como dato y probar: panadería en simplificada desde 2020 y pastelería nueva en 2025 por la normal → panadería sigue en simplificada ese año y en 2026 pasa a normal; dos actividades nuevas y una por la normal → todas por la normal. Teorema: la excepción dura sólo el año del inicio.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-012",
+    "titulo": "RIRPF 31: la simplificada en las entidades en régimen de atribución",
+    "fichero": "LeyEspanola/IRPF/ReglamentoActividadesEconomicas.lean",
+    "citas": [
+      "[RIRPF 31.1]",
+      "[RIRPF 31.2]",
+      "[RIRPF 31.3]",
+      "[RIRPF 31.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a31",
+    "depende_de": [
+      "c3-010"
+    ],
+    "descripcion": "La modalidad simplificada alcanza a las actividades de las entidades del art. 87 si todos los partícipes son personas físicas y la entidad cumple el art. 28; la renuncia la formulan todos y la modalidad se aplica con independencia de las circunstancias individuales; el rendimiento se atribuye según pactos y, si no constan, por partes iguales. Casos con decide: comunidad de bienes de dos hermanos con 300.000 € → simplificada; una sociedad mercantil entre ellos → no; atribución sin pactos escritos de 9.000 € entre tres → 3.000 € cada uno. Teorema: la parte atribuida a un partícipe nunca depende de su cifra de negocios personal.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-013",
+    "titulo": "RIRPF 32.1 y 32.2.a): ámbito de la objetiva y límites de rendimientos íntegros",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 32.1]",
+      "[RIRPF 32.2.a).a´), párr. 3",
+      "[RIRPF 32.2.a).b´)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a32",
+    "depende_de": [
+      "c3-009"
+    ],
+    "descripcion": "El reglamento reproduce los límites de [LIRPF 31.1.3.ª] con el tope adicional de 75.000 € con factura al empresario y añade el detalle del libro registro de ventas para el conjunto agrario y la elevación al año de los volúmenes. Formalizar `exclusionReglamentaria` con los cinco volúmenes y probar: 249.999,99 € de ingresos agrarios → dentro; 250.000,01 € → fuera; 80.000 € con factura a empresarios y 140.000 € de ingresos totales → fuera por el tope de 75.000 aunque no supere 150.000. Teorema: superar cualquier límite excluye, y el límite se supera sólo si es estrictamente menor que el volumen. Importa `ActividadesEconomicas`.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-014",
+    "titulo": "RIRPF 32.2.b) y 32.2.c): compras y ámbito territorial, con la regla del transporte",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 32.2.b)",
+      "[RIRPF 32.2.c]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a32",
+    "depende_de": [
+      "c3-013"
+    ],
+    "descripcion": "El art. 32.2.c) cierra una duda de la ley: «se entenderá que las actividades de transporte urbano colectivo y de viajeros por carretera, de transporte por autotaxis, de transporte de mercancías por carretera y de servicios de mudanzas, se desarrollan, en cualquier caso, dentro del ámbito de aplicación del Impuesto». Formalizar el volumen de compras con las subcontratas y la regla del transporte y probar: transportista con domicilio en Andorra y un vehículo que opera en Sevilla → dentro del ámbito; el mismo transportista facturando sólo en el Principado → también dentro por la regla del precepto; compras de 160.000 € con 30.000 € de subcontratas → 190.000 y excluido. Teorema: ninguna actividad de transporte sale del ámbito por razón del territorio.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-015",
+    "titulo": "RIRPF 33.3: efectos del trienio y la renuncia «que se tendrá por no presentada»",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 33.3]",
+      "[RIRPF 33.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a33",
+    "depende_de": [],
+    "descripcion": "`obligaEstimacionDirecta` ya modela los tres años, pero no la regla del párrafo segundo: «Si en el año inmediato anterior a aquel en que la renuncia al método de estimación objetiva deba surtir efecto, se superaran los límites que determinan su ámbito de aplicación, dicha renuncia se tendrá por no presentada». Formalizarla y probar: renuncia presentada en diciembre de 2024 y 300.000 € de ingresos no agrarios en 2024 → la renuncia no existe y en 2025 sigue en módulos si cabe; con 200.000 € → la renuncia vale. Teorema: una renuncia por no presentada no consume el trienio.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-016",
+    "titulo": "RIRPF 34: exclusión del método y sus efectos",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 34.1]",
+      "[RIRPF 34.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a34",
+    "depende_de": [
+      "c3-013"
+    ],
+    "descripcion": "La exclusión se produce por las circunstancias del art. 32.2 o por superar los límites de la Orden, con efectos desde el inicio del año siguiente, y también por la incompatibilidad del art. 35 y por los arts. 36.2 y 36.4. Formalizar la causa y el año de efecto y probar: 2025 con 260.000 € de ingresos agrarios → excluido desde 2026; 2025 con renuncia al régimen simplificado del IVA → excluido desde 2026 por el art. 36.2; inicio de actividad en 2025 con 500.000 € → exclusión desde 2026 aunque no hubiera límite el año anterior. Teorema: la exclusión nunca tiene efectos retroactivos al año en que se produce la circunstancia.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-017",
+    "titulo": "RIRPF 35: incompatibilidad de la objetiva con la estimación directa",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 35]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a35",
+    "depende_de": [
+      "c3-009"
+    ],
+    "descripcion": "Regla de cierre: quien determina alguna actividad por estimación directa, en cualquiera de sus modalidades, determina todas por ese método, con la excepción del año en que se inicia una actividad no incluida o por la que se renuncia. Reutilizar `exclusionObjetiva` de [LIRPF 31.1.3.ª.a)] y probar: fontanería en módulos y una actividad profesional en directa simplificada → las dos por directa simplificada; actividad nueva en 2025 no incluida en los módulos → las antiguas siguen en módulos ese año. Teorema: la incompatibilidad no puede partir de una actividad iniciada el mismo año.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-018",
+    "titulo": "RIRPF 36: coordinación con el IVA y el IGIC (renuncia y exclusión)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 36.1]",
+      "[RIRPF 36.2]",
+      "[RIRPF 36.3]",
+      "[RIRPF 36.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a36",
+    "depende_de": [
+      "c3-016"
+    ],
+    "descripcion": "Cuatro reglas de arrastre: la renuncia al régimen especial simplificado o al especial de la agricultura del IVA (y del IGIC) supone renunciar a la objetiva por todas las actividades, y la exclusión de aquellos regímenes supone la exclusión de ésta. Hoy [LIRPF 31.1.2.ª] se resuelve con un `Bool` (`aplicaConjuntaConIVA`). Formalizar la tabla de arrastre `renuncia → renuncia` y `exclusión → exclusión`, con IGIC incluido, y probar: renuncia al simplificado del IVA en diciembre de 2024 → en 2025 todas las actividades por directa; exclusión del simplificado por superar 150.000 € de IVA → también excluido de la objetiva; renuncia solo al régimen de agricultura del IGIC en Canarias → renuncia a la objetiva. Teorema: no hay renuncia al IVA que deje alguna actividad en módulos.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-019",
+    "titulo": "RIRPF 37.1 y 37.2: quién imputa los módulos y cómo se amortiza",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 37.1]",
+      "[RIRPF 37.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a37",
+    "depende_de": [
+      "c3-013"
+    ],
+    "descripcion": "El rendimiento se determina actividad por actividad por el propio contribuyente, imputando los signos, índices o módulos; y las amortizaciones deducibles lo son «exclusivamente» por la tabla que apruebe el Ministro. Formalizar `rendimientoObjetivaActividad` recibiendo la tabla como dato y probar: dos actividades independientes (panadería y cafetería) → dos rendimientos que se suman, sin compensar el negativo de una con el positivo de otra si la Orden no lo permite; amortización de un horno por encima de la tabla → se limita a la tabla. Teorema: el rendimiento objetivo nunca depende del rendimiento real.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-020",
+    "titulo": "RIRPF 37.3: prorrateo por días del inicio y del cese (y la temporada)",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 37.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a37",
+    "depende_de": [
+      "c3-019"
+    ],
+    "descripcion": "Los módulos se aplican proporcionalmente al período de ejercicio cuando la actividad empieza después del 1 de enero o cesa antes del 31 de diciembre, con la excepción de las actividades de temporada. Formalizar `prorrateoPorDias` con año de 365 días y probar: cafetería que abre el 1 de abril → 275/365 del rendimiento por módulos; cierre el 31 de julio → 212/365; heladería de temporada (mayo a septiembre) → sin prorrateo, se está a la Orden. Teorema: el prorrateo sólo minora, nunca aumenta, el rendimiento de módulos.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-021",
+    "titulo": "RIRPF 37.4: reducciones excepcionales de módulos y gastos extraordinarios",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 37.4.1.º]",
+      "[RIRPF 37.4.2.º]",
+      "[RIRPF 37.4.3.º]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a37",
+    "depende_de": [
+      "c3-019"
+    ],
+    "descripcion": "Tres vías: autorización general del Ministro por incendios o inundaciones que afecten a un sector o zona; solicitud del interesado en treinta días por anomalías graves del equipo industrial o por incapacidad temporal sin personal empleado; y minoración del rendimiento por gastos extraordinarios ajenos al proceso normal, con comunicación a la Administración. Formalizar los plazos y la minoración y probar: solicitud a los 45 días de la avería → fuera de plazo; incapacidad temporal de seis meses sin empleados → reducción autorizable; gastos extraordinarios de 8.000 € acreditados → el rendimiento de módulos baja en 8.000 €; la reducción se refleja en los pagos fraccionados posteriores, no en los anteriores. Teorema: la reducción por gastos extraordinarios nunca deja el rendimiento negativo sin declararlo.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-022",
+    "titulo": "RIRPF 37.5: publicación de la Orden y órdenes plurianuales",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 37.5]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a37",
+    "depende_de": [],
+    "descripcion": "La Orden de módulos debe publicarse antes del 1 de diciembre anterior y puede referirse a varios años, en cuyo caso «se determinará por separado el método de cálculo del rendimiento correspondiente a cada uno de los años comprendidos». Formalizar el parámetro del año como discriminante del cálculo (una tabla por año, nunca interpolada) y probar: una orden bienal con módulos distintos para 2025 y 2026 → el rendimiento de 2025 usa sólo la tabla de 2025; no hay prorrateo entre años. Teorema: el rendimiento de un año no depende de módulos de otro año.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-023",
+    "titulo": "RIRPF 38: actividades independientes y remisión al IAE",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 38.1]",
+      "[RIRPF 38.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a38",
+    "depende_de": [],
+    "descripcion": "Son actividades independientes «cada una de las recogidas específicamente en las Órdenes ministeriales», y las operaciones incluidas en cada una se determinan por las normas del IAE «en la medida en que resulten aplicables». Formalizar la clave de actividad como tipo inductivo cerrado (las 70 del anexo II y las 9 del anexo I) y probar: panadería y despacho de pan en el mismo local → dos actividades independientes si la Orden las lista por separado; una actividad accesoria de menos del 40 % → se comprende en la principal. Teorema: no hay rendimiento de módulos sin una clave de actividad del anexo.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-024",
+    "titulo": "RIRPF 39: la objetiva en las entidades en régimen de atribución",
+    "fichero": "LeyEspanola/IRPF/ReglamentoEstimacionObjetiva.lean",
+    "citas": [
+      "[RIRPF 39.1]",
+      "[RIRPF 39.3]",
+      "[RIRPF 39.4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2007-6820/texto/bloque/a39",
+    "depende_de": [
+      "c3-013"
+    ],
+    "descripcion": "La objetiva se aplica a las actividades de las entidades del art. 87 si todos los partícipes son personas físicas; el ámbito se computa con las operaciones de la entidad, sus socios, los cónyuges y ascendientes de éstos y otras entidades; y el rendimiento se atribuye según pactos o por partes iguales. Casos con decide: entidad con 240.000 € y un socio con 20.000 € de la misma actividad y dirección común → 260.000 € y fuera de módulos; entidad con 100.000 € y socio con actividad distinta → 100.000 € y dentro; atribución de 12.000 € entre cuatro sin pactos → 3.000 €. Teorema: el cómputo del ámbito no se duplica al atribuir el rendimiento.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-025",
+    "titulo": "Orden arts. 1 y 2: actividades incluidas y accesoriedad del 40 por ciento",
+    "fichero": "LeyEspanola/IRPF/ModulosOrdenArticulos2025.lean",
+    "citas": [
+      "[ORD25 1.1]",
+      "[ORD25 1.2]",
+      "[ORD25 2.1]",
+      "[ORD25 2.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/a1",
+    "depende_de": [
+      "c3-023"
+    ],
+    "descripcion": "Formalizar el perímetro: el método se aplica a las actividades de los anexos I y II y a las del régimen especial agrario y del recargo de equivalencia; las operaciones accesorias se comprenden en la principal y, en el anexo II, sólo si su volumen no supera el 40 % del de la principal. Probar: panadería con venta accesoria de café (10 % del volumen) → una sola actividad; la misma venta con 60 % → dos actividades; actividad del anexo I → la accesoriedad se rige por el art. 3 y no por el 40 %. Teorema: el 40 % sólo se aplica a actividades del anexo II.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-026",
+    "titulo": "Orden art. 3: magnitudes excluyentes de 2025 y el cómputo sin la compensación del REAGP",
+    "fichero": "LeyEspanola/IRPF/ModulosOrdenArticulos2025.lean",
+    "citas": [
+      "[ORD25 3.1.a)",
+      "[ORD25 3.1.b)",
+      "[ORD25 3.1.c)",
+      "[ORD25 3.1.d]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/a3",
+    "depende_de": [
+      "c3-013",
+      "c3-051"
+    ],
+    "descripcion": "El art. 3 fija las magnitudes de 2025 por remisión al art. 31.1.3.ª y añade la novedad del ejercicio: el volumen de ingresos «no computará» subvenciones corrientes o de capital, indemnizaciones, la compensación del régimen especial de la agricultura, ganadería y pesca del IVA ni el IVA. Formalizar `volumenIngresos2025` con esas exclusiones y probar: agricultor con 240.000 € de ventas y 20.000 € de compensación del REAGP → 240.000 € y dentro (antes de 2025 eran 260.000 y fuera); con 30.000 € de subvención corriente → tampoco computa; compras de 250.000 € → excluido por el art. 3.1.c). Teorema: la compensación del REAGP nunca puede excluir de los módulos en 2025.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-027",
+    "titulo": "Orden arts. 4 y 5, DA 1.ª y DA 2.ª: aprobación, plazos de renuncia, 5 % general e índices excepcionales",
+    "fichero": "LeyEspanola/IRPF/ModulosOrdenArticulos2025.lean",
+    "citas": [
+      "[ORD25 4]",
+      "[ORD25 5]",
+      "[ORD25 DA1]",
+      "[ORD25 DA2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/da",
+    "depende_de": [
+      "c3-015",
+      "c3-046"
+    ],
+    "descripcion": "Cuatro piezas: la aprobación de los módulos de 2025; el plazo de renuncia o revocación, que vence el 31 de diciembre de 2024 y admite la renuncia tácita por el pago fraccionado del primer trimestre; la reducción del 5 % del rendimiento neto de módulos de 2025 (DA 1.ª), que en el anexo I se aplica sobre el rendimiento de la instrucción 2.3 antes de la reducción de jóvenes; y los índices de la DA 2.ª (uva de mesa 0,32, flores y plantas ornamentales 0,32, tabaco 0,26) que sustituyen a los del anexo I. Probar: renuncia presentada el 2 de enero de 2025 → fuera de plazo; rendimiento de módulos de 20.000 € → reducción de 1.000 €; uva de mesa con índice 0,42 del anexo I → 0,32 en 2025. Teorema: la reducción del 5 % nunca convierte un rendimiento positivo en negativo.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-028",
+    "titulo": "Anexo II: módulos de las industrias de la alimentación (4 actividades)",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-023"
+    ],
+    "descripcion": "Formalizar la tabla de módulos de las industrias del pan y la bollería (419.1), bollería, pastelería y galletas (419.2), masas fritas (419.3) y patatas fritas y similares (423.9), con el rendimiento anual por unidad antes de amortización de cada módulo. Datos del anexo: personal asalariado 2.254,90 €; personal no asalariado 11.098,14 €; superficie del local independiente y del local de fabricación con sus importes. Probar: panadería con 1 asalariado, 2 no asalariados y 100 m² → suma de módulos; los mismos módulos con 0 asalariados → sólo no asalariados y superficie. Teorema: el rendimiento previo es la suma de unidades por rendimiento, sin amortizaciones.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-029",
+    "titulo": "Anexo II: módulos del comercio minorista de alimentación (11 actividades)",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-023"
+    ],
+    "descripcion": "Once actividades de comercio al por menor de alimentación (frutas, carne, huevos, casquerías, pescado, pan y lácteos, despachos de pan, pastelería, masas fritas, autoservicio y supermercado), con sus módulos de personal asalariado y no asalariado y superficie del local. Probar: carnicería con 1 asalariado y 60 m² → rendimiento previo; el mismo local como supermercado (epígrafe 647.1) → otra clave y otros módulos. Teorema: dos claves distintas del anexo nunca comparten tabla de módulos.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-030",
+    "titulo": "Anexo II: módulos de textil, calzado y equipamiento del hogar (11 actividades)",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-023"
+    ],
+    "descripcion": "Once actividades de comercio de textiles, prendas, lencería, mercería, calzado, droguería y perfumería, muebles, aparatos eléctricos y electrónicos, menaje y ferretería, materiales de construcción y equipamiento del hogar. Probar: tienda de muebles con 2 asalariados y 400 m² → rendimiento previo; la misma superficie como ferretería → otro rendimiento. Teorema: el rendimiento por metro cuadrado depende de la actividad y no es común.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-031",
+    "titulo": "Anexo II: módulos de equipamiento, ocio y comercio fuera de establecimiento (15 actividades)",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-023"
+    ],
+    "descripcion": "Quince actividades de recambios, maquinaria, cubiertas, mobiliario de oficina, aparatos médicos, libros y prensa (incluidos quioscos de vía pública), juguetes y deporte, semillas y plantas, comercio mixto y las cinco modalidades de comercio fuera de establecimiento permanente. Probar: quiosco de prensa en vía pública → módulo por población y índice corrector especial a.1; comercio fuera de establecimiento con 1 asalariado → tabla propia. Teorema: el comercio fuera de establecimiento sólo se computa por el módulo de personal, no por superficie.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-032",
+    "titulo": "Anexo II: módulos de hostelería (10 actividades)",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-023"
+    ],
+    "descripcion": "Restaurantes de dos y un tenedor, cafeterías, cafés y bares de categoría especial, otros cafés y bares, quioscos y barracas, chocolaterías y heladerías, y hospedaje en hoteles de una o dos estrellas, hostales y fondas: módulos de personal y de mesas, o de camas y plazas de aparcamiento. Probar: bar con 3 mesas de 4 personas, 1 asalariado y 40 m² → rendimiento previo; el mismo local como cafetería → otro módulo por mesa. Teorema: el módulo de mesas se cuenta por mesa completa y no por comensal.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-033",
+    "titulo": "Anexo II: módulos de reparaciones, transporte, enseñanza y servicios (19 actividades)",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-023"
+    ],
+    "descripcion": "Seis reparaciones, los siete transportes y servicios de vehículos, las tres enseñanzas, tinte y limpieza, peluquería, salones de belleza y copias de documentos, con los módulos de personal, vehículos, superficie y potencia. Probar: taxi con 1 vehículo y 1 asalariado → rendimiento previo; peluquería con 2 asalariados y 45 m² → otro. Teorema: cada actividad del anexo tiene al menos un módulo propio distinto del personal.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-034",
+    "titulo": "Anexo II, instrucciones 1 y 2.1: definiciones de los módulos",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II, instr. 1]",
+      "[ORD25 anexo II, instr. 2.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-028"
+    ],
+    "descripcion": "Reglas comunes de cómputo: el rendimiento neto es la suma por actividades independientes; el personal no asalariado incluye al titular, al cónyuge y a los hijos menores con convivencia (al 50 % cuando el titular se computa por entero), con el 75 % para discapacidad ≥ 33 % y la proporción por horas sobre 1.800; el personal asalariado se computa por horas efectivas; la superficie se mide por el local independiente. Probar: matrimonio que trabaja en el negocio → 1,5 no asalariados; hijo de 16 años a media jornada → 0,5; nave de 200 m² de los que 50 son almacén separado → 150 m² computables. Teorema: el titular siempre computa por entero.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-035",
+    "titulo": "Anexo II, instrucción 2.2.a): minoración por incentivos al empleo",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II, instr. 2.2.a)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-034"
+    ],
+    "descripcion": "Dos pasos: coeficiente por incremento del número de personas asalariadas respecto al año anterior, y coeficiente por tramos de personal asalariado (0,10 hasta 1 persona, 0,15 entre 1,01 y 3, 0,20 entre 3,01 y 5, 0,25 entre 5,01 y 8, 0,30 más de 8); la suma se aplica al rendimiento neto previo. Probar: 2 asalariados en 2025 y 1 en 2024 → coeficiente de incremento más el del tramo; 2 asalariados en ambos años → sólo el del tramo (0,15); 0 asalariados → minoración nula. Teorema: la minoración por empleo nunca supera el rendimiento neto previo.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-036",
+    "titulo": "Anexo II, instrucción 2.2.b): tabla de amortización de la minoración por inversión",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II, instr. 2.2.b)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-034"
+    ],
+    "descripcion": "La amortización deducible se calcula con el coeficiente lineal máximo de la tabla del anexo (edificios y locales, instalaciones, mobiliario, vehículos, equipos) sobre el precio de adquisición sin valor residual, con las reglas de los elementos usados y del prorrateo por días. Probar: vehículo de 20.000 € al 16 % → 3.200 € de minoración; el mismo vehículo adquirido el 1 de octubre → 800 € por el prorrateo; amortización acumulada por encima del coste → se corta en el coste. Teorema: la amortización acumulada nunca supera el precio de adquisición.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-037",
+    "titulo": "Anexo II, instrucción 2.3.a): índices correctores especiales",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II, instr. 2.3.a)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-034"
+    ],
+    "descripcion": "Cuatro índices que sólo se aplican a las actividades citadas: quiosco de prensa por población del municipio, autotaxis por municipio, transporte urbano y de viajeros con un único vehículo (0,80) y mercancías y mudanzas con un único vehículo (0,80). Probar: taxista con un vehículo en municipio de 15.000 habitantes → índice de la tabla; con dos vehículos → sin índice; transportista de mercancías con un vehículo → 0,80. Teorema: los índices especiales no se acumulan entre sí.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-038",
+    "titulo": "Anexo II, instrucción 2.3.b): índices correctores generales y su orden",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II, instr. 2.3.b)]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-037"
+    ],
+    "descripcion": "Índices generales aplicables en el orden del precepto: pequeña dimensión por población con variante de titular persona física, temporada, exceso por tramos del rendimiento neto minorado e inicio de nuevas actividades desde 2024 (con el tramo de discapacidad ≥ 33 %). Probar: comercio en municipio de 3.000 habitantes con rendimiento de 40.000 € → pequeña dimensión y después exceso; actividad con temporada de tres meses → índice de temporada; actividad iniciada en 2025 → índice de inicio. Teorema: la aplicación de un índice cambia la base del siguiente y el resultado final no depende del orden de multiplicación de los factores.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-039",
+    "titulo": "Anexo II, instrucciones 3 a 7: pagos fraccionados y rendimiento anual",
+    "fichero": "LeyEspanola/IRPF/ModulosNoAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo II, instr. 3]",
+      "[ORD25 anexo II, instr. 7]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-2",
+    "depende_de": [
+      "c3-038"
+    ],
+    "descripcion": "El pago fraccionado es el 4 % del rendimiento neto de módulos del trimestre, con la regla del trimestre de inicio (se determina el rendimiento que procedería y se prorratea) y la del contribuyente sin datos-base; al final del año, del cese o de la temporada se calcula el rendimiento anual. Probar: rendimiento de módulos de 30.000 € anuales → 300 € por trimestre; inicio el 1 de octubre → pago del cuarto trimestre de 300 € y ninguno anterior; sin datos-base el día del inicio → pago mínimo de la tabla. Teorema: la suma de los cuatro pagos nunca supera el 4 % del rendimiento anual.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-040",
+    "titulo": "Anexo III, números 1 a 3: normas comunes del IRPF en la objetiva",
+    "fichero": "LeyEspanola/IRPF/ModulosOrdenArticulos2025.lean",
+    "citas": [
+      "[ORD25 anexo III.1]",
+      "[ORD25 anexo III.2]",
+      "[ORD25 anexo III.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai-3",
+    "depende_de": [
+      "c3-021"
+    ],
+    "descripcion": "Reproduce para la Orden las tres vías del [RIRPF 37.4] (reducción autorizada o solicitada y gastos extraordinarios) y añade la regla del número 3: el rendimiento de módulos se incrementa por otras percepciones empresariales como las subvenciones corrientes y de capital, mientras que las prestaciones de la Seguridad Social tributan como rendimientos del trabajo del art. 17.2.a). Probar: subvención corriente de 5.000 € → +5.000 € al rendimiento de módulos; prestación por incapacidad permanente de 9.000 € → rendimiento del trabajo y no de actividad. Teorema: una prestación de la Seguridad Social nunca forma parte del rendimiento de módulos.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-041",
+    "titulo": "Anexo I: los 9 índices de rendimiento neto agrícolas, ganaderos y forestales",
+    "fichero": "LeyEspanola/IRPF/ModulosAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo I]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai",
+    "depende_de": [
+      "c3-023"
+    ],
+    "descripcion": "Formalizar la tabla del anexo I: 0,13 (remolacha y ganaderías extensas de carne), 0,13 (forestal con período de corta superior a 30 años), 0,20 (bovino de leche), 0,26 (cereales, cítricos, frutos secos, horticultura, patata, leguminosas, uva sin denominación, olivo y hongos; forestal de 30 años o menos), 0,32 (arroz, uva con denominación, oleaginosas, otras ganaderas y resina), 0,37 (raíces, forrajes, algodón, frutos no cítricos, tabaco, otros productos y servicios de cría), 0,42 (plantas textiles, uva de mesa y accesorias) y 0,56 (otros trabajos y servicios y mejillón en batea), cada uno con su índice de transformación cuando lo tiene. Probar: cereales con 50.000 € → 13.000 € de rendimiento neto previo; el mismo importe en arroz → 16.000 €. Teorema: el índice aplicable es único por producto y no se interpola.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-042",
+    "titulo": "Anexo I, instrucciones 1 y 2.1: fase 1, ayudas de la PAC y transformación",
+    "fichero": "LeyEspanola/IRPF/ModulosAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo I, instr. 2.1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai",
+    "depende_de": [
+      "c3-041"
+    ],
+    "descripcion": "El rendimiento neto previo es el volumen de ingresos de cada cultivo por su índice; las ayudas directas desacopladas de la PAC se acumulan a los ingresos en proporción, salvo que los ingresos agrarios distintos de la ayuda sean inferiores al 25 %, en cuyo caso la ayuda va al 0,56; la transformación se calcula sobre el valor de mercado de los productos naturales incorporados. Probar: 20.000 € de cereales y 10.000 € de ayuda básica con ingresos agrarios del 20 % → ayuda al 0,56 (5.600 €) más cereales al 0,26 (5.200 €); con ingresos agrarios del 60 % → ayuda al índice del cultivo. Teorema: el índice 0,56 sólo se aplica cuando la ayuda representa más del 75 % de los ingresos agrarios.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-043",
+    "titulo": "Anexo I, instrucción 2.2: fase 2, amortizaciones y la excepción forestal",
+    "fichero": "LeyEspanola/IRPF/ModulosAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo I, instr. 2.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai",
+    "depende_de": [
+      "c3-042"
+    ],
+    "descripcion": "Se deducen las amortizaciones del inmovilizado material e intangible con la tabla del anexo II, y «cuando se trate de actividades forestales» no se deducen amortizaciones. Probar: explotación agrícola con un tractor de 30.000 € al 10 % → 3.000 € de minoración; explotación forestal con la misma inversión → 0 € deducibles; elemento adquirido a mitad de año → prorrateo por días. Teorema: ninguna actividad forestal del anexo I admite minoración por amortización.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-044",
+    "titulo": "Anexo I, instrucción 2.3.a) a f): índices correctores agrarios",
+    "fichero": "LeyEspanola/IRPF/ModulosAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo I, instr. 2.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai",
+    "depende_de": [
+      "c3-043"
+    ],
+    "descripcion": "Medios de producción ajenos (0,75, incompatible con el de personal asalariado), personal asalariado por encima de los umbrales de la tabla, tierras arrendadas (0,90 con prorrateo por superficie), piensos adquiridos a terceros por más del 50 % (0,50), agricultura ecológica acreditada (0,95) y regadío con energía eléctrica (0,75 con prorrateo). Probar: cultivo en 100 ha de las que 40 son arrendadas → 0,90 sobre el 40 % del rendimiento; ganadero que compra el 80 % del pienso → 0,50; explotación ecológica y de regadío eléctrico → ambos índices en el orden de la instrucción. Teorema: el índice de medios ajenos y el de personal asalariado nunca se aplican juntos.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-045",
+    "titulo": "Anexo I, instrucción 2.3.g) a i): umbral de 9.447,91, forestal y mejillón",
+    "fichero": "LeyEspanola/IRPF/ModulosAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo I, instr. 2.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai",
+    "depende_de": [
+      "c3-044"
+    ],
+    "descripcion": "Tres índices con reglas de exclusividad: 0,90 cuando el rendimiento neto minorado no supera 9.447,91 € y no se tiene derecho a la reducción de jóvenes; 0,80 para fincas forestales con plan de gestión y período de corta igual o superior a 20 años, único aplicable a las forestales; y 0,90 con 3 o 4 bateas y 0,85 con 5 para el mejillón, único aplicable. Probar: rendimiento minorado de 9.000 € → 0,90; de 9.447,92 € → sin índice; forestal de 30 años con plan → sólo 0,80 (no 0,90 aunque el rendimiento sea bajo); mejillón con 5 bateas → 0,85. Teorema: a las forestales y al mejillón no les alcanza ningún otro índice corrector.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-046",
+    "titulo": "Anexo I, instrucciones 3 y 4: reducción del 25 % de jóvenes y pagos fraccionados del 2 %",
+    "fichero": "LeyEspanola/IRPF/ModulosAgricolas2025.lean",
+    "citas": [
+      "[ORD25 anexo I, instr. 3]",
+      "[ORD25 anexo I, instr. 4]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2024-24949/texto/bloque/ai",
+    "depende_de": [
+      "c3-045",
+      "c3-047"
+    ],
+    "descripcion": "La instrucción 3 desarrolla la [LIRPF DA 6.ª]: 25 % durante los cinco años siguientes a la primera instalación como titular de explotación prioritaria al amparo de la Ley 19/1995, con plan de mejora acreditado, y se tiene en cuenta en los pagos fraccionados; la instrucción 4 fija el pago trimestral en el 2 % del volumen de ingresos del trimestre, excluidas subvenciones de capital e indemnizaciones, con presentación obligatoria aunque no haya cuota. Probar: joven instalado en 2023 con 20.000 € de rendimiento de módulos y 5 % general → 5 % (1.000 €) y después 25 % sobre el resto (4.750 €); instalado en 2019 → sin reducción por haber pasado los cinco años; ingresos de 10.000 € en el trimestre → pago de 200 €. Teorema: la reducción de jóvenes se aplica después de la reducción general del 5 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-047",
+    "titulo": "LIRPF DA 6.ª: reducción del 25 % de agricultores jóvenes y asalariados agrarios",
+    "fichero": "LeyEspanola/IRPF/ReduccionesActividades.lean",
+    "citas": [
+      "[LIRPF DA 6.ª]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/dasexta",
+    "depende_de": [
+      "c3-045"
+    ],
+    "descripcion": "Tres párrafos: 25 % del rendimiento agrario en estimación objetiva durante los cinco períodos cerrados desde la primera instalación como titular de explotación prioritaria (cap. IV del título I de la Ley 19/1995); el rendimiento es sólo el de las normas de la objetiva; y cuenta para los pagos fraccionados. Probar: instalado en 2022, período 2025 → dentro de los cinco; instalado en 2019 → fuera; el 25 % se aplica sobre el rendimiento de módulos ya reducido en el 5 % general (Orden, DA 1.ª, ap. 2). Teorema: la reducción nunca excede el 25 % del rendimiento de módulos.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-048",
+    "titulo": "LIRPF DA 54.ª y la reducción del 5 % de 2025: qué base legal tiene el beneficio",
+    "fichero": "LeyEspanola/IRPF/ReduccionesActividades.lean",
+    "citas": [
+      "[LIRPF DA 54.ª]",
+      "[ORD25 DA1]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/da-9",
+    "depende_de": [
+      "c3-027"
+    ],
+    "descripcion": "La DA 54.ª del texto consolidado sólo regula la reducción «en 2023» del 10 %; para 2025 el 5 % se aprueba en la DA 1.ª de la Orden HAC/1347/2024, y el manual de la AEAT lo cita como si la DA 54.ª lo amparase. Formalizar la reducción de 2025 con `Criterios.baseLegal2025` documentando las dos lecturas y probar: rendimiento de módulos de 12.000 € en 2025 → 600 € con la Orden; en 2023 → 10 % (1.200 €) con la DA 54.ª; en 2026 → lo que fije la Orden de 2026 y no la DA 54.ª. Teorema: el porcentaje aplicable depende del año y de la Orden de ese año, no de una constante.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-049",
+    "titulo": "LIRPF DA 36.ª: actividades excluidas del método de estimación objetiva desde 2016",
+    "fichero": "LeyEspanola/IRPF/ReduccionesActividades.lean",
+    "citas": [
+      "[LIRPF DA 36.ª]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/datrigesimasexta",
+    "depende_de": [],
+    "descripcion": "La DA 36.ª ordena a la Orden de 2016 excluir determinadas actividades del método objetivo; formalizar la lista de actividades excluidas como dato del parámetro del año y comprobar que, para 2025, ninguna de las 70 actividades del anexo II está en la lista excluida. Probar: una actividad excluida por la DA 36.ª no puede rendir por módulos aunque figure en el anexo II; el catálogo de exclusiones no crece por Orden posterior sin norma habilitante. Teorema: el anexo II de la Orden de 2025 no contiene ninguna actividad excluida por la DA 36.ª.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-050",
+    "titulo": "LIRPF DA 7.ª: la reducción de ganancias del autotaxi en estimación objetiva",
+    "fichero": "LeyEspanola/IRPF/ReduccionesActividades.lean",
+    "citas": [
+      "[LIRPF DA 7.ª]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/daseptima",
+    "depende_de": [
+      "c3-032"
+    ],
+    "descripcion": "Los autotaxis del epígrafe 721.2 en estimación objetiva reducen las ganancias patrimoniales por transmisión de activos fijos intangibles cuando la transmisión se debe a incapacidad permanente, jubilación o fallecimiento (o a familiares hasta el segundo grado), con la tabla de porcentajes por años transcurridos hasta 31-12-2014 (100, 87, 74, 61, 54, 47, 40, 33, 26, 19, 12 y 0) y la regla de la parte posterior. Probar: licencia de taxi adquirida en 2005 y transmitida en 2025 por jubilación → parte anterior a 2015 reducida al 100 %; adquirida en 2013 → 12 %; transmitida a un tercero sin causa → sin reducción. Teorema: sin causa de las del apartado 1 no hay reducción aunque el activo sea intangible.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-051",
+    "titulo": "DT 32.ª: la cadena de redacciones y los límites que rigen en el ejercicio 2025",
+    "fichero": "LeyEspanola/IRPF/LimitesObjetivaVersionados.lean",
+    "citas": [
+      "[LIRPF DT32]",
+      "[RIRPF 32.2]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/dttrigesimasegunda",
+    "depende_de": [
+      "c3-013"
+    ],
+    "descripcion": "El texto consolidado de hoy dice «ejercicios 2016 a 2027», pero la redacción vigente durante 2025 (desde el 23-01-2025, Resolución que deroga el RDL 9/2024) decía «2016 a 2024», y sólo el RDL 16/2025 (25-12-2025) la extendió a 2026 con efectos desde el 1-1-2025. Formalizar la cadena `redaccionDT32 : Año → Límites` con las versiones del BOE y un `Criterios.dt32En2025` que elija entre 250.000/125.000/250.000 y 150.000/75.000/150.000, documentando las dos lecturas. Probar: 200.000 € de ingresos no agrarios en 2025 → dentro con la lectura extensiva y fuera con la estricta; 2027 → 250.000 por la redacción del RDL 43/2026; 2015 → 150.000 del art. 31. Teorema: fuera de 2016-2027 los límites son siempre los del art. 31.1.3.ª.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-052",
+    "titulo": "LIRPF 16.3: enlazar la estimación indirecta con el art. 53 de la LGT",
+    "fichero": "LeyEspanola/IRPF/EstimacionIndirectaEnlace.lean",
+    "citas": [
+      "[LIRPF 16.3]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a16",
+    "depende_de": [],
+    "descripcion": "Hoy `procedeIndirecta` recibe un `Bool` y el art. 53 LGT ya está formalizado en `LeyEspanola/LGT/CuantificacionYDeuda.lean`. Este módulo importa los dos y demuestra que el supuesto del art. 53.1 es condición necesaria y suficiente de la indirecta, y que en ella se prefieren los módulos salvo renuncia. Probar: contabilidad con anomalías sustanciales → indirecta; sin ninguno de los supuestos del art. 53.1 → directa aunque falten facturas; renuncia previa a módulos → la indirecta no usa módulos. Teorema: no hay estimación indirecta sin supuesto del art. 53.1.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-053",
+    "titulo": "LIRPF 28.1: llevar al cálculo las reglas del Impuesto sobre Sociedades que el modelo 100 necesita",
+    "fichero": "LeyEspanola/IRPF/ActividadesReglasIS.lean",
+    "citas": [
+      "[LIRPF 28.1]",
+      "[LIS 12.1]",
+      "[LIS 13]"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a28",
+    "depende_de": [],
+    "descripcion": "La remisión al IS está hoy en un parámetro (`bloquesEspeciales`). Para que la estimación directa normal sea determinista hacen falta las piezas del IS que el anexo del modelo 100 usa: amortizaciones del art. 12 LIS (ya en `LeyEspanola/IS/BaseImponibleYGastos.lean`), pérdidas por insolvencia del art. 13 y libertad de amortización. Este módulo importa el IS y expone `gastosIS : DatosActividad → Centimos` con las tres. Probar: turismo de 20.000 € amortizado al 16 % → 3.200 €; dotación por insolvencia de un saldo de 3.000 € con deudor en concurso → deducible; sin concurso → no deducible. Teorema: ningún gasto del IS se deduce dos veces.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-054",
+    "titulo": "Modelo 100: identificación y claves de la actividad en estimación directa ([0165]–[0170])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesDirecta.lean",
+    "citas": [
+      "[D100 0165]",
+      "[D100 0166]",
+      "[D100 0167]",
+      "[D100 0168]",
+      "[D100 0169]",
+      "[D100 0170]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-010"
+    ],
+    "descripcion": "Estructura `ActividadDirecta` con la clave de tipo de actividad ([0166]), el epígrafe IAE ([0167]), la modalidad normal o simplificada ([0168]), la opción por cobros y pagos ([0169]) y la opción de los derechos de autor ([0170]), más el titular ([0165]). Probar: contribuyente con dos actividades, una normal y otra simplificada → la modalidad de cada fila es la del conjunto (todas normal); clave de actividad de las 70 del anexo II o de las 9 del anexo I, nunca un número libre. Teorema: la modalidad de todas las filas es la misma.",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-055",
+    "titulo": "Modelo 100: ingresos de la actividad en estimación directa ([0171]–[0180])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesDirecta.lean",
+    "citas": [
+      "[D100 0171]",
+      "[D100 0180]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-054",
+      "c3-053"
+    ],
+    "descripcion": "Nueve casillas de ingreso (explotación, financieros por aplazamiento, subvenciones corrientes y de capital imputadas, autoconsumo valorado a mercado por [LIRPF 28.4], IVA devengado, variación de existencias, otros ingresos y el exceso de amortización por libertad de amortización) y la suma en [0180]. Probar: actividad con 100.000 € de ventas, 3.000 € de autoconsumo y 1.000 € de subvención corriente → [0180] = 104.000 €; autoconsumo valorado a precio de coste inferior al de mercado → se toma el de mercado. Teorema: [0180] es la suma exacta de [0171] a [0179].",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-056",
+    "titulo": "Modelo 100: gastos de la actividad en estimación directa ([0181]–[0219])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesDirecta.lean",
+    "citas": [
+      "[D100 0181]",
+      "[D100 0219]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-055"
+    ],
+    "descripcion": "Las 30 casillas de gasto del anexo (compras y variación de existencias, consumos, sueldos y Seguridad Social, mutualidades alternativas del titular [0195], regularización del RETA [0196] y [0197], dietas, arrendamientos, reparaciones, suministros [0194], servicios, primas, gastos financieros, IVA soportado, tributos, amortizaciones [0208] y [0227], insolvencias, mecenazgo y otros) con el total [0218] y las provisiones [0219]. Probar: actividad con 12.000 € de cuotas del RETA, 3.200 € de amortización y 1.500 € de suministros al 30 % → [0218] los incluye y [0220] = [0218] + [0219]. Teorema: las amortizaciones de [0208] y [0227] nunca superan el coste de los elementos.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-057",
+    "titulo": "Modelo 100: rendimiento neto y neto reducido de la estimación directa ([0220]–[0226])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesDirecta.lean",
+    "citas": [
+      "[D100 0220]",
+      "[D100 0221]",
+      "[D100 0222]",
+      "[D100 0223]",
+      "[D100 0224]",
+      "[D100 0226]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-056"
+    ],
+    "descripcion": "Cierra la fila: total de gastos ([0220] o [0223] si es simplificada), diferencia ([0221]), gastos de difícil justificación ([0222], 5 % con tope de 2.000 € y sólo en simplificada), rendimiento neto ([0224]), reducción del art. 32.1 ([0225]) y rendimiento neto reducido ([0226]). Probar: simplificada con [0218] = 40.000 € y [0180] = 100.000 € → [0222] = 2.000 € (tope) y [0224] = 58.000 €; normal con los mismos datos → [0222] = 0 y [0224] = 60.000 €; rendimiento irregular de 30.000 € → [0225] = 9.000 €. Teorema: [0226] = [0224] − [0225] − [0236].",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-058",
+    "titulo": "Modelo 100: reducciones del art. 32 y total de la estimación directa ([0231]–[0237])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesDirecta.lean",
+    "citas": [
+      "[D100 0231]",
+      "[D100 0232]",
+      "[D100 0233]",
+      "[D100 0234]",
+      "[D100 0235]",
+      "[D100 0237]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-057",
+      "c3-008",
+      "c3-050"
+    ],
+    "descripcion": "Suma de rendimientos netos reducidos ([0231]); reducción del art. 32.2.1.º ([0232], con sus 2.000 + 6.498/3.500/7.750 y los requisitos del número 2.º); la del 32.2.3.º ([0233], 1.620 con el límite conjunto de 3.700); la del 20 % por inicio ([0234]) y la de actividades artísticas excepcionales ([0237]); total [0235] = [0231] − [0232] − [0233] − [0234] − [0237], no negativo. Probar: [0231] = 30.000 € con derecho al 32.2.1.º y rentas distintas de 5.000 € → [0232] = 8.498 €; el mismo caso con rentas distintas de 7.000 € → [0232] = 2.000 €; reducciones que superan [0231] → [0235] = 0. Teorema: [0235] nunca es negativo.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-059",
+    "titulo": "Modelo 100: módulos y gastos de la actividad en estimación objetiva no agraria ([1442]–[1481], [0238])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesModulos.lean",
+    "citas": [
+      "[D100 1442]",
+      "[D100 1465]",
+      "[D100 1474]",
+      "[D100 1481]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-034",
+      "c3-039"
+    ],
+    "descripcion": "Fila de módulos: epígrafe ([1442]), clave de cobros y pagos ([1443]), hasta siete módulos con sus unidades y rendimientos ([1444]–[1464]), rendimiento neto previo ([1465]), minoraciones de empleo e inversión ([1466] y [1467]), rendimiento neto minorado ([1468]), cinco índices correctores ([1469]–[1473]), rendimiento de módulos ([1474]), reducción general del 5 % ([1475]), reintegro de subvenciones ([0238]), gastos extraordinarios ([1477]), otras percepciones ([1478]), rendimiento de la actividad ([1479]), reducción del art. 32.1 ([1480]) y neto reducido ([1481]). Probar: peluquería con 2 asalariados y 45 m² → [1474] según tabla y [1475] = 5 %; doble aplicación de un mismo índice → rechazada. Teorema: [1481] = [1479] − [1480] y [1479] ≥ 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-060",
+    "titulo": "Modelo 100: totales de la estimación objetiva no agraria ([1482]–[1484])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesModulos.lean",
+    "citas": [
+      "[D100 1482]",
+      "[D100 1483]",
+      "[D100 1484]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-059"
+    ],
+    "descripcion": "Suma de los rendimientos netos reducidos de todas las actividades no agrarias en módulos ([1482]), reducción del art. 32.2.3.º ([1483]) y total ([1484]). Probar: dos actividades con 20.000 y −2.000 € → [1482] = 18.000 € (no se compensa el negativo si la Orden no lo permite, la casilla suma lo declarado); con rentas no exentas de 9.000 € → [1483] = 1.215 € y [1484] = 16.785 €. Teorema: [1484] = [1482] − [1483].",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-061",
+    "titulo": "Modelo 100: productos e índices de la estimación objetiva agraria ([1486]–[1535], [0157]–[0160])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesModulos.lean",
+    "citas": [
+      "[D100 1486]",
+      "[D100 1488]",
+      "[D100 1535]",
+      "[D100 0157]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-041",
+      "c3-042"
+    ],
+    "descripcion": "La fila agraria tiene clave de actividad ([1486]), opción de cobros y pagos ([1487]) y hasta 17 productos ([1488]–[1535]), cada uno con ingresos íntegros, índice y rendimiento base; el mejillón en batea ocupa [0157]–[0160]. Probar: cereales con 50.000 € y uva de mesa con 10.000 € → rendimientos con sus dos índices (0,26 y 0,42 del anexo I); uva de mesa en 2025 → índice 0,32 de la DA 2.ª; producto sin ingresos → rendimiento 0. Teorema: el índice de cada producto es el del anexo I o el de la DA 2.ª, nunca ambos.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-062",
+    "titulo": "Modelo 100: fases 1 a 3 de la actividad agraria ([1536]–[1547])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesModulos.lean",
+    "citas": [
+      "[D100 1536]",
+      "[D100 1539]",
+      "[D100 1540]",
+      "[D100 1547]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-061",
+      "c3-043"
+    ],
+    "descripcion": "Total de ingresos ([1536]), rendimiento neto previo ([1537]), amortización del inmovilizado ([1538]), rendimiento neto minorado ([1539]) y los nueve índices correctores del anexo I ([1540]–[1547] y [0160]), con las reglas de exclusividad (forestales sólo h y mejillón sólo i). Probar: rendimiento minorado de 9.000 € sin derecho a la reducción de jóvenes → índice g) 0,90; el mismo con derecho → sin índice; forestal de 30 años → sólo [1546] = 0,80 y [1540]–[1545] y [1547] vacíos. Teorema: en forestales y mejillón no se aplica más de un índice.",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-063",
+    "titulo": "Modelo 100: reducciones y resultado de la actividad agraria ([1548]–[1560], [0239])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesModulos.lean",
+    "citas": [
+      "[D100 1548]",
+      "[D100 1549]",
+      "[D100 1551]",
+      "[D100 1558]",
+      "[D100 1560]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-062",
+      "c3-046",
+      "c3-047"
+    ],
+    "descripcion": "Rendimiento de módulos ([1548]), reducción general del 5 % ([1549]), diferencia ([1550]), reducción de agricultores jóvenes del 25 % ([1551], [LIRPF DA 6.ª]), reintegro de subvenciones ([0239]), gastos extraordinarios ([1552]), rendimiento de la actividad ([1553]), reducción del art. 32.1 ([1554]), neto reducido ([1555]) y totales ([1558]–[1560]). Probar: 20.000 € de módulos, 5 % general y joven instalado en 2022 → 1.000 € + 4.750 € y [1553] = 14.250 €; no joven → sólo 1.000 €; [1559] con rentas no exentas de 10.000 € → 1.620 − 0,405 × 2.000 = 810 €. Teorema: la reducción de jóvenes se calcula sobre [1550] y nunca sobre [1548].",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-064",
+    "titulo": "Modelo 100: ganancias y pérdidas de elementos afectos que no van por el anexo ([0386], [0387], [1845], [1846])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesModulos.lean",
+    "citas": [
+      "[LIRPF 28.2]",
+      "[D100 0386]",
+      "[D100 0387]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-058"
+    ],
+    "descripcion": "El art. 28.2 excluye del rendimiento las ganancias de los elementos afectos; el modelo las recoge en las casillas de ganancias patrimoniales (transmisiones de inmuebles afectos [1845] y [1846], de otros elementos afectos [0386] y [0387]) y en el anexo de la actividad sólo el exceso de amortización [0179]. Formalizar la separación y probar: venta de un local afecto con ganancia de 20.000 € → va a [1846] y no a [0171]; venta con pérdida → [0387] en negativo; el exceso de amortización por libertad de amortización → [0179] dentro del rendimiento. Teorema: ninguna ganancia de elemento afecto entra en [0235].",
+    "tamano": "S"
+  },
+  {
+    "id": "c3-065",
+    "titulo": "Modelo 100: actividades económicas atribuidas por entidades en régimen de atribución ([0161]–[0164], [1583], [1599], [1605])",
+    "fichero": "LeyEspanola/AEAT/Modelo100ActividadesModulos.lean",
+    "citas": [
+      "[RIRPF 31.4]",
+      "[RIRPF 39.4]",
+      "[D100 1583]",
+      "[D100 1605]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-012",
+      "c3-024"
+    ],
+    "descripcion": "Fila por entidad: régimen de la entidad ([0161] a [0164]), rendimiento neto atribuido ([1583]), retenciones atribuidas de actividades ([1599]) y suma de rendimientos netos atribuidos ([1605]), que ya existen para retenciones en `Modelo100` ([0594], [0599]). Probar: entidad en estimación directa simplificada que atribuye 12.000 € a cuatro partícipes → 3.000 € a cada uno y [1583] = 12.000; entidad con pérdidas de 6.000 € → atribución negativa y [1605] con signo; régimen agrario [0163] → el rendimiento va al bloque agrario. Teorema: la suma de las atribuciones a los partícipes es igual a [1583].",
+    "tamano": "M"
+  },
+  {
+    "id": "c3-066",
+    "titulo": "Ensamblaje: `Modelo100Actividades` y proyección desde la liquidación del IRPF",
+    "fichero": "LeyEspanola/AEAT/Modelo100Actividades.lean",
+    "citas": [
+      "[D100 0235]",
+      "[D100 1484]",
+      "[D100 1560]"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c3-058",
+      "c3-060",
+      "c3-063",
+      "c3-064",
+      "c3-065"
+    ],
+    "descripcion": "Estructura que agrupa las tres proyecciones (directa, objetiva no agraria y agraria) más la atribución, con la función `aModelo100Actividades : Liquidacion.Datos → Liquidacion.Criterios → Modelo100Actividades` y los cuadres: [0235] + [1484] + [1560] + [1605] es el rendimiento neto de actividades económicas que entra en la base imponible general ([LIRPF 45]); y cada fila del anexo suma exactamente su total. Probar: contribuyente con 30.000 € en directa simplificada y 8.000 € en módulos agrarios → el total que llega a la base general es 38.000 € menos las reducciones; contribuyente sólo con módulos no agrarios → [0235] = 0. Teorema: el total del anexo coincide con el rendimiento que usa `BaseImponibleYLiquidable`.",
+    "tamano": "M"
+  }
+]

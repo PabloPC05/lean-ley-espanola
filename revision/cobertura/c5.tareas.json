@@ -1,0 +1,637 @@
+[
+  {
+    "id": "c5-001",
+    "titulo": "Casillas [0511]-[0518]: desglose del mínimo personal y familiar por cada parte",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100Minimos.lean",
+    "citas": [
+      "LIRPF 57.1",
+      "LIRPF 57.2",
+      "LIRPF 58.1",
+      "LIRPF 58.2",
+      "LIRPF 59.1",
+      "LIRPF 59.2",
+      "LIRPF 60.1",
+      "LIRPF 60.2"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Declarar las ocho casillas de detalle del bloque MinimoPerFamRes (mínimo del contribuyente, por descendientes, por ascendientes y por discapacidad, cada uno en su parte estatal y autonómica) y proyectarlas desde `Minimos.Circunstancias`: el importe estatal es el del art. 57 a 60 y el autonómico el del ajuste del art. 56.3 con los mínimos propios de Asturias, Illes Balears, Canarias y Castilla y León. Comprobar con decide: (a) contribuyente de 70 años sin familia da 6.700 EUR en cada parte; (b) con dos descendientes de 10 y 2 años el detalle por descendientes es 2.400+2.700+2.800; (c) un contribuyente con discapacidad del 65 % suma 12.000 EUR; (d) la suma de las cuatro casillas de detalle es exactamente [0519] y [0520].",
+    "tamano": "S"
+  },
+  {
+    "id": "c5-002",
+    "titulo": "Casillas [0534], [0535] y [0542]-[0544]: escalas aplicadas al mínimo y tipos medios del ahorro",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100Cuotas.lean",
+    "citas": [
+      "LIRPF 63.1.2.º",
+      "LIRPF 63.2",
+      "LIRPF 66.1",
+      "LIRPF 74.1.2.º",
+      "LIRPF 74.2",
+      "LIRPF 76"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Formalizar las casillas que hoy no existen en el modelo: aplicación de la escala general y autonómica al importe del mínimo ([0534] y [0535]), cuotas del ahorro ([0542] estatal y [0543] autonómica) y tipos medios del ahorro ([0544]). Se proyectan desde `CuotaYEscalas.cuotaEscala`, `escalaAhorro` y `escalaAhorroAutonomica` ya formalizados; no hay regla nueva, solo número de casilla y cuadre. Comprobar con decide: (a) base liquidable general de 30.000 EUR y mínimo de 5.550 da en [0534] la escala aplicada a 5.550 y en [0528] la aplicada a 30.000; (b) [0528]−[0534] = cuota de [0536] para todo par de bases; (c) con base del ahorro de 10.000 y mínimo en el ahorro de 0, [0542]+[0543] = 950 EUR; (d) el tipo medio de [0544] coincide con el calculado por el art. 66.1 para los tramos 6.000/44.000/150.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "c5-003",
+    "titulo": "Casillas [0547]-[0555]: deducciones del art. 68 en la liquidación (parte estatal y autonómica)",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100Deducciones.lean",
+    "citas": [
+      "LIRPF 67.1.a)",
+      "LIRPF 67.1.b)",
+      "LIRPF 68.1",
+      "LIRPF 68.2",
+      "LIRPF 68.3",
+      "LIRPF 68.5",
+      "LIRPF DT18"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c5-007"
+    ],
+    "descripcion": "Declarar las casillas de traslado de las deducciones de la cuota íntegra: vivienda habitual [0547]/[0548] (DT 18.ª), empresas de nueva o reciente creación [0549] (art. 68.1, que se resta íntegra por el art. 67.1.a), interés cultural [0550]/[0551] (art. 68.5), donativos [0552]/[0553] (art. 68.3) e incentivos a la inversión empresarial [0554]/[0555] (art. 68.2, con los límites del art. 69.2). La mitad autonómica es el 50 % del importe y la estatal lo es solo cuando la letra b) del art. 67.1 lo manda. Comprobar con decide: (a) 1.000 EUR de donativos dan 500 en [0552] y 500 en [0553]; (b) 1.000 EUR del art. 68.1 dan 1.000 en [0549] y 0 en [0548]; (c) con cuota íntegra estatal de 100 EUR y 500 de donativos, [0570] es 0 y no negativo; (d) la suma de las casillas estatales de este bloque es exactamente lo que resta `Deducciones.DeduccionesArt68.totalEstatal`.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-004",
+    "titulo": "Casillas [0556]-[0569]: reservas canaria y balear, Ceuta y Melilla, La Palma, alquiler transitorio, eficiencia energética, vehículos y unidades familiares de la UE",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100DeduccionesEspeciales.lean",
+    "citas": [
+      "LIRPF 68.4",
+      "LIRPF DA57.1",
+      "LIRPF DT15",
+      "LIRPF DA50",
+      "LIRPF DA58",
+      "LIRPF DA48"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c5-003"
+    ],
+    "descripcion": "Declarar y proyectar las casillas de las deducciones que no salen del art. 68: reserva para inversiones en Canarias [0556]/[0557] y rendimientos de bienes corporales canarios [0558]/[0559], rentas de Ceuta y Melilla [0560]/[0561], alquiler de vivienda habitual del régimen transitorio [0562]/[0563], unidades familiares con residentes en la UE o el EEE [0565]/[0566], obras de eficiencia energética [0567], La Palma [0544] (estatal) y [0584] (autonómica), vehículos eléctricos [0607] y puntos de recarga [0608]. Cada importe sale de `Deducciones.deduccionCeutaMelilla`, `deduccionDa50*`, `deduccionDa58*`, `deduccionAlquilerDT15` e `importeDeduccionDA48`. Comprobar con decide: (a) Ceuta con cuota imputable de 1.000 da 600 en [0560] y 600 en [0561]; (b) una obra de eficiencia energética de 10.000 EUR da 6.000 y no toca [0560]; (c) un vehículo de 30.000 EUR da 3.000 (base limitada a 20.000) en [0567]; (d) La Palma en 2027 da 0 en [0562] y 0 en [0563].",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-005",
+    "titulo": "Casillas [0572]-[0583]: regularización por pérdida del derecho a deducciones de ejercicios anteriores",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100Regularizacion.lean",
+    "citas": [
+      "LIRPF DA45.1",
+      "LIRPF DA45.2",
+      "LIRPF DA45.3",
+      "LIRPF DA50.6",
+      "LIRPF DA58.5"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c5-007"
+    ],
+    "descripcion": "Formalizar el bloque de regularización que el formulario llama «incremento de las cuotas líquidas por pérdida del derecho»: importe de las deducciones a las que se perdió el derecho en 2025, intereses de demora, marca de la DA 45.ª.2.a) y 3, y su suma a la cuota líquida estatal y autonómica. Comprobar con decide: (a) sin regularización todas las casillas son 0 y [0587] coincide con [0585]+[0586]; (b) 2.000 EUR de deducción perdida y 300 de intereses suman 2.300 en la parte estatal; (c) una regularización que deja el incremento a 0 no altera [0595]; (d) la marca de la DA 45.ª no cambia ninguna cuantía (es un dato de control).",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-006",
+    "titulo": "Casillas [0612], [0624], [0637], [0661] y [0504]: abono anticipado de las deducciones y su reintegro",
+    "fichero": "LeyEspanola/AEAT/CasillasModelo100AbonoAnticipado.lean",
+    "citas": [
+      "LIRPF 81.4",
+      "LIRPF 81bis.3",
+      "Balears 6 ter"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [],
+    "descripcion": "Formalizar el abono anticipado: la deducción de los arts. 81 y 81 bis se percibe de la AEAT por meses, no minora la cuota diferencial y se declara en [0612], [0624], [0637] y [0661], mientras que lo deducido en la declaración sigue yendo en [0611], [0623], [0636] y [0660]. El reintegro por pérdida del derecho a la deducción por nacimiento de Illes Balears se suma a la cuota líquida autonómica en [0504]. Hoy las cuatro casillas del abono se proyectan como 0 fijo y [0504] no existe. Comprobar con decide: (a) con 1.200 EUR de deducción y 300 de abono anticipado, [0612] vale 300 y [0611] sigue valiendo 1.200; (b) [0670] sube 300 respecto de no declarar el abono; (c) el abono del ejercicio no puede exceder la deducción del ejercicio; (d) el reintegro balear se suma en [0504] y no en [0502].",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-007",
+    "titulo": "Art. 67.1 y arts. 68.6 y 68.7: ajustar a la redacción vigente en 2025 (solo el art. 68.1 se resta íntegro)",
+    "fichero": "LeyEspanola/IRPF/Deducciones.lean",
+    "citas": [
+      "LIRPF 67.1.a)",
+      "LIRPF 67.1.b)",
+      "LIRPF 68.6",
+      "LIRPF 68.7"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&tn=1&p=20251224#a67",
+    "depende_de": [],
+    "descripcion": "El módulo formaliza el art. 67.1.a) como «apartados 1 y 6» y una deducción por alquiler de la vivienda habitual vigente desde 2026 (art. 68.6), tomada del texto consolidado a 25-11-2026. En la redacción aplicable al ejercicio 2025 (versión de 24-12-2025) el art. 68 tiene vigentes los apartados 1 a 5, el 6 (cuenta ahorro-empresa) y el 7 (alquiler) están suprimidos, y la letra a) del art. 67.1 alcanza solo al art. 68.1. Además el RDL 26/2026, que añadió ese alquiler general, fue derogado por acuerdo del Congreso publicado el 2-10-2026, de modo que la adición quedó sin efecto. Cambiar `DeduccionesArt68.parteIntegra` para que solo sume el art. 68.1, retirar (o dejar como escenario parametrico marcado como no vigente) `alquilerVivienda` y anotar el 68.7 suprimido. Comprobar con decide: (a) el alquiler del art. 68.6 no reduce la cuota líquida estatal; (b) 1.000 EUR del 68.1 reducen 1.000 y 1.000 del 68.3 reducen 500; (c) el ejemplo `cuotaLiquidaEstatal 10000 {nuevaEmpresa := 1000, donativos := 2000}` sigue dando 8.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "c5-008",
+    "titulo": "DA 61.ª: cuantías de la deducción por obtención de rendimientos del trabajo del ejercicio 2025",
+    "fichero": "LeyEspanola/IRPF/DeduccionRendimientosTrabajo.lean",
+    "citas": [
+      "LIRPF DA61.1",
+      "LIRPF DA61.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&tn=1&p=20251224#ada-15",
+    "depende_de": [],
+    "descripcion": "Separar la DA 61.ª de `Deducciones.lean` en un módulo con los parámetros por ejercicio. Para 2025 el texto fija 340 EUR, umbral de 16.576 EUR, límite de 18.276 EUR, coeficiente 0,2 y el requisito de rentas distintas del trabajo no superiores a 6.500 EUR; el fichero actual usa 1.033,58 EUR y 18.004 EUR, que son los de la redacción de 2027 (art. 5 del RDL 38/2026 transversal). Comprobar con decide: (a) 16.000 EUR de rendimientos íntegros dan 340; (b) 16.576 dan 340 y 16.577 dan 339,8 truncado a 339; (c) 18.276 dan 0 y 18.275 dan 0,2; (d) con rentas distintas del trabajo de 6.501 EUR la deducción es 0; (e) el límite de la parte de cuota imputable a los rendimientos del trabajo nunca se supera.",
+    "tamano": "S"
+  },
+  {
+    "id": "c5-009",
+    "titulo": "DA 62.ª (autoconsumo): marcar como no vigente en 2025 y excluirla del cierre de la cuota",
+    "fichero": "LeyEspanola/IRPF/DeduccionAutoconsumo.lean",
+    "citas": [
+      "LIRPF DA62"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#da-16",
+    "depende_de": [
+      "c5-007"
+    ],
+    "descripcion": "La DA 62.ª grava cantidades satisfechas del 1-1-2026 al 31-12-2026 y no existe en la redacción vigente en 2025, pero el módulo la incluye en el orden de cierre de la cuota de ese ejercicio. Extraerla a un módulo propio con un parámetro de ejercicio cuyo valor por defecto sea 2026, documentar que en 2025 no hay deducción y comprobar con decide: (a) con anio = 2025 la deducción es 0; (b) con anio = 2026 y 10.000 EUR da 1.000; (c) no altera la cuota líquida de 2025.",
+    "tamano": "S"
+  },
+  {
+    "id": "c5-010",
+    "titulo": "DA 45.ª: cláusulas de suelo, no integración en la base y pérdida del derecho a la deducción por vivienda",
+    "fichero": "LeyEspanola/IRPF/ClausulasSuelo.lean",
+    "citas": [
+      "LIRPF DA45.1",
+      "LIRPF DA45.2.a)",
+      "LIRPF DA45.2.b)",
+      "LIRPF DA45.2.c)",
+      "LIRPF DA45.3",
+      "LIRPF DT18.1"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#dacuadragesimaquinta",
+    "depende_de": [],
+    "descripcion": "Formalizar los tres efectos de la DA 45.ª: (1) la devolución de intereses por cláusulas de limitación de tipos no se integra en la base imponible, con sus intereses indemnizatorios; (2) si las cantidades formaron parte de la base de la deducción por vivienda habitual o de una deducción autonómica, se pierde el derecho y se suma a la cuota líquida estatal y autonómica el importe deducido, salvo la parte destinada a minorar el principal; (3) si eran gasto deducible de ejercicios no prescritos, se pierde tal consideración; y (4) las cantidades de ejercicios cuyo plazo de autoliquidación no había terminado no forman parte de la base de la deducción. Comprobar con decide: (a) 3.000 EUR devueltos no aumentan la base imponible; (b) 3.000 EUR que se dedujeron al 15 % suman 450 a la cuota líquida; (c) si 1.000 EUR se destinan a principal, la adición baja a 300; (d) con más de cuatro años desde la deducción (prescripción) no hay adición.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-011",
+    "titulo": "Art. 68.4.3.º, letras a) a h): rentas que dan derecho a la deducción de Ceuta y Melilla",
+    "fichero": "LeyEspanola/IRPF/CeutaMelillaRentas.lean",
+    "citas": [
+      "LIRPF 68.4.3.º.a)",
+      "LIRPF 68.4.3.º.b)",
+      "LIRPF 68.4.3.º.c)",
+      "LIRPF 68.4.3.º.d)",
+      "LIRPF 68.4.3.º.e)",
+      "LIRPF 68.4.3.º.f)",
+      "LIRPF 68.4.3.º.g)",
+      "LIRPF 68.4.3.º.h)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&tn=1&p=20251224#a68",
+    "depende_de": [],
+    "descripcion": "Individualizar las ocho letras que hoy recibe el modelo como una cuota imputable ya calculada: rendimientos del trabajo con centro de trabajo en Ceuta o Melilla, rendimientos de establecimientos permanentes, rendimientos de actividades económicas, rendimientos del capital inmobiliario y ganancias de inmuebles, rendimientos del capital mobiliario de sociedades de la letra h), subvenciones y otras rentas. El predicado debe decir, para cada renta, si computa en la cuota imputable. Comprobar con decide: (a) un trabajo prestado en Melilla computa y el mismo trabajo prestado en Málaga no; (b) un inmueble sito en Ceuta computa y uno en Sevilla no; (c) una renta de fuente extranjera no computa en ninguna letra; (d) con dos rentas computables la cuota imputable es la suma de ambas.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-012",
+    "titulo": "RIRPF 74 a 79: obligación de retener, rentas sujetas, obligados, importe, nacimiento e imputación temporal",
+    "fichero": "LeyEspanola/IRPF/RetencionesObligacion.lean",
+    "citas": [
+      "RIRPF 74",
+      "RIRPF 75",
+      "RIRPF 76",
+      "RIRPF 77",
+      "RIRPF 78",
+      "RIRPF 79",
+      "LIRPF 99.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820&tn=1&p=20251224#a74",
+    "depende_de": [],
+    "descripcion": "Formalizar el capítulo del Reglamento que desarrolla el art. 99 de la Ley: quién está obligado a retener (art. 76) con la regla de la entidad vinculada ya formalizada en la Ley, qué rentas están sujetas y cuáles exceptuadas, el importe como remisión a los arts. 80 a 101, el nacimiento de la obligación (art. 78) y su imputación temporal (art. 79). Comprobar con decide: (a) un pago de 1.000 EUR de rendimientos del trabajo devenga la obligación al satisfacerse y no antes; (b) una renta exceptuada del art. 75 no genera obligación; (c) la imputación de la retención es al período en que se devenga la renta y no al del ingreso; (d) las dos reglas del art. 76 sobre administraciones públicas se aplican al pagador correspondiente.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-013",
+    "titulo": "RIRPF 75: catálogo de rentas sujetas y exceptuadas de retención",
+    "fichero": "LeyEspanola/IRPF/RetencionesRentasSujetas.lean",
+    "citas": [
+      "RIRPF 75"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820&tn=1&p=20251224#a75",
+    "depende_de": [
+      "c5-012"
+    ],
+    "descripcion": "Formalizar el catálogo del art. 75 con sus letras: rentas del trabajo, del capital mobiliario, de actividades económicas, ganancias patrimoniales y las rentas exceptuadas (determinadas prestaciones, dietas y asignaciones para gastos de locomoción, manutención y estancia exceptuadas de gravamen, rendimientos del capital mobiliario de deuda pública no sujeta, etc.). Cada letra es un predicado decidible sobre una renta y su pagador. Comprobar con decide: (a) una dieta exceptuada del art. 9 no se somete a retención; (b) el exceso de dieta sobre el límite reglamentario sí; (c) los rendimientos del trabajo de una entidad extranjera sin establecimiento pagados por la matriz vinculada sí se someten; (d) una renta listada como exceptuada no genera ingreso a cuenta del pagador.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-014",
+    "titulo": "RIRPF 90 a 94: retención del capital mobiliario (19 %) y base de retención",
+    "fichero": "LeyEspanola/IRPF/RetencionesCapitalMobiliario.lean",
+    "citas": [
+      "RIRPF 90.1",
+      "RIRPF 90.2",
+      "RIRPF 91",
+      "RIRPF 92",
+      "RIRPF 93",
+      "RIRPF 94",
+      "LIRPF 101.4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820&tn=1&p=20251224#a90",
+    "depende_de": [
+      "c5-012"
+    ],
+    "descripcion": "Formalizar el 19 % del art. 90.1 y la reducción del 60 % del art. 90.2 para los rendimientos de las sociedades de la letra h) del art. 68.4.3.º, la clasificación de activos financieros del art. 91 (con rendimiento explícito o implícito), los requisitos del art. 92 para transmitir activos con rendimientos implícitos, la base de retención del art. 93 y el nacimiento de la obligación del art. 94. Comprobar con decide: (a) 1.000 EUR de intereses generan 190 de retención; (b) los mismos 1.000 EUR de una sociedad de Ceuta generan 76 (60 % de reducción); (c) un activo de rendimiento implícito retiene sobre la diferencia entre transmisión y suscripción; (d) la prima de emisión no está sujeta por el art. 99.3 de la Ley y el módulo lo respeta.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-015",
+    "titulo": "RIRPF 95 a 98: retención de actividades económicas (15 %, 7 %, 2 %, 1 %) y transmisiones de IIC",
+    "fichero": "LeyEspanola/IRPF/RetencionesActividadesEconomicas.lean",
+    "citas": [
+      "RIRPF 95.1",
+      "RIRPF 95.2",
+      "RIRPF 95.3",
+      "RIRPF 95.4",
+      "RIRPF 96",
+      "RIRPF 97",
+      "RIRPF 98",
+      "LIRPF 101.5"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820&tn=1&p=20251224#a95",
+    "depende_de": [
+      "c5-012"
+    ],
+    "descripcion": "Completar el art. 95 (15 % profesional, 7 % de los tres primeros años, 2 % agrícola y ganadera, 2 % forestal, 1 % de módulos y las comunicaciones al pagador) y añadir los arts. 96 a 98 de las transmisiones o reembolsos de instituciones de inversión colectiva (19 % sobre el resultado). Comprobar con decide: (a) 1.000 EUR profesionales generan 150; (b) el mismo importe en el año de inicio y los dos siguientes genera 70; (c) 1.000 de rendimiento agrícola generan 20; (d) 1.000 de reembolso de un fondo con 200 de ganancia generan 38 y con pérdida 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-016",
+    "titulo": "RIRPF 99 a 101: premios, derechos de suscripción, arrendamientos y derechos de imagen",
+    "fichero": "LeyEspanola/IRPF/RetencionesGananciasYArrendamientos.lean",
+    "citas": [
+      "RIRPF 99.1",
+      "RIRPF 99.2",
+      "RIRPF 99.3",
+      "RIRPF 100",
+      "RIRPF 101",
+      "LIRPF 101.8",
+      "LIRPF 101.9"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820&tn=1&p=20251224#a99",
+    "depende_de": [
+      "c5-012"
+    ],
+    "descripcion": "Formalizar el 19 % de los premios en metálico, de los aprovechamientos forestales de los vecinos en montes públicos y de la transmisión de derechos de suscripción, el 19 % de los arrendamientos y subarrendamientos de inmuebles urbanos con la reducción del 60 % en Ceuta y Melilla, y los tipos de los derechos de imagen del art. 101 (19 % y 24 %). Comprobar con decide: (a) un premio de 1.000 retiene 190; (b) un alquiler de 1.000 retiene 190 y el mismo en Ceuta 76; (c) unos derechos de suscripción de 500 retienen 95; (d) un derecho de imagen de 1.000 a un residente en otro Estado miembro retiene 240.",
+    "tamano": "S"
+  },
+  {
+    "id": "c5-017",
+    "titulo": "RIRPF 102 a 107: ingresos a cuenta sobre retribuciones en especie y otras rentas",
+    "fichero": "LeyEspanola/IRPF/IngresosACuentaEspecie.lean",
+    "citas": [
+      "RIRPF 102",
+      "RIRPF 103",
+      "RIRPF 104",
+      "RIRPF 105",
+      "RIRPF 106",
+      "RIRPF 107",
+      "LIRPF 99.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820&tn=1&p=20251224#a102",
+    "depende_de": [
+      "c5-012",
+      "c5-014",
+      "c5-016"
+    ],
+    "descripcion": "Formalizar los ingresos a cuenta de las retribuciones en especie: trabajo (art. 102), capital mobiliario (art. 103), actividades económicas (art. 104), determinadas ganancias patrimoniales (art. 105), otras rentas (art. 106) y derechos de imagen (art. 107), con sus tipos y la presunción del art. 99.6 de la Ley. Comprobar con decide: (a) una retribución en especie de 1.000 con retención del 15 % genera 150 de ingreso a cuenta; (b) el ingreso a cuenta repercutido no se suma a la base; (c) no repercutido sí se suma; (d) un ingreso a cuenta de un derecho de imagen usa el tipo del art. 107 y no el del 102.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-018",
+    "titulo": "RIRPF 108: obligaciones formales del retenedor (certificados y resumen anual)",
+    "fichero": "LeyEspanola/IRPF/RetenedoresObligacionesFormales.lean",
+    "citas": [
+      "RIRPF 108.1",
+      "RIRPF 108.2",
+      "RIRPF 108.3",
+      "RIRPF 108.4",
+      "RIRPF 108.5"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820&tn=1&p=20251224#a108",
+    "depende_de": [
+      "c5-012"
+    ],
+    "descripcion": "Formalizar los plazos y el contenido del deber de informar: certificado al perceptor y resumen anual de retenciones, con el plazo de presentación de los veinte primeros días de enero (o el 31 de enero si hay domiciliación) y la regla del art. 108.4 sobre las operaciones que se documentan en el resumen. Lo que remite al modelo del Ministro queda como parámetro, no como cuantía inventada. Comprobar con decide: (a) el resumen de 2025 vence el 31-1-2026; (b) el certificado debe entregarse antes de presentar el resumen; (c) un retenedor sin operaciones no presenta resumen; (d) la rectificación de un certificado no reinicia el plazo.",
+    "tamano": "S"
+  },
+  {
+    "id": "c5-019",
+    "titulo": "Anexo B: completar el catálogo de deducciones de Andalucía",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAndalucia.lean",
+    "citas": [
+      "Andalucía 9",
+      "Andalucía 12",
+      "Andalucía 13",
+      "Andalucía 16",
+      "Andalucía 17",
+      "Andalucía 18",
+      "Andalucía 20",
+      "Andalucía 21",
+      "Andalucía 22",
+      "Andalucía 22 ter",
+      "Andalucía 22 quater"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915",
+    "depende_de": [],
+    "descripcion": "Formalizar las deducciones andaluzas que el módulo deja como no formalizadas: vivienda habitual protegida y jóvenes (art. 9), adopción internacional (art. 12), familia monoparental (art. 13), discapacidad del contribuyente, del cónyuge y asistencia (arts. 16 a 18), suscripción de acciones (art. 20), defensa jurídica de la relación laboral (art. 21), donativos con finalidad ecológica (art. 22), gastos veterinarios (art. 22 ter) y celiaquía (art. 22 quater), con los umbrales de base imponible de 25.000/30.000 EUR y las incompatibilidades. Comprobar con decide: (a) un alquiler de 1.000 EUR a un menor de 35 años da 150 y a uno de 40 sin discapacidad da 0; (b) familia numerosa especial da 400 y general 200; (c) 500 EUR de gastos veterinarios dan el 30 % con el tope de la norma; (d) con base imponible de 31.000 EUR las deducciones con umbral se anulan y las que no lo tienen se mantienen.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-020",
+    "titulo": "Anexo B: completar el catálogo de deducciones de la Comunitat Valenciana",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFValencia.lean",
+    "citas": [
+      "Valencia 4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1998-8202",
+    "depende_de": [],
+    "descripcion": "Formalizar las letras del apartado Uno del art. 4 que faltan (parto múltiple, hijos con discapacidad, conciliación, ascendientes, empleada de hogar, cambio de municipio, autoconsumo, donativos y mecenazgo, dos o más descendientes, obras en la vivienda, abonos culturales, vehículos, inversión en empresas, despoblamiento) y el tramo propio de categoría especial del apartado Cinco.2 (31.000 a 35.000 EUR y 54.000 a 58.000 en conjunta). Comprobar con decide: (a) la deducción por nacimiento del tercer hijo da 900; (b) con base imponible de 28.000 una deducción del tramo general se anula y con 26.000 no; (c) el tramo de categoría especial no se aplica a la general; (d) la suma del catálogo coincide con el subtotal que ya calcula el módulo.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-021",
+    "titulo": "Anexo B: completar el catálogo de deducciones de Cataluña",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCatalunaAmpliada.lean",
+    "citas": [
+      "Cataluña 612-10",
+      "Cataluña 612-11",
+      "Cataluña 612-12",
+      "Cataluña 612-13",
+      "Cataluña 612-14",
+      "Cataluña 612-15",
+      "Cataluña 613-1"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-6951",
+    "depende_de": [],
+    "descripcion": "Formalizar las deducciones del libro sexto catalán que el módulo registra como no formalizadas: la diferencia entre cuota autonómica y estatal del obligado con más de un pagador (612-10), el alquiler de las víctimas de violencia machista (612-11, Decreto-ley 5/2025), las aportaciones a cooperativas (612-12), la talidomida (612-13) y las restantes hasta 612-15 y 613-1. Comprobar con decide: (a) 612-10 nunca es negativa; (b) el alquiler de una víctima con base de 29.000 EUR da el 20 % con el tope de 1.000 y a los tres ejercicios deja de aplicarse; (c) 612-10 no se aplica a quien usa el procedimiento especial de retenciones; (d) 612-12 se limita a 3.000 EUR.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-022",
+    "titulo": "Anexo B: completar el catálogo de deducciones de Galicia",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFGaliciaAmpliada.lean",
+    "citas": [
+      "Galicia 5.Cuatro",
+      "Galicia 5.Seis",
+      "Galicia 5.Nueve",
+      "Galicia 5.Diez",
+      "Galicia 5.Once",
+      "Galicia 5.Trece",
+      "Galicia 5.Catorce",
+      "Galicia 5.Quince",
+      "Galicia 5.Dieciséis",
+      "Galicia 5.Veinte",
+      "Galicia 5.Veintiuno",
+      "Galicia 5.Veintidós",
+      "Galicia 5.Veintitrés"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-18161",
+    "depende_de": [],
+    "descripcion": "Formalizar las deducciones gallegas pendientes: acogimiento (5.Cuatro, 300 EUR por menor), ayuda de terceras personas (5.Seis, 10 % con tope 600), inversión en acciones (5.Nueve a 5.Once y 5.Veintiuno), climatización con renovables (5.Trece, 5 % con tope 280 e incompatibilidad con 5.Dieciocho), rehabilitación en centros históricos, empresas agrarias, aldeas modelo y viviendas vacías (5.Catorce, 5.Quince, 5.Veinte, 5.Veintidós y 5.Veintitrés) y subvenciones por incendios (5.Dieciséis). Comprobar con decide: (a) el acogimiento de dos menores da 600; (b) 5.Trece y 5.Dieciocho no se aplican a la misma instalación; (c) 5.Seis se corta en 600; (d) las deducciones con base catastral usan la base ya recibida y no la recalculan.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-023",
+    "titulo": "Anexo B: completar el catálogo de deducciones de la Comunidad de Madrid",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMadridAmpliada.lean",
+    "citas": [
+      "Madrid 3",
+      "Madrid 5",
+      "Madrid 7 bis",
+      "Madrid 8 bis",
+      "Madrid 8 ter",
+      "Madrid 9",
+      "Madrid 10",
+      "Madrid 10 bis",
+      "Madrid 10 ter",
+      "Madrid 12",
+      "Madrid 12 bis",
+      "Madrid 12 ter",
+      "Madrid 13",
+      "Madrid 14",
+      "Madrid 16",
+      "Madrid 17",
+      "Madrid 17 bis"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCM-m-2010-90068",
+    "depende_de": [],
+    "descripcion": "Formalizar las letras del art. 3 del texto refundido madrileño que faltan, con las deducciones de los arts. 5 a 17 bis que las desarrollan: adopción internacional, cuidado de ascendientes, gastos del arrendamiento de viviendas, arrendamiento de viviendas vacías, donativos, incremento de costes de financiación, cambio de residencia y adquisición de vivienda en municipios en riesgo de despoblación, intereses de préstamos de jóvenes, estudios de Grado, Máster y Doctorado, estudios de jóvenes, adquisición de vivienda por nacimiento o adopción, familias con dos o más descendientes, autoempleo de jóvenes, MAB y nuevos contribuyentes del extranjero. Comprobar con decide: (a) el límite del 10 % de la base liquidable del art. 18.3 no se supera en ninguna; (b) las deducciones por estudios se cortan en su tope por hijo; (c) las de vivienda exigen la base imponible ya recibida; (d) la suma del catálogo más las ya formalizadas es el total madrileño.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-024",
+    "titulo": "Anexo B: catálogo de deducciones de Aragón",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAragon.lean",
+    "citas": [
+      "Aragón 110-2",
+      "Aragón 110-3",
+      "Aragón 110-4",
+      "Aragón 110-5",
+      "Aragón 110-6",
+      "Aragón 110-7",
+      "Aragón 110-8",
+      "Aragón 110-9"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006",
+    "depende_de": [],
+    "descripcion": "Crear el módulo de deducciones aragonesas, que hoy no existe: formalizar los arts. 110-2 a 110-22 del texto refundido de 2005 (nacimiento o adopción, familia numerosa, guardería, alquiler, donativos, adquisición de vivienda en municipios despoblados, gastos de enfermedad, etc.) con sus porcentajes, topes y umbrales de base imponible. Comprobar con decide: (a) el nacimiento del primer hijo da la cuantía del art. 110-2 y del segundo otra; (b) las deducciones con umbral se anulan por encima de la base que fije la norma; (c) el alquiler se corta en su tope; (d) la suma del catálogo no incluye las deducciones estatales.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-025",
+    "titulo": "Anexo B: catálogo de deducciones del Principado de Asturias",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFAsturias.lean",
+    "citas": [
+      "Asturias 7",
+      "Asturias 8",
+      "Asturias 9"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945",
+    "depende_de": [],
+    "descripcion": "Completar el catálogo asturiano: además de alquiler, nacimiento, guardería y familia numerosa, formalizar las deducciones por acogimiento, discapacidad, gastos de enfermedad, donativos, adquisición de vivienda en el medio rural, obras de eficiencia energética y las demás del texto refundido, con la reforma de la Ley 3/2025. Comprobar con decide: (a) el alquiler de 1.000 EUR con base de 20.000 da el porcentaje del art. 7 y con base de 40.000 da 0; (b) la deducción por discapacidad distingue grados del 33 % y del 65 %; (c) los gastos de enfermedad se cortan en su tope; (d) ninguna se aplica en tributación conjunta si la norma lo impide.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-026",
+    "titulo": "Anexo B: catálogo de deducciones de las Illes Balears",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Balears 1",
+      "Balears 2",
+      "Balears 3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925",
+    "depende_de": [],
+    "descripcion": "Formalizar el bloque B.13 del modelo, que tiene 30 casillas propias: nacimiento y adopción con sus importes por hijo, estudios de educación superior, gastos de enfermedad, obras de rehabilitación energética, inversiones en mejora de la sostenibilidad de la vivienda, alquiler, donativos, empresas de nueva creación y las que el texto refundido balear regula en los arts. 1 y siguientes. Comprobar con decide: (a) el nacimiento del primer hijo da la cuantía del art. 1 y el tercero otra; (b) la deducción por estudios se corta por hijo; (c) la de enfermedad exige el certificado y no la duplica con la estatal; (d) la suma coincide con el subtotal balear del módulo de las cuatro familias más las nuevas.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-027",
+    "titulo": "Anexo B: catálogo de deducciones de Canarias",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCanarias.lean",
+    "citas": [
+      "Canarias 10",
+      "Canarias 12",
+      "Canarias 13",
+      "Canarias 15",
+      "Canarias 18 bis",
+      "Canarias 18 quater"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-7560",
+    "depende_de": [],
+    "descripcion": "Formalizar las deducciones canarias que el bloque B.1 recoge con 44 casillas: nacimiento, estudios de educación superior, gastos de enfermedad, obras de rehabilitación energética, alquiler y alquiler vinculado a dación en pago, primas de seguros de impago, donativos, aportaciones a patrimonios protegidos y las de los arts. 18 bis y 18 quater, con la reforma de la Ley 9/2025. Comprobar con decide: (a) el nacimiento del primer hijo da la cuantía del art. 10; (b) la deducción por estudios se corta por hijo y por tramo de renta; (c) el alquiler vinculado a dación en pago no se acumula con el general; (d) la base imponible del art. 18 bis se compara con el umbral ya formalizado.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-028",
+    "titulo": "Anexo B: catálogo de deducciones de Cantabria",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCantabria.lean",
+    "citas": [
+      "Cantabria 1",
+      "Cantabria 2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-1373",
+    "depende_de": [],
+    "descripcion": "Formalizar el catálogo cántabro del bloque B.3 (33 casillas): nacimiento y adopción, familia numerosa, guardería, alquiler, cuidados de ascendientes y descendientes, obras de rehabilitación, donativos, adquisición de vivienda en el medio rural y las demás del texto refundido de 2008, con la reforma de la Ley 3/2023. Comprobar con decide: (a) el alquiler se corta en el tope del art. 8; (b) la deducción por familia numerosa distingue general y especial; (c) los cuidados exigen convivencia y se aplican por persona; (d) la suma del catálogo coincide con el subtotal cántabro.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-029",
+    "titulo": "Anexo B: catálogo de deducciones de Castilla-La Mancha",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Castilla-La Mancha 13 bis"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-1628",
+    "depende_de": [],
+    "descripcion": "Formalizar el catálogo de la Ley 8/2013 de medidas tributarias (bloque B.5, 30 casillas): nacimiento o adopción, familia numerosa, guardería, alquiler, discapacidad, donativos, adquisición de vivienda en municipios despoblados, gastos de enfermedad y las demás, con el art. 13 bis del mínimo por descendientes si aplica. Comprobar con decide: (a) el nacimiento del segundo hijo da la cuantía del art. 2 y del tercero otra; (b) la deducción por discapacidad se corta en su tope; (c) el alquiler exige la base imponible del umbral; (d) la suma coincide con el subtotal manchego.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-030",
+    "titulo": "Anexo B: catálogo de deducciones de Castilla y León",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Castilla y León 1 bis",
+      "Castilla y León 2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-21578",
+    "depende_de": [],
+    "descripcion": "Formalizar el catálogo castellano y leonés del bloque B.6 (27 casillas): nacimiento o adopción, familia numerosa, guardería, alquiler, adquisición de vivienda en el medio rural, obras de rehabilitación, donativos, gastos de enfermedad y las demás del texto refundido de 2013, con el mínimo personal y familiar del art. 1 bis ya formalizado en el módulo de escalas. Comprobar con decide: (a) el mínimo propio del art. 1 bis se aplica una sola vez; (b) el nacimiento del tercer hijo da la cuantía del art. 2; (c) la deducción por alquiler se anula por encima del umbral de renta; (d) la suma coincide con el subtotal de la comunidad.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-031",
+    "titulo": "Anexo B: catálogo de deducciones de Extremadura",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFExtremadura.lean",
+    "citas": [
+      "Extremadura 1",
+      "Extremadura 2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-8159",
+    "depende_de": [],
+    "descripcion": "Formalizar el catálogo extremeño del bloque B.7 (20 casillas): nacimiento o adopción, familia numerosa, guardería, alquiler, adquisición de vivienda en municipios pequeños, donativos, gastos de enfermedad y las demás del texto refundido de 2018, con la reforma del Decreto-ley 4/2023. Comprobar con decide: (a) la deducción por nacimiento se aplica por hijo y año; (b) el alquiler se corta en el tope; (c) la de municipios despoblados distingue tramos; (d) la suma coincide con el subtotal extremeño.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-032",
+    "titulo": "Anexo B: catálogo de deducciones de la Región de Murcia",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFMurcia.lean",
+    "citas": [
+      "Murcia 2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-10542",
+    "depende_de": [],
+    "descripcion": "Formalizar el catálogo murciano del bloque B.9 (42 casillas): nacimiento o adopción, familia numerosa, guardería, alquiler, discapacidad, donativos, gastos de enfermedad, adquisición de vivienda en municipios pequeños, obras de eficiencia energética y las demás del texto refundido de 2010, sin la escala propia de la DA 5.ª (ejercicios 2019 a 2022). Comprobar con decide: (a) el nacimiento del segundo hijo da la cuantía del art. 1; (b) la deducción por discapacidad distingue grados; (c) el alquiler se anula por encima del umbral de renta; (d) ninguna deducción usa la escala de la DA 5.ª.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-033",
+    "titulo": "Anexo B: catálogo de deducciones de La Rioja",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFLaRioja.lean",
+    "citas": [
+      "La Rioja 31",
+      "La Rioja 32"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-13750",
+    "depende_de": [],
+    "descripcion": "Formalizar el catálogo riojano del bloque B.10 (40 casillas): nacimiento o adopción, familia numerosa, guardería, alquiler, adquisición de vivienda en municipios pequeños, discapacidad, donativos, gastos de enfermedad y las demás de la Ley 10/2017, con la escala del art. 31 ya formalizada en el módulo de gravamen autonómico. Comprobar con decide: (a) la deducción por nacimiento se aplica por hijo; (b) el alquiler se corta en su tope y no se suma con el estatal; (c) la deducción por discapacidad del contribuyente se aplica una vez; (d) la suma coincide con el subtotal riojano.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-034",
+    "titulo": "Anexo B: casillas de las deducciones autonómicas y datos adicionales del anexo",
+    "fichero": "LeyEspanola/AEAT/CasillasAnexoB.lean",
+    "citas": [
+      "LIRPF 77.1.b)",
+      "LIRPF 56.3"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c5-001",
+      "c5-019",
+      "c5-024"
+    ],
+    "descripcion": "Poner número a las deducciones autonómicas: un campo por casilla de los quince bloques del diseño (A4/A6 de Andalucía, AR de Aragón, PA de Asturias, CAN de Canarias, CT de Cantabria, CM de Castilla-La Mancha, CL de Castilla y León, CAT de Cataluña, CV de la Comunitat Valenciana, EX de Extremadura, GAL de Galicia, IB de Illes Balears, LR de La Rioja, MAD de Madrid, MU de Murcia) y su suma en [0564], más los campos del bloque DatosAdicionalesAnexoB que condicionan las cuantías (base imponible, tributación conjunta, meses de convivencia, grado de discapacidad, municipio). Comprobar con decide: (a) [0564] es la suma de los quince bloques; (b) un contribuyente de Madrid con una deducción de 500 da 500 en [0564] y 0 en el bloque andaluz; (c) [0563] recoge solo las deducciones perdidas y no las aplicadas; (d) los datos adicionales no alteran [0564] si la deducción ya viene calculada.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-035",
+    "titulo": "Anexo A: casillas con importe de las hojas A.1 a A.6 y su traslado a la liquidación",
+    "fichero": "LeyEspanola/AEAT/CasillasAnexoA.lean",
+    "citas": [
+      "LIRPF 68.1",
+      "LIRPF 68.2",
+      "LIRPF 68.3",
+      "LIRPF 68.4",
+      "LIRPF 68.5",
+      "LIRPF DA50",
+      "LIRPF DA58",
+      "LIRPF DT15",
+      "LIRPF DT18"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c5-003",
+      "c5-004"
+    ],
+    "descripcion": "Declarar las casillas con importe de las hojas del anexo A (325 campos del bloque AnexoARes): base y porcentaje de cada deducción, arrastres de cuatro ejercicios de la DA 50.ª, importes por vehículo e instalación de la DA 58.ª y suma por hoja, dejando fuera los campos identificativos. Comprobar con decide: (a) la suma de las casillas de la hoja A.1 coincide con [0549]+[0552]; (b) la base de la deducción por vivienda se corta en 9.040 EUR; (c) el arrastre de la DA 50.ª nunca excede de 15.000 EUR acumulados; (d) una hoja sin datos devuelve 0 y no un valor por defecto.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-036",
+    "titulo": "Anexo C.1 y C.3: saldos pendientes de ejercicios anteriores (eficiencia energética, previsión social y operaciones a plazos)",
+    "fichero": "LeyEspanola/IRPF/SaldosPendientes.lean",
+    "citas": [
+      "LIRPF DA50.3",
+      "LIRPF 52.2",
+      "LIRPF 53",
+      "LIRPF 54",
+      "LIRPF 50"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764#da-4",
+    "depende_de": [],
+    "descripcion": "Formalizar el estado plurianual que el anexo C declara: importes pendientes de deducir por obras de eficiencia energética con su caducidad a los cuatro ejercicios, excesos de aportaciones a sistemas de previsión social que se reducen en los cinco ejercicios siguientes (art. 52.2, con el límite conjunto de 8.500 EUR ya formalizado), excesos de los arts. 53 y 54 y saldos de bases liquidables negativas. Es una función de caducidad por ejercicio, no una cuantía nueva. Comprobar con decide: (a) un exceso de 2.000 EUR aportado en 2021 no se aplica en 2027; (b) el mismo exceso sí se aplica en 2026; (c) un arrastre de eficiencia energética de 2022 caduca en 2026; (d) los saldos negativos de 2021 se compensan hasta 2025 y no en 2026 si el texto no lo permite.",
+    "tamano": "M"
+  },
+  {
+    "id": "c5-037",
+    "titulo": "Anexo C.4: patrimonio protegido, deportistas y bases liquidables negativas",
+    "fichero": "LeyEspanola/IRPF/SaldosAnexoCCuarta.lean",
+    "citas": [
+      "LIRPF 54",
+      "LIRPF 48",
+      "LIRPF 49",
+      "LIRPF DA11"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_100_199/diccionarioXSD_2025.properties",
+    "depende_de": [
+      "c5-036"
+    ],
+    "descripcion": "Completar el anexo C con los saldos de aportaciones a patrimonios protegidos de personas con discapacidad, los excesos pendientes de los deportistas profesionales y la compensación de bases liquidables generales y del ahorro negativas de los cuatro ejercicios anteriores ([0501]), que el diseño declara en las casillas del bloque AnexoCRes. Comprobar con decide: (a) una base negativa de 2023 se compensa en 2025 y ya no en 2028; (b) el límite de compensación del art. 48 se respeta en cada año; (c) una aportación a patrimonio protegido del art. 54 se arrastra cuatro años; (d) el orden de compensación respeta el art. 49.",
+    "tamano": "M"
+  }
+]

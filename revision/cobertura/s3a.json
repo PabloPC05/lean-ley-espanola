@@ -1,0 +1,1796 @@
+[
+  {
+    "id": "s3a-001",
+    "titulo": "Art. 37: tarifa propia de Andalucía (11 tramos, 7 % a 26 %) y campo `escala` en `ParametrosISD`",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 21.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Ampliar `ParametrosISD` con `escala : Option (List Tramo)` y hacer que `cuotaIntegraISD` use `escala` cuando esté fijada, cayendo a `cuotaIntegraEstatal`. Transcribir la tarifa del art. 37: hasta 8.000 cuota 0 al 7 %; 8.000→560 y 8 %; 15.000→1.120 y 10 %; 30.000→2.620 y 12 %; 50.000→5.020 y 14 %; 70.000→7.820 y 16 %; 100.000→12.620 y 18 %; 150.000→21.620 y 20 %; 200.000→31.620 y 22 %; 400.000→75.620 y 24 %; 800.000→171.620 y 26 % en adelante. Casos con `decide`: base liquidable 200.000 → 31.620,00 € (la estatal da 34.515,60 €); base 800.000 → 171.620,00 € (estatal 199.291,40 €). Las tres tarifas de Asturias (s3a-037 a s3a-039) y las dos de Baleares (s3a-049 y s3a-050) dependen de este campo.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-002",
+    "titulo": "Art. 38: coeficientes multiplicadores propios de Andalucía (1,0 / 1,5 / 1,9)",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 22.1",
+      "LISD 22.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-001",
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Añadir a `ParametrosISD` `coeficientes : Option (GrupoParentesco → Diezmilesimas)` y usarlo en `cuotaTributariaISD` antes de `coeficienteEstatal`. Andalucía no gradúa por patrimonio preexistente: I y II 1,0000, III 1,5000, IV 1,9000. Casos con `decide`: cuota íntegra 10.000 con Grupo III → 15.000,00 € (el modelo actual da 15.882,00 € con el 1,5882 estatal); Grupo IV → 19.000,00 € (frente a 20.000,00 €). Depende de s3a-001 por el patrón de campos opcionales.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-003",
+    "titulo": "Art. 28.1.c): reducción propia del Grupo III de 10.000 € y corrección de `andaluciaSucesiones`",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Fijar `andaluciaSucesiones.reduccionColateral := { importe := euros 10000, sustituyeALaEstatal := true }`: el art. 28.1.c) mejora el importe del art. 20.2.a) LISD, de modo que el colateral reduce 10.000 € y no los 7.993,46 € estatales. Caso con `decide`: herencia de 300.000 € a un hermano → reducción autonómica 10.000 € y reducción estatal aplicada 0 €; con 5.000 € de base la reducción autonómica se trunca a la base.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-004",
+    "titulo": "Art. 29: reducción por discapacidad (250.000 € y 500.000 €), compatible con la de parentesco",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "`reduccionDiscapacidadAndaluza (grado : Nat) : Centimos` devuelve 0 si grado < 33, 250.000 si 33 ≤ grado < 65 y 500.000 si grado ≥ 65, y se suma a la reducción del art. 28 (el art. 29.2 la declara compatible). Casos con `decide`: grado 40 y base 400.000 → reducción total 1.250.000 truncada a la base (base liquidable 0); grado 70 con base 2.000.000 → 1.500.000 de reducción y base liquidable 500.000. El grado es dato de la adquisición: añadirlo a `AdquisicionISD` como campo.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-005",
+    "titulo": "Art. 27: vivienda habitual del causante al 99 % (frente al 95 % estatal)",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "`reduccionViviendaAndaluza` sobre el `ReduccionViviendaHabitual` de `LeyEspanola.ISD.SucesionesYDonaciones` con porcentaje 9900 puntos básicos, tope estatal de 122.606,47 € y requisito de permanencia de tres años más la ampliación del art. 27.2.a) al colateral mayor de 65 años conviviente. Casos con `decide`: vivienda de 200.000 € → 198.000 € de reducción (el 95 % estatal daría 190.000); vivienda de 500.000 € → tope 122.606,47 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-006",
+    "titulo": "Art. 30: empresa individual y negocio profesional «mortis causa» al 99 %",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Estructura `EmpresaFamiliarAndaluza` con valor neto, grupos I-IV, ejercicio habitual del causante, permanencia de tres años y el requisito laboral del art. 30.3 para el Grupo IV; reducción = 99 % del valor neto. Casos con `decide`: valor 500.000 con Grupo II y permanencia cumplida → 495.000 €; sin permanencia → 0; valor 1.000.000 con Grupo IV sin contrato laboral → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-007",
+    "titulo": "Art. 31: participaciones en entidades «mortis causa» al 99 %",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Estructura con valor de las participaciones, participación individual ≥ 5 % o familiar ≥ 20 %, funciones de dirección remuneradas, entidad no patrimonial, permanencia de tres años y proporción activos afectos/patrimonio neto. Casos con `decide`: valor 1.000.000, 10 % individual, dirección retribuida, 60 % de activos afectos → 594.000 € (99 % de 600.000); participación del 4 % → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-008",
+    "titulo": "Art. 32: donación de dinero a descendientes para vivienda habitual (99 %, base máxima 150.000 € / 250.000 €)",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción del 99 % de la base con tope de base 150.000 € (250.000 € si el donatario tiene discapacidad) y los seis requisitos del art. 32.1: edad < 35 o discapacidad o víctima, patrimonio preexistente en el primer tramo del art. 22 LISD, destino íntegro, vivienda en Andalucía, permanencia de tres años, compra dentro del período de autoliquidación. Casos con `decide`: donación de 150.000 a un hijo de 30 años que cumple todo → 148.500 €; 200.000 donados → la base de la reducción se corta en 150.000 y la reducción es 148.500 €; sin destino a vivienda → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-009",
+    "titulo": "Art. 33: donación de vivienda habitual a descendientes (99 %, base máxima 150.000 € / 250.000 €)",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Igual que el art. 32 pero con el pleno dominio de un inmueble y el requisito de hacer constar en la escritura el destino y el compromiso de permanencia. Casos con `decide`: vivienda de 120.000 € donada a un hijo menor de 35 años → 118.800 €; de 300.000 € → 148.500 € por el tope de base.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-010",
+    "titulo": "Art. 34: donación de dinero para constituir o ampliar empresa o negocio profesional (99 %, tope 1.000.000 €)",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción del 99 % con tope de 1.000.000 €, donante en Grupos I-III, centralización de la gestión en Andalucía tres años, constitución en seis meses, documento público y entidad no patrimonial. Casos con `decide`: donación de 200.000 que cumple → 198.000 €; de 1.500.000 → 990.000 €; sin documento público → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-011",
+    "titulo": "Art. 35: empresa individual y negocio profesional «inter vivos» al 99 %",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Estructura análoga a la del art. 30 para donaciones, con permanencia de tres años y el requisito laboral del apartado 3 para el Grupo IV. Casos con `decide`: valor neto 400.000 con Grupo I → 396.000 €; Grupo IV sin antigüedad de cinco años → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-012",
+    "titulo": "Art. 36: participaciones en entidades «inter vivos» al 99 %",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Estructura análoga a la del art. 31 para donaciones, con la proporción de activos afectos y el límite de tesorería del apartado 2. Casos con `decide`: valor 500.000, 30 % familiar, dirección retribuida → 495.000 €; entidad patrimonial → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-013",
+    "titulo": "Art. 26: equiparaciones (parejas de hecho inscritas y acogimiento permanente) y su propagación",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Añadir a `Parentesco` la noción de vínculo equiparado —`Equiparacion` con `parejaDeHecho`, `acogido`, `acogedor`— y una función que la proyecte sobre `Parentesco` y sobre los grupos del art. 20.2.a) LISD, porque el art. 26.2 la aplica a las reducciones autonómicas, a los coeficientes y a las bonificaciones, y el 26.2.b) también a las reducciones estatales. Casos con `decide`: pareja de hecho inscrita que hereda 100.000 € → mismo tratamiento que el cónyuge (reducción 1.000.000, bonificación 99 %); pareja no inscrita → Grupo IV.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-014",
+    "titulo": "Art. 40: requisitos de la bonificación del 99 % en donaciones y corrección de `andaluciaDonaciones`",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-001",
+      "s3a-002",
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "`andaluciaDonaciones` (ISDyIPAutonomico.lean:725) hereda la reducción de 1.000.000 € del art. 28, que el precepto limita a las adquisiciones «mortis causa»: hay que dejarla en 0 y modelar los requisitos del art. 40 —documento público con entrega simultánea, un mes cuando el objeto es metálico, y justificación del origen de los fondos para metálico y bienes del art. 12 LIP— como campos de la adquisición. Casos con `decide`: donación de 200.000 a un hijo en escritura pública → base 200.000, tarifa del art. 37 = 31.620, coeficiente 1,0, bonificación 99 % → 316,20 €; la misma donación sin documento público → 31.620,00 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-015",
+    "titulo": "Art. 68: plazo de autoliquidación de dos meses en donaciones",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/ISD.lean",
+    "citas": [
+      "LISD 67"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Modelar el plazo con `LeyEspanola.Nucleo.Calendario` o con una estructura propia `PlazoAutoliquidacion` (meses desde el día siguiente al devengo) y comparar con el plazo estatal de treinta días. Casos con `decide`: devengo el 10 de marzo → vence el 10 de mayo; devengo el 10 de marzo con el plazo estatal → 9 de abril. Es una regla de fecha, no una cifra: no depende de parámetros anuales.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-016",
+    "titulo": "Art. 25: escala propia del Impuesto sobre el Patrimonio (0,20 % a 2,50 %)",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/IP.lean",
+    "citas": [
+      "LIP 30"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico",
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Fijar `parametrosIPAndalucia.escalaAutonomica` con los ocho tramos del art. 25: 167.150,00 → 334,30 y 0,30 %; 334.250,00 → 835,60 y 0,50 %; 668.500,00 → 2.506,85 y 0,90 %; 1.337.000,00 → 8.523,35 y 1,30 %; 2.674.000,00 → 25.904,35 y 1,70 %; 5.348.000,00 → 71.362,35 y 2,10 %; 10.696.000,00 → 183.670,35 y 2,50 %. La escala reproduce los mismos tipos que la estatal con umbrales y cuotas redondeados, de modo que el resultado cambia muy poco: el interés de transcribirla es de fidelidad, no de cuantía. Casos con `decide`: base liquidable 300.000 → 732,85 € (la estatal da 732,87 €); base 1.000.000 → 5.490,35 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-017",
+    "titulo": "Art. 24: mínimo exento del contribuyente con discapacidad (1.250.000 € y 1.500.000 €)",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/IP.lean",
+    "citas": [
+      "LIP 28.Uno"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico",
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "media",
+    "descripcion": "Añadir a `ParametrosIP` un mínimo exento por grado de discapacidad —`minimoExentoDiscapacidad : Option (Nat → Centimos)`— y aplicarlo en `minimoExentoDe` antes del mínimo general. Casos con `decide`: grado 40 y patrimonio de 2.000.000 → base liquidable 750.000; grado 70 → 500.000; sin discapacidad → 1.300.000 con los 700.000 estatales.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-018",
+    "titulo": "DT quinta: régimen del IP mientras esté vigente el ITSGF (nivelación) frente al 100 % del art. 25 bis",
+    "norma": "Ley 5/2021, de 20 de octubre, de Tributos Cedidos de Andalucía (BOE-A-2021-17915)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Andalucia/IP.lean",
+    "citas": [
+      "LIP 28.Uno",
+      "ITSGF 3.Quince"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-17915&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-017",
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "La DT quinta, en la redacción de la DF 5.4 de la Ley 7/2024, deja sin efecto en 2025 la escala del art. 25 y la bonificación del 100 % del art. 25 bis, y las sustituye por la diferencia entre la cuota del IP y la del ITSGF. Cambiar `parametrosIPAndalucia` a un régimen de nivelación (el enum `RegimenBonificacionIP` de `ISDyIPAutonomicoResto`) y añadir un `Criterios` que permita volver al 100 % para ejercicios sin ITSGF. Casos con `decide`: patrimonio de 5.000.000 → cuota del IP íntegra y cuota satisfecha igual a la del ITSGF, no 0; con el criterio en `false` → cuota satisfecha 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-019",
+    "titulo": "Art. 131-1: hijos del causante menores de edad, 100 % de la base con tope de 3.000.000 €",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.1",
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción propia compatible con la del art. 131-5 (el 131-5 se abre con «sin perjuicio de las reducciones … y de cualquier otra aplicable por disposición dictada por la Comunidad»), con tope de 3.000.000 €. Casos con `decide`: base 1.000.000 a un hijo de 10 años → reducción 1.000.000 y base liquidable 0; base 4.000.000 → reducción 3.000.000 y, sumada la del 131-5 (500.000), base liquidable 500.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-020",
+    "titulo": "Art. 131-2: reducción del 100 % para causahabientes con discapacidad ≥ 65 %, sin tope",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "El grado de discapacidad entra en `AdquisicionISD`; con grado ≥ 65 la reducción es la base imponible entera, sin límite. Casos con `decide`: base 2.000.000 con grado 70 → base liquidable 0; grado 64 → 0 € de reducción por este artículo (y se aplican las demás).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-021",
+    "titulo": "Art. 131-5.2 a .7: especialidades del límite conjunto aragonés",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.1"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-020"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Completar `reduccionAragonesa` con: +150.000 € de límite por cada hijo menor que conviva con el cónyuge (ap. 2); cómputo conjunto por línea recta descendente en proporción a las bases liquidables previas (ap. 3); hijos del cónyuge (ap. 4); límite de 575.000 € con discapacidad del 33 al 64 % (ap. 5); minoración por las reducciones de los arts. 132-2 y 132-8 aplicadas en los cinco años anteriores (ap. 6); minoración del 65 % de las bases bonificadas por el art. 132-6 (ap. 7). Casos con `decide`: cónyuge viudo con dos hijos menores y base 900.000 → límite 800.000 y reducción 800.000 (base liquidable 100.000); sin hijos menores → límite 500.000.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-022",
+    "titulo": "Arts. 131-3 y 131-4: empresa, negocio profesional y participaciones «mortis causa» al 99 %",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Dos estructuras: empresa/negocio (cónyuge y descendientes) y participaciones (10 % individual o 20 % familiar), con los requisitos de los arts. 131-3 y 131-4 en la redacción vigente desde el 8 de julio de 2025 (Ley 3/2025). Casos con `decide`: valor neto 800.000 con Grupo II → 792.000 €; participación del 9 % sin grupo familiar → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-023",
+    "titulo": "Art. 131-6: el 99 % para causahabientes distintos del cónyuge y descendientes",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-022"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción del 99 % con los requisitos añadidos del art. 131-6.1.a) a c): actividad económica en los tres años anteriores, un trabajador a jornada completa y mantenimiento de la plantilla media cinco años. Casos con `decide`: valor 300.000 con plantilla mantenida → 297.000 €; sin trabajador a jornada completa → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-024",
+    "titulo": "Art. 131-7: reducción del 99 % por creación de empresas y empleo «mortis causa»",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducción del 99 % del valor efectivamente invertido en los 18 meses siguientes, con un trabajador distinto del contribuyente y mantenimiento cinco años. Casos con `decide`: 200.000 heredados e invertidos → 198.000 €; inversión de solo 100.000 → 99.000 €; sin trabajador → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-025",
+    "titulo": "Art. 131-8: vivienda habitual del causante al 100 %, con límite de 200.000 €",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Mejora de la letra c) del art. 20.2 LISD: porcentaje 100 % y límite elevado a 200.000 € (el estatal es 122.606,47 €), con permanencia de cinco años. Casos con `decide`: vivienda de 180.000 € → 180.000 € de reducción; de 300.000 € → 200.000 € por el límite; el mismo caso con la regla estatal → 122.606,47 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-026",
+    "titulo": "Art. 131-10: bonificación del 65 % de la cuota por la vivienda habitual, si el valor no supera 300.000 €",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Bonificación del 65 % sobre la cuota correspondiente al valor neto de la vivienda integrado en la base liquidable, con permanencia de cinco años. Casos con `decide`: vivienda de 200.000 € cuya cuota proporcional es 10.000 € → 6.500 € de bonificación; vivienda de 300.001 € → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-027",
+    "titulo": "Art. 131-11: reducción del 100 % para víctimas de terrorismo o violencia de género",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducción del 100 % de la base para descendientes, ascendientes y cónyuge del causante fallecido por terrorismo o violencia de género; la condición de víctima es un hecho de la adquisición. Casos con `decide`: base 500.000 con condición reconocida → base liquidable 0; sin reconocimiento → reducción 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-028",
+    "titulo": "Art. 132-2: donaciones al cónyuge y a los hijos, 100 % con tope de 100.000 € en cinco años",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción propia del 100 % de la base con cómputo quinquenal de 100.000 € para todas las donaciones y reducciones del contribuyente, presentación en período voluntario y extensión a los nietos si premuere el progenitor. Casos con `decide`: donación de 80.000 a un hijo → 80.000 € de reducción; de 120.000 → 100.000 €; segunda donación de 50.000 el mismo año tras una de 80.000 → 20.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-029",
+    "titulo": "Art. 132-6: bonificación del 99 % para el Grupo II en donaciones con base imponible ≤ 500.000 €",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Bonificación del 99 % de la cuota con el límite de base imponible de 500.000 € computando las donaciones de los cinco años anteriores. Casos con `decide`: donación de 200.000 a un hermano → 99 % de la cuota; donación de 600.000 → 0 %; 300.000 más 250.000 en el mismo quinquenio → 0 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-030",
+    "titulo": "Art. 132-8: donación de dinero o inmueble a los hijos para primera vivienda habitual (100 %, tope 300.000 €)",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción propia del 100 % con tope de 300.000 € en cinco años, patrimonio preexistente ≤ 100.000 €, vivienda en Aragón, adquisición entre doce meses antes y doce después, permanencia de cinco años e incompatibilidad con el art. 48 de la misma norma. Casos con `decide`: donación de 250.000 con patrimonio preexistente 50.000 → 250.000 €; con patrimonio preexistente 150.000 → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-031",
+    "titulo": "Art. 132-9: bonificación del 99 % en donaciones a descendientes menores de 21 años",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Bonificación del 99 % para el Grupo I *inter vivos* con presentación en período voluntario. Casos con `decide`: donación de 100.000 a un hijo de 15 años → 99 %; fuera de plazo → 0 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-032",
+    "titulo": "Arts. 132-1, 132-3, 132-4 y 132-5: reducciones del 99 % en donaciones de empresa y participaciones",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Cuatro reducciones del 99 % con los requisitos de cada precepto (donante cónyuge o descendiente / otros donatarios; creación de empresas y empleo). Casos con `decide`: donación de empresa de 400.000 a un hijo → 396.000 €; a un sobrino sin trabajador a jornada completa → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-033",
+    "titulo": "Art. 133-1.3: plazos de autoliquidación (6 meses «mortis causa» y 1 mes en donaciones)",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 67"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "Modelar los dos plazos con prórroga al primer día hábil cuando el último sea sábado, domingo o festivo, y compararlos con los estatales (el de donaciones estatal es de 30 días). Casos con `decide`: devengo el 1 de febrero → donaciones vencen el 1 de marzo; si el 1 de marzo es domingo, el 2.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-034",
+    "titulo": "Art. 133-4: opción expresa por el régimen de reducciones estatal o autonómico",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Registrar la opción como dato de la adquisición —`regimenElegido : Bool`— y hacer que `reduccionesEstatalesAplicables` dependa de ella: la opción se ejerce en período voluntario y, una vez ejercida, desplaza el otro régimen. Casos con `decide`: opción por el régimen autonómico → se aplica el art. 131-5 y no el 20.2.a) LISD; opción por el estatal → al contrario.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-035",
+    "titulo": "Art. 150-1: bonificación del 99 % del patrimonio protegido de personas con discapacidad (límite 300.000 €)",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/IP.lean",
+    "citas": [
+      "LIP 32.3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "media",
+    "descripcion": "Bonificación del 99 % de la parte de cuota proporcional a los bienes del patrimonio protegido de la Ley 41/2003, con límite de 300.000 € sobre la base; el resto del patrimonio no se bonifica. Casos con `decide`: patrimonio protegido de 200.000 en un total de 1.000.000 → 99 % de la quinta parte de la cuota; patrimonio protegido de 400.000 → el límite de 300.000 € recorta la bonificación.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-036",
+    "titulo": "Art. 150-2: mínimo exento de 700.000 € y su cita (hoy atribuido al Manual de la AEAT)",
+    "norma": "Decreto Legislativo 1/2005, de 26 de septiembre, texto refundido de tributos cedidos de Aragón (BOA-d-2005-90006)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Aragon/IP.lean",
+    "citas": [
+      "LIP 28.Uno"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOA-d-2005-90006&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto",
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Citar el art. 150-2 en `parametrosIPAragon` y añadir el `decide` que comprueba que la base liquidable de un patrimonio de 700.000 € es 0 y la de 700.001 € es 1 €. El art. 150-2 limita el mínimo a la obligación personal, de modo que el sujeto por obligación real toma el estatal: es el caso que documenta el módulo.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-037",
+    "titulo": "Art. 21.1: tarifa general propia de Asturias (7,65 % a 36,50 %)",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ISD.lean",
+    "citas": [
+      "LISD 21.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-001",
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Transcribir los dieciséis tramos con cuotas 612,00 / 1.292,00 / 2.040,00 / 2.856,00 / 3.740,00 / 4.692,00 / 5.712,00 / 6.800,00 / 7.956,00 / 9.180,00 / 15.640,00 / 23.120,00 / 40.120,00 / 80.920,00 / 205.920,00 y tipos del 7,65 % al 36,50 %. Requiere el campo `escala` de s3a-001. Casos con `decide`: base 300.000 → 55.420,00 € (la estatal da 55.466,81 €); base 800.000 → 205.920,00 € (estatal 199.291,40 €).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-038",
+    "titulo": "Art. 21.2: tarifa reducida para las sucesiones de los Grupos I y II",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ISD.lean",
+    "citas": [
+      "LISD 21.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-037"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Cuatro tramos: 21,25 % hasta 56.000 (11.900,00); 25,50 % hasta 216.000 (52.700,00); 31,25 % hasta 616.000 (177.700,00); 36,50 % en adelante. Es la que más cambia el resultado de todo el informe. Casos con `decide`: base liquidable 200.000 → 48.620,00 € (la estatal da 31.640,85 €); base 616.000 → 177.700,00 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-039",
+    "titulo": "Art. 21.3: tarifa de donaciones para los Grupos I y II",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ISD.lean",
+    "citas": [
+      "LISD 21.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-037"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Cinco tramos: 2 % hasta 150.000 (3.000,00); 15 % hasta 300.000 (25.500,00); 25 % hasta 450.000 (63.000,00); 30 % hasta 600.000 (108.000,00); 36,50 % en adelante, con documento público previo al plazo de autoliquidación y patrimonio del donatario ≤ 402.678,11 € sin la vivienda habitual. Casos con `decide`: donación de 200.000 a un hijo → 10.500,00 € (25.500 − 15 % de 100.000); patrimonio del donatario de 500.000 → tarifa general.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-040",
+    "titulo": "Art. 22: coeficientes propios del Grupo I (1,0000 / 1,0200 / 1,0300 / 1,0400)",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ISD.lean",
+    "citas": [
+      "LISD 22.1",
+      "LISD 22.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-002"
+    ],
+    "prioridad": "media",
+    "descripcion": "Los del art. 22 son incrementos: 0,0000 / 0,0200 / 0,0300 / 0,0400 sobre la unidad para el Grupo I, con los tramos estatales de patrimonio preexistente; en lo demás rige el art. 22 LISD. Requiere el campo `coeficientes` de s3a-002. Casos con `decide`: cuota íntegra 10.000 con patrimonio preexistente 500.000 → 10.200,00 € (el modelo actual da 10.500,00 €); patrimonio de 4.100.000 → 10.400,00 € frente a 11.200,00 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-041",
+    "titulo": "Art. 17 bis: vivienda habitual del causante con escala por valor real (99 % a 95 %)",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción escalonada: 99 % hasta 90.000 €; 98 % de 90.000,01 a 120.000; 97 % de 120.000,01 a 180.000; 96 % de 180.000,01 a 240.000; 95 % por encima de 240.000, con el tope estatal de 122.606,47 €. Casos con `decide`: vivienda de 100.000 → 98.000 €; de 200.000 → 192.000 €; de 130.000 → 126.100 € (97 %).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-042",
+    "titulo": "Arts. 18, 18 bis, 18 ter y 18 quáter: empresa (4 % adicional), agraria (99 % y 95 %), participaciones (95 %) y creación de empresa (95 % y 4 %) «mortis causa»",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Las cuatro reducciones del capítulo III en la redacción vigente desde el 1 de enero de 2025. Ojo: el art. 18 no es un 99 %, es un 4 % adicional sobre el valor que ya goza de la reducción del art. 20.2.c) LISD, y se aplica después de ella. Casos con `decide`: explotación agraria de 300.000 con Grupo I → la reducción del art. 18 bis; empresa de 500.000 con el causante jubilado y un hijo que la venía gestionando → reducción aplicable.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-043",
+    "titulo": "Arts. 19, 19 bis, 19 ter y 19 quáter: las mismas cuatro reducciones «inter vivos» (4 %, 99 % y 95 %)",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-042"
+    ],
+    "prioridad": "media",
+    "descripcion": "Réplica de la tarea anterior para donaciones: el art. 19 lleva el 4 % adicional y el 99 %, y el 19 bis el 99 % y el 95 %, con el requisito del donante de 65 años o incapacidad permanente. Casos con `decide`: donación de empresa de 500.000 con donante de 67 años → reducción aplicable; con donante de 60 años → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-044",
+    "titulo": "Art. 20: donaciones dinerarias de ascendientes a descendientes para primera vivienda protegida (95 %)",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción del 95 % con base máxima de 60.000 € (120.000 € con discapacidad ≥ 65 %), vivienda protegida en Asturias, donatario menor de 35 años o discapacitado y renta ≤ 4,5 veces el IPREM, adquisición en seis meses y permanencia de cinco años. El IPREM es un dato externo anual: entra como parámetro. Casos con `decide`: donación de 50.000 con renta de 30.000 e IPREM de 8.400 → 47.500 €; renta de 40.000 (> 4,5 × 8.400) → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-045",
+    "titulo": "Art. 23: bonificación del 100 % para contribuyentes con discapacidad ≥ 65 % en «mortis causa»",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Bonificación del 100 % de la cuota tras las deducciones estatales y autonómicas, con el límite de patrimonio preexistente de 402.678,11 €. Casos con `decide`: cuota de 5.000 con grado 70 y patrimonio 300.000 → 0 €; patrimonio de 500.000 → bonificación 0 y cuota 5.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-046",
+    "titulo": "Art. 24: equiparaciones (parejas estables y acogimiento) y su extensión a los coeficientes",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/ISD.lean",
+    "citas": [
+      "LISD 20.2.a",
+      "LISD 22.1"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-046"
+    ],
+    "prioridad": "media",
+    "descripcion": "Parejas estables de la Ley del Principado 4/2002 ≡ cónyuges; acogimiento familiar permanente o preadoptivo ≡ adoptados y acogedores ≡ adoptantes, y el apartado 3 extiende las equiparaciones a los coeficientes del art. 22 LISD. Casos con `decide`: pareja estable que hereda de su compañero → Grupo II y coeficiente de cónyuge; sin inscripción → Grupo IV y coeficiente 2,0000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-047",
+    "titulo": "Art. 15: escala propia del Impuesto sobre el Patrimonio (0,22 % a 3,00 %)",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/IP.lean",
+    "citas": [
+      "LIP 30"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Ocho tramos con cuotas 367,68 / 919,19 / 2.790,97 / 9.609,67 / 29.397,26 / 82.075,05 / 214.705,40 y tipos 0,22 % / 0,33 % / 0,56 % / 1,02 % / 1,48 % / 1,97 % / 2,48 % / 3,00 %. Casos con `decide`: base liquidable 300.000 → 806,15 € (la estatal da 732,87 €); base 1.000.000 → 6.172,27 € (estatal 5.490,35 €).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-048",
+    "titulo": "Art. 16: bonificación del 99 % del patrimonio protegido de personas con discapacidad, sin límite",
+    "norma": "Decreto Legislativo 2/2014, de 22 de octubre, texto refundido de tributos cedidos del Principado de Asturias (BOE-A-2015-945)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Asturias/IP.lean",
+    "citas": [
+      "LIP 32.3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-945&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "media",
+    "descripcion": "Bonificación del 99 % de la parte de cuota proporcional, sin el límite de 300.000 € que sí tiene Aragón. Casos con `decide`: patrimonio protegido de 500.000 en un total de 1.000.000 → 99 % de la mitad de la cuota; sin patrimonio protegido → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-049",
+    "titulo": "Art. 33.1: tarifa general «mortis causa» de las Illes Balears (7,65 % a 34,00 %)",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 21.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-001"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Dieciséis tramos con cuotas 612 / 1.292 / 2.040 / 2.856 / 3.740 / 4.692 / 5.712 / 6.800 / 7.956 / 9.180 / 15.640 / 23.120 / 40.120 / 80.920 / 199.920 y tipos del 7,65 % al 34,00 %. Casos con `decide`: base 800.000 → 199.920,00 € (la estatal da 199.291,40 €); base 300.000 → 55.420,00 € (estatal 55.466,81 €).",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-050",
+    "titulo": "Art. 33.2: tarifa de los Grupos I y II (1 % hasta 700.000 € y 20 % en adelante)",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 21.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-049"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Cinco tramos: 1 % hasta 700.000 (7.000); 8 % hasta 1.000.000 (31.000); 11 % hasta 2.000.000 (141.000); 15 % hasta 3.000.000 (291.000); 20 % en adelante. Casos con `decide`: base 500.000 con Grupo II → 5.000,00 € (la estatal daría 110.768,76 €); base 1.500.000 → 86.000,00 € (31.000 + 11 % de 500.000).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-051",
+    "titulo": "Art. 34.1: cuota íntegra corregida — coeficientes propios y tramos 400.000 / 2.000.000 / 4.000.000",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 22.1",
+      "LISD 22.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-002"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Cuatro columnas: I y II 1,0000 / 1,0500 / 1,1000 / 1,2000; Grupo III por consanguinidad 1,2706 / 1,3341 / 1,3977 / 1,5247; Grupo III por afinidad 1,6575 / 1,7000 / 1,7850 / 1,9550; Grupo IV 1,7000 / 1,7850 / 1,8700 / 2,0400. Exige partir el Grupo III de `Parentesco` entre consanguíneos y afines, que el módulo `Resto` ya hace con `ParentescoResto`. Casos con `decide`: cuota íntegra 20.000 con colateral consanguíneo y patrimonio 100.000 → 25.412,00 € (el 1,5882 estatal da 31.764,00 €); con colateral por afinidad → 33.150,00 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-052",
+    "titulo": "Art. 34.2: corrección del error de salto de la cuota íntegra corregida",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 22.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-051"
+    ],
+    "prioridad": "media",
+    "descripcion": "Si la diferencia entre la cuota corregida con el coeficiente del tramo y la del coeficiente inmediato inferior supera la diferencia de patrimonio hasta el máximo del tramo inferior, la cuota se reduce en el exceso. Casos con `decide`: cuota íntegra 1.000 y patrimonio 400.001 → la corrección rebaja la cuota al valor del tramo inferior más un euro de exceso; patrimonio 500.000 → sin corrección.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-053",
+    "titulo": "Art. 21.d): reducción de 1.000 € para el Grupo IV y el hueco del Grupo IV en `Parentesco`",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "Añadir el Grupo IV (colaterales de cuarto grado, grados más distantes y extraños) al tipo `Parentesco` de la capa autonómica y darle la reducción balear de 1.000 €; hoy el módulo no puede expresar el caso. Casos con `decide`: herencia de 50.000 a un primo → reducción 1.000 € y coeficiente 1,7000; a un extraño → idéntico.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-054",
+    "titulo": "Art. 22: reducción por discapacidad",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducción balear por grado de discapacidad, acumulable a la de parentesco, con el grado como dato de la adquisición. Casos con `decide`: base 300.000 con grado 40 → reducción del art. 22 sumada a los 25.000 del art. 21; grado 20 → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-055",
+    "titulo": "Art. 23: reducción por adquisición de la vivienda habitual",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción balear de la vivienda habitual con sus porcentajes y topes, distinta del 95 % estatal. Casos con `decide`: vivienda de 150.000 con Grupo II → reducción del art. 23 y base liquidable resultante frente a la estatal.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-056",
+    "titulo": "Art. 24: reducción por seguros sobre la vida",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducción propia de las cantidades percibidas por seguros de vida, con su porcentaje y límite. Casos con `decide`: seguro de 30.000 con parentesco computable → reducción del art. 24; sin parentesco computable → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-057",
+    "titulo": "Arts. 25, 26 y 27: actividades económicas, participaciones y regla de mantenimiento",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Las tres reducciones *mortis causa* del régimen balear con la proporción de activos afectos y la permanencia. Casos con `decide`: empresa de 600.000 con Grupo II → 99 % de la parte afecta; incumplimiento de la permanencia → autoliquidación complementaria por el importe no ingresado.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-058",
+    "titulo": "Arts. 28, 28 bis y 28 ter: creación de empresas, empresas culturales y empresas deportivas",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Tres reducciones del 100 % o 99 % del dinero heredado destinado a crear empresa, con los requisitos de cada precepto. Casos con `decide`: 100.000 destinados a crear empresa cultural → reducción íntegra; 100.000 no invertidos en el plazo → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-059",
+    "titulo": "Arts. 29, 30, 31, 32 y 32 bis: patrimonio histórico, transmisión consecutiva, agraria y vehículos",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Cinco reducciones con requisitos propios; el art. 31 (transmisión consecutiva en cinco años) es el más usado en la práctica. Casos con `decide`: bien del catálogo cultural de 200.000 → reducción del art. 29; reventa dentro de los cinco años → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-060",
+    "titulo": "Art. 51: tarifa de donaciones (idéntica a la del art. 33.1)",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 21.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-049"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reutilizar la escala de s3a-049 para la modalidad de donaciones, con la prueba de que las dos tablas coinciden tramo a tramo. Casos con `decide`: donación con base liquidable 300.000 → 55.420,00 €; la igualdad entre `escalaDonaciones` y `escalaMortisCausa` demostrada con `decide` sobre las once cuotas.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-061",
+    "titulo": "Art. 54: deducciones del 100 %, 60 % y 35 % de la cuota líquida en adquisiciones «inter vivos»",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Deducción del 100 % para los Grupos I y II, del 60 % para los colaterales de 2.º y 3.er grado por consanguinidad y del 35 % para el resto del Grupo III. Casos con `decide`: donación con cuota líquida de 10.000 a un hijo → 0 €; a un hermano → 4.000 €; a un tío → 6.500 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-062",
+    "titulo": "Art. 50: donaciones dinerarias a hijos para la primera vivienda habitual (100 %)",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción del 100 % con los requisitos y límites del art. 50 e incompatibilidad con la del art. 48. Casos con `decide`: donación de 60.000 que cumple los requisitos → 60.000 € de reducción; aplicada además la del art. 48 → 0 por incompatibilidad.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-063",
+    "titulo": "Arts. 45, 45 bis y 45 ter: donaciones dinerarias para crear empresas (50 %)",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción del 50 % con escritura pública, destino a la creación de empresa y los requisitos de cada apartado. Casos con `decide`: donación de 100.000 destinada a crear empresa → 50.000 €; sin escritura pública → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-064",
+    "titulo": "Arts. 48 y 49: vivienda habitual y patrimonios protegidos en donaciones",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Dos reducciones *inter vivos* con requisitos propios. Casos con `decide`: donación de vivienda de 200.000 → reducción del art. 48; donación a patrimonio protegido de 50.000 → reducción del art. 49.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-065",
+    "titulo": "Art. 60: tratamiento fiscal de las parejas estables",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-053"
+    ],
+    "prioridad": "media",
+    "descripcion": "Equiparación de las parejas estables a los cónyuges en el ISD balear, con la prueba de que la reducción del art. 21.b) y las bonificaciones del art. 36 alcanzan a la pareja estable. Casos con `decide`: pareja estable que hereda 100.000 → base liquidable 75.000 y bonificación del 100 %; pareja sin inscripción → Grupo IV con 1.000 € de reducción.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-066",
+    "titulo": "Art. 9: escala propia del Impuesto sobre el Patrimonio (0,28 % a 3,45 %)",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/IP.lean",
+    "citas": [
+      "LIP 30"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Ocho tramos con cuotas 477,32 / 1.176,23 / 3.528,67 / 11.649,06 / 36.543,30 / 100.639,06 / 258.832,84 y tipos 0,28 % / 0,41 % / 0,69 % / 1,24 % / 1,79 % / 2,35 % / 2,90 % / 3,45 %. Casos con `decide`: base liquidable 1.000.000 → 7.473,49 € (la estatal da 5.490,35 €); base 3.000.000 → 42.947,54 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-067",
+    "titulo": "Art. 9 bis: bonificación del 90 % de los bienes de consumo cultural",
+    "norma": "Decreto Legislativo 1/2014, de 6 de junio, texto refundido de tributos cedidos de las Illes Balears (BOE-A-2014-6925)",
+    "fichero": "LeyEspanola/Territorial/CCAA/IllesBalears/IP.lean",
+    "citas": [
+      "LIP 32.3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-6925&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Bonificación del 90 % de la parte proporcional de cuota de los bienes de consumo cultural de la Ley 3/2015. Casos con `decide`: 100.000 € de bienes de consumo cultural en un patrimonio de 1.000.000 → 90 % de la décima parte de la cuota; sin bienes de esa clase → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-068",
+    "titulo": "Art. 20 bis: reducción por discapacidad de 72.000 € y 400.000 €",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción de 72.000 € con grado del 33 al 64 % y de 400.000 € con grado ≥ 65 %, **compatible** con la de parentesco del art. 20. Casos con `decide`: base 300.000 con grado 40 → 40.400 € del art. 20 más 72.000 del 20 bis; grado 70 → 400.000 y base liquidable 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-069",
+    "titulo": "Art. 20 ter: reducción por edad de 125.000 € para causahabientes de 75 años o más",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción de 125.000 € por edad del adquirente, acumulable a las demás. Casos con `decide`: adquirente de 75 años con base 200.000 → 125.000 € de reducción; de 74 años → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-070",
+    "titulo": "Art. 21: reducción del 100 % de los seguros de vida con límite de 23.150 €",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción del 100 % de las cantidades percibidas por seguros de vida con límite de 23.150 € cuando el beneficiario es cónyuge, ascendiente, descendiente, adoptante o adoptado. Casos con `decide`: seguro de 20.000 → 20.000 €; de 30.000 → 23.150 €; beneficiario sin parentesco computable → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-071",
+    "titulo": "Arts. 22 y 22 bis: empresa, negocio profesional y participaciones «mortis causa»",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Las dos reducciones canarias con sus porcentajes y requisitos de participación y dirección. Casos con `decide`: empresa de 500.000 → reducción del art. 22; participación del 4 % sin grupo familiar → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-072",
+    "titulo": "Art. 22 ter: vivienda habitual del causante al 99 %",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción del 99 % para cónyuge y descendientes, con el tope estatal de 122.606,47 €. Casos con `decide`: vivienda de 150.000 → 148.500 €; de 200.000 → 122.606,47 € por el tope; adjudicada a un hermano → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-073",
+    "titulo": "Arts. 23 y 23 bis: patrimonio histórico, cultural y natural",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Dos reducciones con requisitos propios de catalogación y permanencia. Casos con `decide`: bien del patrimonio histórico de 100.000 → reducción del art. 23; sin catalogación → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-074",
+    "titulo": "Art. 24: reducción por sobreimposición decenal",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 67"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducción que evita la doble imposición cuando los mismos bienes vuelven a tributar en diez años; la cuantía es la menor de las cuotas. Casos con `decide`: bien que tributó 10.000 € hace seis años y vuelve a tributar 12.000 → reducción 10.000; hace once años → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-075",
+    "titulo": "Art. 24 bis: disposiciones comunes a las reducciones del capítulo",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 20.1"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reglas de cómputo, límites e incompatibilidades que el art. 24 bis impone al conjunto de las reducciones canarias; sin ellas las tareas anteriores pueden sumar reducciones incompatibles. Casos con `decide`: dos reducciones declaradas incompatibles → solo la mayor; reducción que supera la base → se trunca.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-076",
+    "titulo": "Arts. 26 ter y 26 quáter: donaciones de metálico para vivienda habitual y para empresa",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Dos reducciones propias de las donaciones en metálico con destino tasado y sus topes. Casos con `decide`: donación de 40.000 para vivienda con los requisitos → reducción del art. 26 ter; destino distinto → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-077",
+    "titulo": "Art. 26 sexies: bonificación del 99,9 % en donaciones a los Grupos I y II",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Bonificación del 99,9 % con documento público (salvo seguros que tributen como donación) y la regla que la excluye si el mismo donatario ya la aplicó en los tres años anteriores, salvo que medie adquisición «mortis causa». Casos con `decide`: donación de 50.000 a un hijo en escritura pública → 99,9 % de la cuota; segunda donación dos años después → 0 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-078",
+    "titulo": "Art. 27: plazos de autoliquidación (6 meses «mortis causa» y 1 mes en los demás supuestos)",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/ISD.lean",
+    "citas": [
+      "LISD 67"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomico"
+    ],
+    "prioridad": "media",
+    "descripcion": "Modelar los dos plazos contados desde el fallecimiento o desde el devengo, con la variante del art. 27.a) para la declaración de fallecimiento (desde que adquiere firmeza). Casos con `decide`: fallecimiento el 5 de enero → 5 de julio; donación del 5 de enero → 5 de febrero.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-079",
+    "titulo": "Art. 29 bis: exención de los bienes del patrimonio protegido de personas con discapacidad",
+    "norma": "Decreto Legislativo 1/2009, de 21 de abril, texto refundido de tributos cedidos de Canarias (BOC-j-2009-90008)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Canarias/IP.lean",
+    "citas": [
+      "LIP 4.Ocho"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOC-j-2009-90008&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "media",
+    "descripcion": "Canarias **exime** los bienes del patrimonio protegido en la base imponible, no bonifica la cuota: hay que modelarlo como reducción de la base imponible y no con `RegimenBonificacionIP`. Casos con `decide`: patrimonio de 1.000.000 con 200.000 de patrimonio protegido → base imponible 800.000 y base liquidable 100.000; sin patrimonio protegido → 300.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-080",
+    "titulo": "Art. 5.A).2: mejora de la reducción por seguros de vida (100 %, límite 50.000 €)",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción del 100 % de las cantidades de seguros de vida con límite de 50.000 €, independiente de la de parentesco. Casos con `decide`: seguro de 30.000 → 30.000 €; de 70.000 → 50.000 €; sin parentesco computable → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-081",
+    "titulo": "Art. 5.A).3: mejora de 50.000 € por discapacidad, acumulable a la de parentesco",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción de 50.000 € «además de las que pudieran corresponder en función del grado de parentesco». Casos con `decide`: hijo con grado 40 y base 100.000 → 50.000 del art. 5.A).1.b) más 50.000 del 5.A).3 → base liquidable 0; sin discapacidad → 50.000.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-082",
+    "titulo": "Art. 5.A).5: vivienda habitual al 95 % con límite de 125.000 € y el requisito de convivencia del colateral",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción del 95 % con límite de 125.000 € por sujeto pasivo y permanencia de cinco años; el párrafo final exige al colateral ser mayor de 65 años **y haber convivido** dos años con el causante, requisito que hoy el modelo no lleva. Casos con `decide`: vivienda de 100.000 → 95.000 €; de 200.000 → 125.000 €; hermano de 70 años no conviviente → 0 en la reducción del art. 5.A).1 y en esta.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-083",
+    "titulo": "Art. 5.A).4: empresa, negocio o participaciones «mortis causa»",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción autonómica con los requisitos del art. 5.A).4 y el mantenimiento del apartado 8. Casos con `decide`: empresa de 400.000 con Grupo II → reducción aplicable; venta antes de cinco años → autoliquidación complementaria.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-084",
+    "titulo": "Arts. 5.A).6, 5.A).7 y 5.A).8: patrimonio histórico, reversión de patrimonios protegidos y mantenimiento",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Tres preceptos con reglas de reducción y de caducidad del beneficio. Casos con `decide`: bien del patrimonio histórico de 150.000 → reducción del 5.A).6; reversión de 20.000 desde un patrimonio protegido → 100 % de reducción.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-085",
+    "titulo": "Art. 5.B).1 a .3: reducciones «inter vivos» (empresa, patrimonio histórico, patrimonios protegidos)",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Las tres reducciones de las donaciones, incluida la mejora por empresa o participaciones con donante de 65 años o incapacitado y permanencia de cinco años con derecho a la exención del IP. Casos con `decide`: donación de empresa de 300.000 con donante de 66 años → reducción aplicable; con donante de 60 años → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-086",
+    "titulo": "Art. 7: coeficientes del patrimonio preexistente con tramos propios (403.000 / 2.007.000 / 4.020.000) y error de salto",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean",
+    "citas": [
+      "LISD 22.1",
+      "LISD 22.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-002"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Mismos coeficientes que el Estado pero con umbrales redondeados y con la corrección del error de salto del párrafo final. Requiere el campo `coeficientes` con tramos propios o un `tramoPatrimonio` autonómico. Casos con `decide`: cuota 10.000 con patrimonio 402.678,12 y Grupo III → 15.882,00 € (el modelo da 16.676,00 €); cuota 1.000 con patrimonio 403.001 → corrección del salto.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-087",
+    "titulo": "Art. 8.3: bonificación del 100 % en las donaciones entre los Grupos I y II",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Tercera bonificación del art. 8, que el módulo no modela porque no cubre donaciones. Casos con `decide`: donación de 100.000 a un hijo → cuota 0; a un hermano → sin bonificación (solo la del 50 % *mortis causa*, que no alcanza al *inter vivos*).",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-088",
+    "titulo": "Arts. 5.A).1 *in fine* y 8.2: asimilación a descendientes del Grupo II de tutores, curadores y guardadores",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Regla de equiparación que opera a la vez en la reducción y en la bonificación; el tutor de una persona con discapacidad hereda como descendiente del Grupo II. Casos con `decide`: tutor judicialmente declarado que hereda 100.000 → 50.000 de reducción y 100 % de bonificación; sin declaración judicial ni convivencia de dos años → Grupo III.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-089",
+    "titulo": "Art. 4: escala propia del Impuesto sobre el Patrimonio (0,24 % a 3,03 %)",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/IP.lean",
+    "citas": [
+      "LIP 30"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto",
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Ocho tramos con cuotas 401,11 / 1.002,75 / 3.041,66 / 10.328,31 / 31.319,20 / 86.403,58 / 222.242,73 y tipos 0,24 % / 0,36 % / 0,61 % / 1,09 % / 1,57 % / 2,06 % / 2,54 % / 3,03 %. Hay que añadir el campo de escala a `ParametrosIPResto`, que hoy no lo tiene. Casos con `decide`: base liquidable 1.000.000 → 6.655,01 € (la estatal da 5.490,35 €); base 300.000 → 879,44 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-090",
+    "titulo": "Arts. 3, 4 bis y DA tercera: mínimo de 700.000 €, bonificación del 100 % y su sustitución por la nivelación",
+    "norma": "Decreto Legislativo 62/2008, de 19 de junio, texto refundido de la Ley de Medidas Fiscales de Cantabria (BOCT-c-2008-90028)",
+    "fichero": "LeyEspanola/Territorial/CCAA/Cantabria/IP.lean",
+    "citas": [
+      "LIP 28.Uno",
+      "ITSGF 3.Quince"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCT-c-2008-90028&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-088"
+    ],
+    "prioridad": "media",
+    "descripcion": "Separar las dos ramas que el módulo hoy funde en `.nivelacionConITSGF`: con patrimonio neto, descontado el mínimo, ≤ 3.000.000 € rige la bonificación del 100 % del art. 4 bis; por encima, la DA tercera impone la diferencia de cuotas. Casos con `decide`: patrimonio de 3.000.000 → cuota satisfecha 0 por el art. 4 bis; de 4.000.000 → cuota satisfecha igual a la del ITSGF.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-091",
+    "titulo": "Art. 15: reducción por discapacidad de 125.000 € y 225.000 €, adicional a la de parentesco",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción de 125.000 € (33-64 %) y 225.000 € (≥ 65 %), que el art. 15.2 declara adicional a la de parentesco y el 15.3 califica de mejora estatal. Casos con `decide`: base 200.000 con grado 40 → 125.000 € de reducción y base liquidable 75.000; grado 70 → 225.000 € y base liquidable 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-092",
+    "titulo": "Art. 17.2: bonificación del 95 % para contribuyentes con discapacidad ≥ 65 %, compatible y posterior a la del art. 17.1",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Segunda bonificación que se aplica después de la escalonada del 17.1 y también a las aportaciones al patrimonio protegido. Casos con `decide`: cuota de 10.000 con grado 70 y base 200.000 → 17.1 bonifica el 95 % (500 €) y el 17.2 el 95 % de esos 500 € → 25 €; sin discapacidad → 500 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-093",
+    "titulo": "Art. 17 bis: bonificaciones escalonadas en adquisiciones «inter vivos» (95 %, 90 % y 85 %)",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Escalones en intervalos semiabiertos: 95 % si la base liquidable < 120.000 €; 90 % desde 120.000 y < 240.000; 85 % desde 240.000. Es el mismo diseño de `bonificacionPorTramo` del módulo `Resto`. Casos con `decide`: base 119.999 → 95 %; base 120.000 → 90 %; base 240.000 → 85 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-094",
+    "titulo": "Art. 14: reducción propia del 4 % adicional en empresa, negocio o participaciones «mortis causa»",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "El 4 % se aplica sobre el valor neto de la adquisición a la que ya se aplica la reducción estatal del art. 20.2.c), de modo que se acumula. Casos con `decide`: valor neto 500.000 → 20.000 € de reducción autonómica además del 95 % estatal; sin la reducción estatal aplicable → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-095",
+    "titulo": "Art. 16: reducción propia del 4 % adicional en empresa, negocio o participaciones «inter vivos»",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Réplica de la tarea anterior para donaciones, referida al art. 20.6 LISD. Casos con `decide`: valor neto 300.000 → 12.000 € de reducción autonómica; sin la reducción estatal del 20.6 → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-096",
+    "titulo": "Art. 16 bis: reducción por cesión de bienes del Catálogo del Patrimonio Cultural de Castilla-La Mancha",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducción por cesión de uso cultural a la Junta y Corporaciones Locales, con los requisitos de catalogación y duración de la cesión. Casos con `decide`: bien de 100.000 cedido por veinte años → reducción del art. 16 bis; cesión no formalizada → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-097",
+    "titulo": "Art. 18: parejas de hecho y asimilaciones aplicables a las bonificaciones de los arts. 17 y 17 bis",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Parejas de hecho con dos años de convivencia e inscripción ≡ cónyuges, más las asimilaciones por acogimiento y tutela. Casos con `decide`: pareja de hecho inscrita con dos años que dona 100.000 → Grupo II y bonificación del 17 bis; convivencia de un año → Grupo IV y sin bonificación.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-098",
+    "titulo": "Corrección del docstring de `bonificacionPorTramo`: el escalón es el primero cuyo límite superior **no** supera la base",
+    "norma": "Ley 8/2013, de 21 de noviembre, de Medidas Tributarias de Castilla-La Mancha (BOE-A-2014-1368)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaLaMancha/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-1368&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "baja",
+    "descripcion": "El docstring de `bonificacionPorTramo` (ISDyIPAutonomicoResto.lean:471) dice «el primer escalón cuyo límite superior no alcanza la base liquidable» y el código hace lo contrario, que es lo correcto. Reenunciar y añadir el `example` de la frontera. Casos: base 174.999 → 100 %; base 175.000 → 95 %; base 299.999 → 85 %; base 300.000 → 80 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-099",
+    "titulo": "Art. 12: reducción por discapacidad de 125.000 € y 225.000 €, con el carácter de mejora del art. 21",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción adicional a la de parentesco pero **computada dentro del tope de 400.000 €** del art. 13.1.c), porque ese precepto la resta. Casos con `decide`: base 300.000 con grado 40 → reducción total 400.000 truncada a la base (base liquidable 0); grado 70 → ídem.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-100",
+    "titulo": "Art. 13.1.c): cómputo completo de la reducción variable (resta también los arts. 12, 14, 15, 16 y 17)",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 20.1"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "s3a-100",
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "alta",
+    "descripcion": "La reducción variable es 400.000 € menos la suma de (i) reducciones estatales, (ii) letras a) y b) del art. 13.1 y (iii) las reducciones de los arts. 12, 14, 15, 16 y 17; el modelo solo resta (i). Añadir las demás al cómputo y la regla del art. 13.2 para la diferencia ≤ 0. Casos con `decide`: hijo de 30 años con grado 40 y base 600.000 → reducción total 400.000 y base liquidable 200.000; el modelo actual da 525.000 y base liquidable 75.000.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-101",
+    "titulo": "Art. 14: reducción por bienes muebles integrantes del patrimonio cultural",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducción con requisitos de catalogación y permanencia. Casos con `decide`: bien mueble catalogado de 60.000 → reducción del art. 14; bien no catalogado → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-102",
+    "titulo": "Art. 15: reducción por indemnizaciones y por adquisiciones de víctimas del terrorismo y de violencia de género",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 20.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Reducción del 100 % para indemnizaciones y para las adquisiciones de las víctimas. Casos con `decide`: indemnización de 200.000 → reducción íntegra; adquisición ajena a la condición de víctima → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-103",
+    "titulo": "Art. 16: reducción en la adquisición de explotaciones agrarias",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción propia con los requisitos de explotación agraria prioritaria y permanencia. Casos con `decide`: explotación de 400.000 con los requisitos → reducción del art. 16; sin la calificación de prioritaria → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-104",
+    "titulo": "Art. 17: reducción en la adquisición de empresas individuales, negocios profesionales y participaciones",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 20.2.c"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción propia con porcentajes y requisitos de participación y mantenimiento. Casos con `decide`: empresa de 500.000 con Grupo II → reducción del art. 17; entidad patrimonial → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-105",
+    "titulo": "Art. 19: donaciones de dinero de ascendientes para la primera vivienda habitual (99 %)",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Reducción del 99 % con donatario menor de 36 años o con discapacidad ≥ 65 %, vivienda en Castilla y León, adquisición en el plazo y permanencia. Casos con `decide`: donación de 100.000 a un hijo de 30 años → 99.000 €; a un hijo de 40 años sin discapacidad → 0.",
+    "tamano": "M"
+  },
+  {
+    "id": "s3a-106",
+    "titulo": "Art. 20: donaciones para constituir o ampliar empresa o negocio profesional",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "media",
+    "descripcion": "Reducción propia con destino a la constitución o ampliación y requisitos de formalización. Casos con `decide`: donación de 200.000 destinada a ampliar negocio → reducción del art. 20; destino no acreditado → 0.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-107",
+    "titulo": "Art. 20 bis: bonificación del 99 % en donaciones a cónyuge, descendientes, ascendientes y adoptados",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 23.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Bonificación del 99 % con documento público y justificación del origen de los fondos cuando la donación es en metálico o de bienes del art. 12 LIP. Casos con `decide`: donación de 100.000 a un hijo en escritura pública → 99 % de la cuota; donación en metálico sin manifestar el origen → 0 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-108",
+    "titulo": "Arts. 18 y 18 bis: donaciones a patrimonios protegidos de personas con discapacidad y a víctimas del terrorismo",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 20.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Dos reducciones propias de las donaciones. Casos con `decide`: aportación de 40.000 a un patrimonio protegido → reducción del art. 18; donación a una víctima del terrorismo → reducción del art. 18 bis.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-109",
+    "titulo": "Art. 22: parejas de hecho y asimilaciones en la aplicación de reducciones y bonificaciones",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 20.2.a"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Territorial.ISDyIPAutonomicoResto"
+    ],
+    "prioridad": "media",
+    "descripcion": "Uniones de hecho con dos años de convivencia e inscripción ≡ cónyuges, más las asimilaciones por acogimiento. Casos con `decide`: pareja de hecho inscrita que hereda 100.000 → reducción de cónyuge y bonificación del 99 %; unión sin inscribir → Grupo IV sin bonificación.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-110",
+    "titulo": "Art. 23: cuota tributaria y su relación con los coeficientes estatales",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/ISD.lean",
+    "citas": [
+      "LISD 22.1"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.ISD.SucesionesYDonaciones"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Precisar si el art. 23 introduce alguna especialidad en la aplicación de los coeficientes del art. 22 LISD en Castilla y León; si no la introduce, dejarlo documentado con el `decide` que lo comprueba. Casos con `decide`: cuota íntegra 10.000 con Grupo II y patrimonio 0 → 10.000,00 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s3a-111",
+    "titulo": "Art. 11: exención de los bienes del patrimonio protegido de contribuyentes con discapacidad",
+    "norma": "Decreto Legislativo 1/2013, de 12 de septiembre, texto refundido de tributos cedidos de Castilla y León (BOCL-h-2013-90254)",
+    "fichero": "LeyEspanola/Territorial/CCAA/CastillaYLeon/IP.lean",
+    "citas": [
+      "LIP 4.Ocho"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOCL-h-2013-90254&p=20251231&tn=1",
+    "depende_de": [
+      "LeyEspanola.Patrimonio.ImpuestoPatrimonio"
+    ],
+    "prioridad": "media",
+    "descripcion": "Exención en la base imponible, no bonificación de la cuota; modelarla como reducción de la base. Casos con `decide`: patrimonio de 900.000 con 150.000 de patrimonio protegido → base imponible 750.000 y base liquidable 50.000; sin patrimonio protegido → 200.000.",
+    "tamano": "S"
+  }
+]

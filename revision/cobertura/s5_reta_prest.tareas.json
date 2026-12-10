@@ -1,0 +1,634 @@
+[
+ {
+  "id": "s5-prest-001",
+  "titulo": "Parámetros de protección del autónomo de 2025: complemento de los parámetros de cotización (IPREM con pagas, SMI sin pagas, edad de jubilación)",
+  "norma": "TRLGSS arts. 320.1, 322, 331.1.a).4.º-5.º, 338.1, 339.3-4, 344.3 y DT 7.ª; DA 90.ª Ley 31/2022; RD 87/2025 art. 1",
+  "fichero": "LeyEspanola/Autonomos/ParametrosProteccion.lean",
+  "citas": [
+   "TRLGSS 339.3",
+   "TRLGSS 339.4",
+   "TRLGSS 331.1.a).4.º",
+   "TRLGSS DT7",
+   "RD87/2025 1",
+   "ORDEN-PJC-178/2025 37.5"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-3780&tn=1",
+  "depende_de": [],
+  "prioridad": "alta",
+  "descripcion": "Nuevo módulo que **importa** `LeyEspanola/Autonomos/ParametrosCotizacion.lean` (tarea `s5-cot-001`, unidad `s5.parcial-cot`) y no repite sus constantes: IPREM mensual, SMI mensual, bases mínima y máxima del RETA y tipos ya viven allí. Aquí solo lo que la cotización no necesita: `structure ParametrosProteccion` con `ipremDiario`, `ipremAnual`, `ipremAnualCatorcePagas`, `smiDiario`, `smiAnual`, `smiAnualDocePagas` (14.208 € en 2025, el SMI sin pagas extras que exige el art. 339.4), `carenciaJubilacionAnios`, `diasCarenciaIT` y `tipoCeseActividad` (importado, no redefinido). `def parametros2025 : ParametrosProteccion := { ... }` con 20 / 7.200 / 8.400 / 39,47 / 16.576 / 14.208 / 15 / 180. `def ipremMensualMasSexta (p) := p.ipremMensual * 7 / 6` con `example : ipremMensualMasSexta parametros2025 = 70000`. `structure AniosMeses` con instancia `Decidable` y `def edadOrdinariaJubilacion (anio : Nat) (cotizado : AniosMeses) : AniosMeses` cargada con las quince filas de la DT 7.ª, con `example` de 2024, 2025 (65 años con 38 años y 3 meses; en otro caso 66 años y 8 meses), 2026 y 2027. Teorema con contenido: la edad de 2025 no es la del art. 205.1.a) consolidado. Docstring con «Interpretación» y «Caso»/«Fuente» sobre el IPREM de la prórroga presupuestaria.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-002",
+  "titulo": "Arts. 327 y 330: objeto del cese de actividad, modalidades y los seis requisitos de acceso",
+  "norma": "TRLGSS arts. 327 y 330",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadSituacion.lean",
+  "citas": [
+   "TRLGSS 327.1",
+   "TRLGSS 327.2",
+   "TRLGSS 327.3",
+   "TRLGSS 330.1",
+   "TRLGSS 330.2"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a327",
+  "depende_de": [
+   "s5-prest-001"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`inductive ModalidadCese | definitivo | temporalTotal | temporalParcial` con `Decidable`, y `structure SolicitudCese` (alta, carencia, situacionLegal, acuerdoActividad, edadOrdinariaCumplida, carenciaJubilacion, alCorriente, tieneTrabajadores, garantiasLaborales). `def requisitosCese : SolicitudCese → Bool` que acumule 330.1.a) a f). `def invitacionAlPago (diasTranscurridos : Nat) : Bool := diasTranscurridos ≤ 30` con `example` de 30 y 31 días y el teorema de que regularizar en plazo produce plenos efectos. Formalizar 330.1.f) (en los epígrafes 4.º y 5.º no se puede ejercer otra actividad) como campo aparte, porque solo afecta al cese parcial. Casos con `decide`: autónomo con carencia de 11 meses no accede; con 12 meses en los 24 anteriores sí; sin acuerdo de actividad no accede. Docstring con las citas y la nota de que la lista de modalidades del 327.3 es la que gobierna el 339.2.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-003",
+  "titulo": "Art. 331.1.a).1.º a 3.º: pérdidas superiores al 10 %, ejecuciones del 30 % y concurso",
+  "norma": "TRLGSS art. 331.1.a)",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadSituacion.lean",
+  "citas": [
+   "TRLGSS 331.1.a)",
+   "TRLGSS 331.1.a).1.º",
+   "TRLGSS 331.1.a).2.º",
+   "TRLGSS 331.1.a).3.º"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a331",
+  "depende_de": [
+   "s5-prest-002"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`def hayPerdidas (ingresos perdidas : Centimos) (anioCompleto primerAnio : Bool) : Bool := anioCompleto && !primerAnio && perdidas * 100 > ingresos * 10` con `example` de 10.000 € de ingresos y 1.001 € de pérdidas (sí) frente a 1.000 € (no), y el caso del primer año (no aunque las pérdidas sean del 90 %). `def hayEjecuciones (ingresosEjercicioAnterior ejecutado : Centimos) : Bool := ejecutado * 100 ≥ ingresosEjercicioAnterior * 30`. `inductive CausaConcurso | si | no` con la nota de que el 331.1.a).3.º cita la Ley 22/2003, derogada por el RDLeg 1/2020: modelar el concepto, no la cita. Añadir `def exigeCierre : ModalidadCese → Bool` con la regla del párrafo 2.º del 331.1.a) y su excepción para 4.º y 5.º. Teorema con contenido: unas pérdidas del 10 % exactas no dan derecho (el texto dice «superiores»), y el primer año nunca da derecho.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-004",
+  "titulo": "Art. 331.1.a).4.º: cese parcial con asalariados (60 % de jornada o plantilla, caída del 75 % y rendimientos bajo el SMI)",
+  "norma": "TRLGSS art. 331.1.a).4.º",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadSituacion.lean",
+  "citas": [
+   "TRLGSS 331.1.a).4.º",
+   "TRLGSS 327.3",
+   "TRLGSS 330.1.f)"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a331",
+  "depende_de": [
+   "s5-prest-003",
+   "s5-prest-001"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`structure CeseParcialConPlantilla` con `jornadaReducida`, `plantillaSuspendida`, `plantillaTotal`, `ingresosDosTrimestres`, `ingresosMismosTrimestresAnioAnterior`, `rendimientosNetosMensuales`, `baseCotizacion`. `def cumpleCeseParcialConPlantilla (p : ParametrosProteccion) (c : ...) : Bool` con los tres umbrales acumulativos: 60 % de jornada (o 60 % de la plantilla suspendida), reducción del 75 % de ingresos y rendimientos mensuales por debajo del SMI o de la base si es inferior. Casos con `decide`: 75 % exacto de caída sí cumple; 74 % no; reducción del 60 % de jornada con caída del 70 % no cumple; sin trabajadores no es este epígrafe. Teorema: el epígrafe 4.º nunca exige el cierre del establecimiento. Dejar claro en el docstring que la lectura «solo hace falta la caída del 75 %» es errónea.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-005",
+  "titulo": "Art. 331.1.a).5.º: cese parcial sin asalariados (deudas superiores al 150 % y caída del 75 %)",
+  "norma": "TRLGSS art. 331.1.a).5.º",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadSituacion.lean",
+  "citas": [
+   "TRLGSS 331.1.a).5.º"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a331",
+  "depende_de": [
+   "s5-prest-003",
+   "s5-prest-001"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`structure CeseParcialSinPlantilla` con `deudasExigibles`, `deudasConSeguridadSocial`, `deudasConAgenciaTributaria`, `ingresosDosTrimestres`, `ingresosMismosTrimestresAnioAnterior`, `rendimientosNetosMensuales`, `baseCotizacion`, `tieneAsalariados`. `def deudaComputable := deudasExigibles - deudasConSeguridadSocial - deudasConAgenciaTributaria` (sin negativos, con `restarSinNegativo`) y `def cumpleCeseParcialSinPlantilla (p) (c) : Bool`. Casos con `decide`: deudas de 160.000 € con 100.000 € de ingresos y 20.000 € con la AEAT computan 140.000 € y no superan el 150 %; deudas de 160.000 € sin deudas públicas sí lo superan con caída del 75 %. Teorema: la exclusión de deudas públicas nunca aumenta el derecho. El texto repite dos veces la referencia al SMI: modelarla una sola vez y decirlo en el docstring.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-006",
+  "titulo": "Art. 331.1.b): fuerza mayor total y parcial, con la definición del RD 1541/2011 y la declaración de emergencia",
+  "norma": "TRLGSS art. 331.1.b); RD 1541/2011 art. 3.d)",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadSituacion.lean",
+  "citas": [
+   "TRLGSS 331.1.b)",
+   "RD1541/2011 3.d)"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a331",
+  "depende_de": [
+   "s5-prest-002"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`structure FuerzaMayor` con `superiorAControl`, `ajena`, `extraordinaria`, `imprevisibleOinevitable` y `def esFuerzaMayor (f : FuerzaMayor) : Bool` como conjunción de las cuatro notas del RD 1541/2011 art. 3.d). `structure FuerzaMayorParcial` con `afectaSectorOcentro`, `declaracionEmergencia`, `caidaIngresos`, `ingresosMismoPeriodoAnioAnterior`, `ingresosMensuales`, `baseCotizacion` y `def cumpleFuerzaMayorParcial (p) (f) : Bool` (75 % de caída + ingresos bajo SMI o base). Casos con `decide`: sin declaración de emergencia no hay fuerza mayor parcial aunque la caída sea del 90 %; con declaración y caída del 75 % sí. Teorema: la fuerza mayor parcial es la única causa que no exige baja en el régimen. Contrastar con el art. 47.5 ET en el docstring («no es la misma»).",
+  "tamano": "S"
+ },
+ {
+  "id": "s5-prest-007",
+  "titulo": "Art. 331.1.c) a e) y 331.2: licencia, violencia de género o sexual, divorcio y exclusiones con reintegro",
+  "norma": "TRLGSS art. 331.1.c), d), e) y 331.2; RD 1541/2011 art. 3.e)",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadSituacion.lean",
+  "citas": [
+   "TRLGSS 331.1.c)",
+   "TRLGSS 331.1.d)",
+   "TRLGSS 331.1.e)",
+   "TRLGSS 331.2"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a331",
+  "depende_de": [
+   "s5-prest-002"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`def cesePorLicencia (esRequisito : Bool) (motivadaPorInfraccionPenal : Bool) : Bool := esRequisito && !motivadaPorInfraccionPenal`. `inductive CeseViolencia | genero | sexual | ninguna` con `Decidable`. `def cesePorDivorcio (ayudaFamiliar : Bool) (mesesDesdeResolucion : Nat) : Bool := ayudaFamiliar && mesesDesdeResolucion ≤ 6` (plazo del RD 1541/2011 art. 3.e). `def excluidoDelCese (voluntario : Bool) (esTRADE : Bool) (mesesDesdeFinPrestacion : Nat) (recontrata : Bool) : Bool` para el 331.2, con el efecto de reintegro como `def importeAReintegrar`. Casos con `decide`: licencia por sanción penal no da derecho; divorcio a los 7 meses no da derecho; TRADE recontratado a los 11 meses reintegra. Teorema: la violencia de género o sexual es la única causa del 331.1 en la que el art. 329.1.b) elimina la obligación de cotizar.",
+  "tamano": "S"
+ },
+ {
+  "id": "s5-prest-008",
+  "titulo": "Art. 332: acreditación de la situación legal y regla de que en los epígrafes 4.º y 5.º no procede la baja",
+  "norma": "TRLGSS art. 332",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadSituacion.lean",
+  "citas": [
+   "TRLGSS 332.1",
+   "TRLGSS 332.1.1.a)",
+   "TRLGSS 332.1.1.b)",
+   "TRLGSS 332.1.1.c)"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a332",
+  "depende_de": [
+   "s5-prest-004",
+   "s5-prest-005"
+  ],
+  "prioridad": "media",
+  "descripcion": "`inductive DocumentoAcreditativo` con un constructor por causa del art. 331 (cierre, baja censal, baja en el régimen, comunicación a la autoridad laboral, documentos contables, declaración de la solicitante, acta de conciliación, resolución judicial, certificado del Registro Mercantil). `def documentosExigidos : MotivoCese → List DocumentoAcreditativo`. Dos reglas decidibles: `def procedeBaja (m : MotivoCese) : Bool` (`false` en los epígrafes 4.º y 5.º) y `def admiteDatosEstimados (m : MotivoCese) : Bool` (solo ETOP). Registrar en «No formalizado» la parte documental que no tiene consecuencia comprobable, con su motivo. Casos con `decide`: el cese parcial del 4.º no exige baja censal; el ETOP del 1.º sí.",
+  "tamano": "S"
+ },
+ {
+  "id": "s5-prest-009",
+  "titulo": "Art. 333: el TRADE, sus cinco causas de cese y la extensión a quien cumple el art. 11 LETA",
+  "norma": "TRLGSS art. 333; LETA art. 11",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadSolicitud.lean",
+  "citas": [
+   "TRLGSS 333.1",
+   "TRLGSS 333.2",
+   "TRLGSS 333.3",
+   "LETA 11"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a333",
+  "depende_de": [
+   "s5-prest-007"
+  ],
+  "prioridad": "media",
+  "descripcion": "`inductive CausaCeseTRADE | finDeDuracion | incumplimientoGrave | rescisionJustificada | rescisionInjustificada | muerteIncapacidadOJubilacionDelCliente` con `Decidable`, y `def esCeseTRADE (c) : Bool`. `def aplicableATRADESinReconocimiento (cumpleArt11LETA : Bool) : Bool` para el apartado 2. Plazos del apartado 3: `def plazoComunicacionCliente := 10` con `example` y `def comunicacionEnPlazo (dias : Nat) : Bool`. Regla del 337.3/331.2.b): tras el cese no puede tener actividad con otros clientes desde el inicio del cobro, y el reingreso con el mismo cliente en el año obliga a reintegrar. Casos con `decide`: cliente que muere y ello impide continuar sí es causa; rescisión por causa injustificada imputable al cliente sí; TRADE que sigue facturando a otro cliente el mes del hecho causante no cobra. Enlazar con `LeyEspanola/Autonomos/TRADE.lean` mediante nota «ENLACE» si ese módulo aún no existe.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-010",
+  "titulo": "Arts. 334 a 336: socios de sociedades de capital, socios de cooperativas y actividad profesional conjunta",
+  "norma": "TRLGSS arts. 334, 335 y 336",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadSolicitud.lean",
+  "citas": [
+   "TRLGSS 334.1",
+   "TRLGSS 334.2",
+   "TRLGSS 335.1",
+   "TRLGSS 335.3",
+   "TRLGSS 336"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a334",
+  "depende_de": [
+   "s5-prest-009"
+  ],
+  "prioridad": "media",
+  "descripcion": "Tres colectivos con reglas propias. Socios de capital: `def ceseDeSocioDeCapital (ceseInvoluntario : Bool) (perdidas : Bool) (patrimonioNeto capitalSocial : Centimos) : Bool := ceseInvoluntario && (perdidas || patrimonioNeto * 3 < capitalSocial * 2)` con casos de 2/3 exactos y de un céntimo por debajo. Cooperativas: `inductive CausaCeseCooperativa` con las cinco del 335.1.a) más el aspirante en período de prueba, y `def reingresoEnElAnio (meses : Nat) : Bool`. Actividad conjunta: `def ceseDeProfesionalConjunto` con las cinco causas del 336 y la excepción del cierre cuando el establecimiento está a cargo exclusivamente del profesional. Teorema: en los tres casos, el reingreso en el año obliga a reintegrar (arts. 335.3, 336.a) y 348). Anotar que el encargo situaba estos colectivos en el art. 331.1.d) y e), donde no están.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-011",
+  "titulo": "Art. 337: nacimiento del derecho por causa, plazo de solicitud, descuento por retraso y cuota del órgano gestor",
+  "norma": "TRLGSS art. 337",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadSolicitud.lean",
+  "citas": [
+   "TRLGSS 337.2",
+   "TRLGSS 337.3",
+   "TRLGSS 337.4",
+   "TRLGSS 337.5",
+   "TRLGSS 337.6"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a337",
+  "depende_de": [
+   "s5-prest-002",
+   "s5-prest-009"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`inductive FechaNacimiento` con los cinco supuestos del 337.2 (día siguiente a la baja; primer día del mes siguiente a la comunicación en el 4.º; primer día del mes siguiente a la solicitud en el 5.º; día de acreditación en fuerza mayor; primer día del mes siguiente a la baja en el resto) y `def fechaNacimiento : MotivoCese → FechaNacimiento`. `def plazoSolicitud (fechaCese fechaSolicitud : Fecha) : Bool` (hasta el último día del mes siguiente) y `def diasADescontar (fechaCese fechaSolicitud : Fecha) : Nat` con los días que median entre la fecha en que debió presentarse y la de presentación. `def cuotaAGestor (enPlazo : Bool) : Bool` del 337.6. Casos con `decide`: cese el 30 de junio con solicitud el 31 de julio está en plazo; el 1 de agosto descuenta el día; cese parcial del 5.º con solicitud posterior nace el día 1 del mes siguiente a la solicitud y no a la baja. Teorema: el descuento nunca convierte el periodo reconocido en negativo.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-012",
+  "titulo": "Art. 338: escala de duración de 4 a 24 meses y regla de los 48 y 24 meses",
+  "norma": "TRLGSS art. 338",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadDuracion.lean",
+  "citas": [
+   "TRLGSS 338.1",
+   "TRLGSS 338.3",
+   "TRLGSS 338.4"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a338",
+  "depende_de": [
+   "s5-prest-001"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`def escalaDuracion : List (Nat × Nat) := [(12,4),(18,6),(24,8),(30,10),(36,12),(43,16),(48,24)]` y `def duracionMeses (mesesCotizados : Nat) : Nat`. `def cumpleCarencia (mesesEn48 mesesEn24 : Nat) : Bool := mesesEn48 ≥ 12 && mesesEn24 ≥ 12`. Reglas de cómputo del 338.4 como `structure CotizacionesCese` con `mesesNoComputablesPorDerechoAnterior` y `mesesQueGeneraronLaUltimaPrestacion`. Casos con `decide`: 11 meses no dan derecho; 12 dan 4; 35 dan 10; 36 dan 12; 42 dan 12; 43 dan 16; 47 dan 16; 48 dan 24; 60 dan 24. Teorema con contenido: la escala no es lineal —`example : duracionMeses 42 = duracionMeses 36`— y nunca decrece (`theorem duracion_monotona`). Calcular además el nuevo reconocimiento tras 18 meses (338.3).",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-013",
+  "titulo": "Art. 339.1-2: base reguladora de los doce meses y porcentaje del 70 % o del 50 % en el cese parcial",
+  "norma": "TRLGSS art. 339.1 y 339.2; RD 1541/2011 art. 13.1",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadCuantia.lean",
+  "citas": [
+   "TRLGSS 339.1",
+   "TRLGSS 339.2"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a339",
+  "depende_de": [
+   "s5-prest-001",
+   "s5-prest-012"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`def baseReguladora (bases : List Centimos) : Option Centimos` que sume doce bases y divida entre doce, `none` si no hay doce; con el matiz del RD 1541/2011 art. 13.1 de computar el mes completo del hecho causante. `def porcentajeCese : MotivoCese → PuntosBasicos` con 7.000 (70 %) general y 5.000 (50 %) en los epígrafes 4.º y 5.º y en la fuerza mayor parcial; `def cuantiaCese (bases : List Centimos) (m : MotivoCese) : Centimos := aplicarPB (baseReguladora bases) (porcentajeCese m)`. Casos con `decide`: doce bases de 1.000 € dan 700 € con el 70 % y 500 € con el 50 %; once bases no dan derecho; base reguladora de 1.200 € y cese parcial dan 600 €. Teorema: el 50 % no se acumula con el 70 % (`cuantiaCese … < cuantiaCese …` para el mismo motivo general). Anotar en el docstring que el 50 % es del porcentaje, no de la base.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-014",
+  "titulo": "Art. 339.3-4: topes del 175/200/225 % y mínimos del 80/107 % del IPREM mensual más un sexto, y sus excepciones",
+  "norma": "TRLGSS art. 339.3 y 339.4",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadCuantia.lean",
+  "citas": [
+   "TRLGSS 339.3",
+   "TRLGSS 339.4",
+   "RD1541/2011 13.2.d)"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a339",
+  "depende_de": [
+   "s5-prest-013"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`inductive HijosACargo | ninguno | uno | dosOMas` con `Decidable`, y `def topeMaximo (p : ParametrosProteccion) : HijosACargo → Centimos` con 17.500, 20.000 y 22.500 puntos básicos sobre `ipremMensualMasSexta`; `def topeMinimo` con 8.000 (sin hijos) y 10.700 (con hijos). `def cuantiaConTopes (p) (br : Centimos) (h : HijosACargo) (m : MotivoCese) : Centimos` que **no aplique topes** en los epígrafes 4.º, 5.º ni en la fuerza mayor parcial. `def esHijoACargo (p) (edad : Nat) (discapacidad : Nat) (rentas : Centimos) (convive : Bool) : Bool` del 339.4, con el SMI sin pagas extraordinarias (14.208 € en 2025). Casos con `decide`: con 700 € de IPREM + 1/6, los topes son 1.225, 1.400 y 1.575 € y los mínimos 560 y 749 €; una base reguladora de 2.000 € sin hijos se recorta a 1.225 € y en cese parcial del 4.º no se recorta; un hijo de 27 años no computa. Teorema: los topes nunca elevan una cuantía inferior al mínimo (`cuantiaConTopes` está entre los dos topes, salvo en los motivos exentos).",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-015",
+  "titulo": "RD 1541/2011 arts. 12.2-4 y 13.2: consumo por meses y días, cómputo no recíproco con el desempleo y reglas de los hijos a cargo",
+  "norma": "RD 1541/2011 arts. 12 y 13",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadDuracion.lean",
+  "citas": [
+   "RD1541/2011 12.2",
+   "RD1541/2011 12.3",
+   "RD1541/2011 12.4",
+   "RD1541/2011 13.2"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-17173&p=20251231&tn=1#a12",
+  "depende_de": [
+   "s5-prest-012",
+   "s5-prest-013"
+  ],
+  "prioridad": "media",
+  "descripcion": "Aporta aritmética que el TRLGSS no tiene. `def consumoEnDias (meses : Nat) : Nat := meses * 30` y `def consumePorDias (hayDescuentoOReduccionOReanudacion : Bool) : Bool`, con la excepción de que la reanudación por cese de actividad se consume por meses. `def computoReciprocoConDesempleo : Bool := false` y `def computoReciprocoEntreRETAyREM : Bool := false` con sus `example`. Reglas de hijos a cargo del art. 13.2: presunción de carencia de rentas, no exigencia de convivencia cuando hay obligación de alimentos por convenio o resolución, modificación de la cuantía al variar el número de hijos, y exclusión de la cuantía mínima para los colectivos con base mínima inferior a la ordinaria (`def aplicaMinimo (baseMinimaInferior : Bool) : Bool := !baseMinimaInferior`). Registrar como no vigente el art. 12.5 (60 años, DA 1.ª de la Ley 32/2010) en la lista «No formalizado» con el motivo. Casos con `decide`: 6 meses son 180 días; la variación de 1 a 2 hijos eleva el tope de 1.400 a 1.575 €.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-016",
+  "titulo": "Arts. 340 a 342: suspensión, extinción e incompatibilidades con la compatibilidad del cese parcial",
+  "norma": "TRLGSS arts. 340, 341 y 342",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadGestion.lean",
+  "citas": [
+   "TRLGSS 340.1",
+   "TRLGSS 341.1",
+   "TRLGSS 342.1"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a340",
+  "depende_de": [
+   "s5-prest-013"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`inductive MotivoSuspension | sancionLeveOGrave | privacionDeLibertad | trabajo | ninguna` y `inductive MotivoExtincion | agotamiento | sancion | doceMesesDeTrabajo | edadDeJubilacion | reconocimientoDePension` con `Decidable`. `def seSuspende : MotivoSuspension → MotivoCese → Bool` con la excepción de los epígrafes 4.º, 5.º y la fuerza mayor parcial. `def seExtingue (trabajoPorCuentaAjena trabajoPorCuentaPropia : Bool) (meses : Nat) (generaDerecho : Bool) : Bool` con la distinción del 341.1.c). `def esCompatible (m : MotivoCese) (rendimientosNetosMensuales baseCotizacion : Centimos) (p : ParametrosProteccion) : Bool` del 342.1. Casos con `decide`: 12 meses exactos de trabajo por cuenta ajena extinguen; 11 no; el cese parcial del 5.º es compatible con rendimientos de 1.100 € (por debajo de 1.184 €) y no con 1.200 €. Teorema: el trabajo por cuenta propia solo extingue si genera derecho a una nueva protección.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-017",
+  "titulo": "Art. 343: concurrencia del cese con la incapacidad temporal y con el nacimiento y cuidado de menor",
+  "norma": "TRLGSS art. 343; RD 1541/2011 art. 17",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadGestion.lean",
+  "citas": [
+   "TRLGSS 343.1",
+   "TRLGSS 343.2",
+   "TRLGSS 343.3",
+   "TRLGSS 343.4"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a343",
+  "depende_de": [
+   "s5-prest-016",
+   "s5-prest-024"
+  ],
+  "prioridad": "media",
+  "descripcion": "Cuatro supuestos con cuantías distintas. `inductive Concurrencia | itPreviaAlCese | nacimientoPrevioAlCese | recaidaDuranteElCese | itNuevaDuranteElCese` con `Decidable` y `def cuantiaEnConcurrencia (p) (cuantiaCese : Centimos) (c : Concurrencia) (duracionAgotada : Bool) : Centimos`: la de IT o nacimiento se mantiene; en la recaída, la de cese; agotada la duración del cese, el 80 % del IPREM mensual (`aplicarPB p.ipremMensual 8000` = 480 €). `def diasConsumidosDelCese (diasEnIT : Nat) : Nat`. Reglas: el período de cese no se amplía por la IT y el órgano gestor cotiza hasta el agotamiento. Casos con `decide`: 60 días de IT desde la fecha del cese descuentan 60 días; agotada la duración, la cuantía es 480 € y no 700 €. Teorema: la concurrencia nunca alarga el período reconocido.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-018",
+  "titulo": "Arts. 344 a 348: financiación con la fórmula del tipo, reserva de estabilización, órgano gestor, obligaciones y reintegro",
+  "norma": "TRLGSS arts. 344, 345, 346, 347 y 348",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadGestion.lean",
+  "citas": [
+   "TRLGSS 344.2",
+   "TRLGSS 344.3",
+   "TRLGSS 346.1",
+   "TRLGSS 346.2",
+   "TRLGSS 347",
+   "TRLGSS 348"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a344",
+  "depende_de": [
+   "s5-prest-001"
+  ],
+  "prioridad": "media",
+  "descripcion": "`def tipoSegunFormula (gasto basesCotizacion : Centimos) : PuntosBasicos := gasto * 10000 / basesCotizacion`. `def tipoAplicable (vigente calculado : PuntosBasicos) (reservas gastoPrevisto : Centimos) : PuntosBasicos` con las reglas del 344.3.b): se mantiene el vigente si el cambio es menor de 50 puntos básicos (0,5 puntos) o si, bajando más, las reservas no cubren el gasto; y el suelo de 70 y el techo de 400. `def revisaCarencias (tipo : PuntosBasicos) : Bool := tipo > 400` con `def mesesDeRevisionAlAlza := 2`. Reserva de estabilización: `def dotacionMinima (cuotas : Centimos) := aplicarPB cuotas 500` y `def dotacionMaxima := aplicarPB cuotas 2500`. Obligaciones del art. 347 como `inductive Obligacion` con `Decidable`, y `def procedeReintegro` según el art. 348. Casos con `decide`: un tipo calculado de 0,95 % sobre uno vigente de 0,90 % no se aplica (diferencia de 5 puntos básicos); uno de 1,60 % sí; un tipo de 4,20 % obliga a revisar las carencias al alza. Registrar el art. 345 y el 349 en «No formalizado» con su motivo.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-019",
+  "titulo": "Art. 350: jurisdicción social, reclamación previa e informe vinculante de la comisión paritaria",
+  "norma": "TRLGSS art. 350",
+  "fichero": "LeyEspanola/Autonomos/CeseActividadGestion.lean",
+  "citas": [
+   "TRLGSS 350.1",
+   "TRLGSS 350.2"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a350",
+  "depende_de": [
+   "s5-prest-018"
+  ],
+  "prioridad": "baja",
+  "descripcion": "`inductive ViaImpugnacion | reclamacionPrevia | ordenSocial` y `inductive OrigenResolucion | mutua | entidadGestora` con `Decidable`. `def exigeInformeParitario (o : OrigenResolucion) : Bool := o = .mutua`, `def elInformeEsVinculante : Bool := true` y `def resolucionSinInformeEsValida (o : OrigenResolucion) (hayInforme : Bool) : Bool := o = .entidadGestora || hayInforme`. `def requisitosDeLaResolucion` con los tres extremos que el 350.1 obliga a indicar (posibilidad de reclamación, órgano y plazo). Casos con `decide`: resolución de una mutua sin informe paritario no es válida; de la entidad gestora sí; resolución que no indica el plazo incumple. Teorema: la reclamación previa no es obligatoria para acudir al orden social (`example` con la lectura del texto: «podrá formular»), y dejarlo como `Criterios` si se opta por la lectura contraria.",
+  "tamano": "S"
+ },
+ {
+  "id": "s5-prest-020",
+  "titulo": "DA 48.ª: prestación para la sostenibilidad de la actividad del autónomo en el Mecanismo RED cíclico",
+  "norma": "TRLGSS DA 48.ª",
+  "fichero": "LeyEspanola/Autonomos/MecanismoREDAutonomos.lean",
+  "citas": [
+   "TRLGSS DA48.2",
+   "TRLGSS DA48.3",
+   "TRLGSS DA48.4",
+   "TRLGSS DA48.5"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#ada-48",
+  "depende_de": [
+   "s5-prest-001"
+  ],
+  "prioridad": "media",
+  "descripcion": "`structure SolicitudSostenibilidad` con los requisitos comunes (alta, al corriente con la AEAT y la SS, no prestar servicios en actividad no afectada, no percibir cese, edad) y los dos bloques alternativos (con asalariados: resolución de la autoridad laboral, 75 % de la plantilla afectada, caída del 75 % de ingresos y rendimientos bajo el SMI; sin asalariados: caída del 75 % y rendimientos bajo el SMI). `def cumpleRequisitosSostenibilidad (p : ParametrosProteccion) (s : ...) : Bool`. Acción protectora (`DA48.Tres`): `def cuantiaSostenibilidad (p) := aplicarPB (baseTramo3Reducida p) 5000` y `def cuotaAGestor := 50 %`. Incompatibilidades del `DA48.Cuatro` y extinción del `DA48.Cinco` como `inductive`. Casos con `decide`: con base del tramo 3 de la tabla reducida de 2025 la prestación es el 50 % de esa base; la pluriactividad es compatible solo si la suma de retribución media y prestación queda por debajo del SMI. Teorema: la base reguladora es una base de tabla, no un promedio histórico (contraste con el art. 339.1).",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-021",
+  "titulo": "Arts. 169 y 174: duración de 365 más 180 días, situaciones especiales y extinción con la prórroga de 545",
+  "norma": "TRLGSS arts. 169 y 174",
+  "fichero": "LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean",
+  "citas": [
+   "TRLGSS 169.1.a)",
+   "TRLGSS 174.1",
+   "TRLGSS 174.2",
+   "TRLGSS 174.3",
+   "TRLGSS 174.5"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a169",
+  "depende_de": [
+   "s5-prest-001"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`inductive SituacionIT | enfermedadComun | accidenteNoLaboral | accidenteDeTrabajo | enfermedadProfesional | menstruacionIncapacitante | interrupcionDelEmbarazo | gestacionSemana39 | donacionDeOrganos | observacionEP` con `Decidable`. `def duracionMaxima : Nat := 365 + 180` y teorema `duracion_coincide_con_el_174 : duracionMaxima = 545`. `def topeConDemoraDeCalificacion := 730`. Extinción del 174.1 como `inductive MotivoExtincionIT`; `def diasParaNuevaBajaPorMismaPatologia := 180` con la excepción del 174.3 párr. 3 (una sola vez antes, si el INSS lo acuerda). `def comprendeDiasDiscontinuos (s : SituacionIT) : Bool := s = .donacionDeOrganos`. Casos con `decide`: 365 días más 180 son 545; una baja por la misma patología a los 179 días no genera derecho salvo acuerdo del INSS; la donación de órganos comprende días no consecutivos. Anotar que las situaciones especiales provienen de la Ley 6/2024 y rigen desde el 3-3-2025.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-022",
+  "titulo": "Arts. 172, 173 y 321: carencia de 180 días en cinco años, ausencia de carencia en AT/EP y nacimiento el día 4",
+  "norma": "TRLGSS arts. 172, 173 y 321",
+  "fichero": "LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean",
+  "citas": [
+   "TRLGSS 172.1.a)",
+   "TRLGSS 172.1.b)",
+   "TRLGSS 173.1",
+   "TRLGSS 321.1",
+   "TRLGSS 321.2"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a321",
+  "depende_de": [
+   "s5-prest-021"
+  ],
+  "prioridad": "alta",
+  "descripcion": "`def carenciaIT (s : SituacionIT) (diasCotizadosEnCincoAnios : Nat) : Bool` con `s = .enfermedadComun` exigiendo 180 días, sin carencia en accidente y EP, y sin carencia en las situaciones especiales de los párrafos segundo y cuarto del 169.1.a). `def diaDeNacimiento (s : SituacionIT) : Nat` con 4 para enfermedad común y accidente no laboral, y 1 (día siguiente a la baja) para AT y EP, según el art. 321.1. `def porcentajeIT` se deja para la tarea de cuantía. Casos con `decide`: 179 días de cotización en cinco años no dan derecho a IT por enfermedad común; 180 sí; un accidente no laboral no exige carencia; la IT por AT nace el día 1 y no el día 4. Teorema: en el RETA nunca se aplica el reparto de los días 4 a 15 a cargo del empresario del art. 173.1, porque no hay empresario —demostrarlo con un `example` que contraponiendo `diaDeNacimiento` del RETA con el del RG.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-023",
+  "titulo": "Art. 171.2 y RD 1273/2003 arts. 6.2 y 11: base reguladora de la IT del autónomo y el 60 %/75 %",
+  "norma": "TRLGSS arts. 171.2 y 321.2; RD 1273/2003 arts. 6.2 y 11",
+  "fichero": "LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean",
+  "citas": [
+   "TRLGSS 171.2",
+   "TRLGSS 321.2",
+   "RD1273/2003 6.2",
+   "RD1273/2003 11"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-19458&p=20251231&tn=1#aaundecima",
+  "depende_de": [
+   "s5-prest-022"
+  ],
+  "prioridad": "alta",
+  "descripcion": "La cuantía que el TRLGSS no escribe. `def baseReguladoraITRETA (baseMesAnterior : Centimos) : Centimos := baseMesAnterior / 30` para contingencias comunes y profesionales (RD 1273/2003 art. 6.2), y `def baseReguladoraITRG (baseMesAnteriorAlPrevio : Centimos) (dias : Nat) : Centimos` del art. 171.2 con el caso de los 30 días. `def porcentajeIT (contingencia : SituacionIT) (dia : Nat) : PuntosBasicos`: 0 para los días 1 a 3 en enfermedad común, 6.000 del día 4 al 20, 7.500 desde el 21; 7.500 desde el día siguiente en AT y EP. `def cuantiaIT` combinando base y porcentaje. Casos con `decide`: base mensual de 1.200 € → 40 €/día; día 3 no se cobra y día 4 sí (24 €); día 20 son 24 € y día 21 son 30 €; AT desde el día 1 a 30 €. Teorema con contenido: el 60 % de los días 4 a 20 nunca supera el 75 % del día 21 para la misma base (`theorem salto_del_21_es_al_alza`). Citar el RD 1273/2003 y no el TRLGSS: la nota «D1» del informe explica por qué.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-024",
+  "titulo": "Art. 309.2 y RD 1273/2003 art. 12: pago de cuotas desde el día 61 y declaración de situación de la actividad",
+  "norma": "TRLGSS art. 309.2; RD 1273/2003 art. 12; Orden PJC/178/2025 art. 37.4",
+  "fichero": "LeyEspanola/Autonomos/IncapacidadTemporalRETA.lean",
+  "citas": [
+   "TRLGSS 309.2",
+   "TRLGSS 314",
+   "RD1273/2003 12"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2003-19458&p=20251231&tn=1#aaduodecima",
+  "depende_de": [
+   "s5-prest-022"
+  ],
+  "prioridad": "media",
+  "descripcion": "`def pagaElAutonomo (diaDeBaja : Nat) : Bool := diaDeBaja ≤ 60` y `def obligadoAlPago (dia : Nat) : Obligado := if dia ≤ 60 then .autonomo else .mutuaOsepe`, con `example` en los días 60 y 61. Requisitos del RD 1273/2003 art. 12: `def alCorrienteOinvitacion` con el plazo de 30 días del art. 330.1.e) y `structure DeclaracionDeActividad` con `presentada`, `gestionaElEstablecimientoPorTercero`, `ceseTemporal`, `ceseDefinitivo`; `def efectoDeLaFaltaDeDeclaracion := suspensionCautelar` (no extinción). Casos con `decide`: el día 61 ya paga la mutua; sin declaración de actividad se suspende cautelarmente y no se extingue; con declaración de cese definitivo se revisa el derecho. Docstring con la nota de que el encargo atribuía esta regla al art. 308.1.c).5.ª, que regula otra cosa.",
+  "tamano": "S"
+ },
+ {
+  "id": "s5-prest-025",
+  "titulo": "Arts. 314, 316.2, 316.3 y 317: alcance de la acción protectora, accidente de trabajo del autónomo y TRADE",
+  "norma": "TRLGSS arts. 314, 316.2, 316.3 y 317",
+  "fichero": "LeyEspanola/Autonomos/CoberturaRETA.lean",
+  "citas": [
+   "TRLGSS 314",
+   "TRLGSS 316.2",
+   "TRLGSS 316.3",
+   "TRLGSS 317"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a317",
+  "depende_de": [
+   "s5-prest-001"
+  ],
+  "prioridad": "media",
+  "descripcion": "Módulo de cobertura. `inductive Contingencia | comunes | profesionales | desempleo | ceseDeActividad | formacionProfesional` con `Decidable` y `def cubreElRETA : Contingencia → Bool` con `desempleo := false` y las prestaciones no contributivas excluidas (art. 314 párr. 1, con la matización del párr. 2 sobre el desarrollo reglamentario). `structure AccidenteDelAutonomo` con `consecuenciaDirectaEInmediata`, `trabajoPorCuentaPropia`, `lugarEsEstablecimientoDeclaradoAFectosFiscales`, `lugarCoincideConElDomicilio` y `def esAccidenteDeTrabajo` según el art. 316.2, incluido el *in itinere*; `def esEnfermedadProfesional (enListaRD1299 : Bool) : Bool`. TRADE (art. 317): `def coberturaTRADE (c : Contingencia) : Bool` con IT y CP obligatorias, `def presuncionNoLaboral (ocurridoFueraDeLaActividad : Bool) : Bool` y el concepto ampliado de AT («toda lesión con ocasión o por consecuencia»). **No** se formaliza la obligatoriedad de la cobertura de IT ni la reducción del 0,055 del art. 315 y 316.1: son de `s5-cot-036` (`BaseCotizacionRETA.lean`), y este módulo consume su booleano. Casos con `decide`: el autónomo no tiene desempleo; quien trabaja en su domicilio nunca tiene *in itinere* aunque salga a visitar clientes; el TRADE tiene CP siempre y el autónomo común solo si las ha cubierto.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-026",
+  "titulo": "Arts. 319, 320 y 322: cotizaciones anteriores al alta, base reguladora con cuota reducida y cuantía de la jubilación",
+  "norma": "TRLGSS arts. 319, 320 y 322",
+  "fichero": "LeyEspanola/Autonomos/CoberturaRETA.lean",
+  "citas": [
+   "TRLGSS 319",
+   "TRLGSS 320.1",
+   "TRLGSS 320.2",
+   "TRLGSS 322"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a320",
+  "depende_de": [
+   "s5-prest-001"
+  ],
+  "prioridad": "media",
+  "descripcion": "Tres reglas de base reguladora propias del RETA. Art. 319: `def efectosDeCuotasAnterioresAlAlta (ingresadasConRecargo : Bool) : Bool := ingresadasConRecargo` y `def devengaIntereses (pagadaFueraDePlazo : Bool) : Bool`. Art. 320.1: `def baseReguladoraConCuotaReducida (p : ParametrosProteccion) : Centimos := p.baseMinimaTramo1`, con `example` de 65.359 céntimos, y un teorema que demuestra que la cuota reducida no reduce la prestación. Art. 320.2: `def baseDePeriodoSinCotizar (promedioAnioAnterior ipc : Centimos) (p) := max (promedioAnioAnterior * (10000 + ipc) / 10000) p.baseMinimaTramo1`. Art. 322: `def cuantiaJubilacionRETA (br : Centimos) (aniosCotizados : Nat) : Centimos` aplicando la escala del RG por años de cotización efectiva, con la nota de que solo cuenta la cotización efectiva. Casos con `decide`: un autónomo con cuota reducida que cotiza 80 € tiene una base reguladora de 653,59 € y no de 80 €; con IPC del 3 % y promedio de 600 € la base son 618 €, elevada al mínimo de 653,59 €.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-027",
+  "titulo": "Arts. 178, 181 y 318.a) párr. 1: carencias del nacimiento por edad, alta al inicio de cada descanso y subsidio no contributivo",
+  "norma": "TRLGSS arts. 177, 178, 181 y 318.a)",
+  "fichero": "LeyEspanola/Autonomos/NacimientoRETA.lean",
+  "citas": [
+   "TRLGSS 177",
+   "TRLGSS 178.1",
+   "TRLGSS 178.4",
+   "TRLGSS 181",
+   "TRLGSS 318.a)"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a178",
+  "depende_de": [
+   "s5-prest-001"
+  ],
+  "prioridad": "media",
+  "descripcion": "`inductive TramoEdad | menos21 | de21a25 | mas25` con `Decidable`, `def tramoEdad (edad : Nat) : TramoEdad` y `def cumpleCarenciaNacimiento (diasEnSieteAnios diasEnTodaLaVida : Nat) : TramoEdad → Bool` con los tres regímenes del art. 178.1 (0; 90 o 180; 180 o 360). `def requiereAltaAlInicioDelDescanso : Bool := true` (art. 178.4, **nuevo del RDL 9/2025**, en vigor 31-7-2025): modelarlo con una anotación de vigencia para que el módulo no describa 2024. `def tieneDerechoAlNoContributivo` (art. 181: mismos requisitos salvo la carencia). Casos con `decide`: 20 años y cero cotizaciones sí; 22 años con 90 días en siete años sí y con 89 no; 30 años con 360 días en toda la vida sí y con 300 no; quien no está en alta al inicio del segundo descanso no cobra el segundo período. Teorema con contenido: el tramo de 21-25 nunca exige más que el de 26 o más.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-028",
+  "titulo": "Art. 318.a) párr. 2-4 y art. 182: base reguladora del nacimiento en el RETA, duración y subsidio no contributivo",
+  "norma": "TRLGSS arts. 318.a), 179, 180 y 182",
+  "fichero": "LeyEspanola/Autonomos/NacimientoRETA.lean",
+  "citas": [
+   "TRLGSS 318.a)",
+   "TRLGSS 179",
+   "TRLGSS 180",
+   "TRLGSS 182"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a318",
+  "depende_de": [
+   "s5-prest-027",
+   "s5-prest-023"
+  ],
+  "prioridad": "media",
+  "descripcion": "`def baseReguladoraNacimientoRETA (basesSeisMeses : List Centimos) (diasEnAlta : Nat) : Option Centimos` con la regla del 318.a) párr. 2 (suma / 180) y la del párr. 3 (suma / días en alta), y el 100 % de cuantía. `inductive DuracionNacimiento | descansoET | descansoParcial50` con la nota de que la duración y el 50 % vienen del art. 48.4 ET, no del TRLGSS: modelarlos como parámetro `duracionDescansoSemanas : Nat := 16` marcado con «Interpretación» y su «Caso»/«Fuente», y dejar el 19 como hipótesis no verificada en el docstring. Subsidio no contributivo (art. 182): `def cuantiaNoContributiva (p) (br : Centimos) := minCentimos p.ipremMensual br` (100 % del IPREM o la base si es inferior), duración = descanso obligatorio (42 días) más `14` días en los cuatro supuestos del 182.3, «un solo incremento». Casos con `decide`: seis bases de 1.000 € dan 33,33 €/día; si solo hubo 90 días de alta, la suma se divide entre 90; el no contributivo con IPREM de 600 € y base de 500 € da 500 €; familia numerosa y parto múltiple a la vez suman 14 días y no 28.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-029",
+  "titulo": "Arts. 186 a 189 y 318.b): riesgo durante el embarazo y riesgo durante la lactancia natural",
+  "norma": "TRLGSS arts. 184, 185, 186, 187, 188, 189 y 318.b)",
+  "fichero": "LeyEspanola/Autonomos/RiesgoEmbarazoLactancia.lean",
+  "citas": [
+   "TRLGSS 186",
+   "TRLGSS 187",
+   "TRLGSS 188",
+   "TRLGSS 189",
+   "TRLGSS 318.b)",
+   "TRLGSS 185"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a187",
+  "depende_de": [
+   "s5-prest-028"
+  ],
+  "prioridad": "media",
+  "descripcion": "`inductive Riesgo | embarazo | lactanciaNatural` con `Decidable`. `def esContingenciaProfesional (r : Riesgo) : Bool := true` (art. 186 párr. 2 y 188), `def porcentajeRiesgo : PuntosBasicos := 10000` y `def baseReguladoraRiesgo := baseReguladoraITdeCP` del art. 187.3 (reutilizar la tarea de base reguladora de CP). Plazos: `inductive FinDelRiesgo | inicioDelDescansoPorNacimiento | reincorporacionAPuestoCompatible | nueveMesesDelHijo` y `def finDelDerecho (r : Riesgo) : FinDelRiesgo` (art. 187.2 y 189). Corresponsabilidad en el cuidado del lactante (arts. 184-185): 100 % de la base de IT por contingencias comunes, un solo progenitor. Casos con `decide`: el riesgo durante el embarazo es CP y por tanto al 100 % de la base de CP, no de la de CC; el riesgo por lactancia se extingue a los 9 meses y no al año; dos progenitores no pueden cobrar el mismo período. Teorema: la base de CP nunca es inferior a la de CC para el mismo mes.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-030",
+  "titulo": "Art. 214.1 con el art. 205 y la DT 7.ª: requisitos de la jubilación activa y la edad ordinaria de 2025",
+  "norma": "TRLGSS arts. 214.1, 205.1 y DT 7.ª",
+  "fichero": "LeyEspanola/Autonomos/JubilacionActiva.lean",
+  "citas": [
+   "TRLGSS 214.1",
+   "TRLGSS 205.1.a)",
+   "TRLGSS 205.1.b)",
+   "TRLGSS DT7"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a214",
+  "depende_de": [
+   "s5-prest-001"
+  ],
+  "prioridad": "media",
+  "descripcion": "`structure AccesoJubilacionActiva` con `edadAlCumplirLaOrdinaria`, `carenciaEnEsaFecha`, `aniosDeDemora`, `jubilacionAnticipadaOBonificada` y `def accedeAJubilacionActiva (p) (a : ...) : Bool` con los cuatro requisitos del 214.1: edad del 205.1.a) según la DT 7.ª para el año, carencia del 205.1.b) (15 años, 2 en los últimos 15) reunida **en la fecha de esa edad**, y al menos un año entre esa fecha y el hecho causante; no valen anticipaciones ni bonificaciones. `def aniosDeDemora (fechaEdad fechaHechoCausante : Fecha) : Nat` con años completos. Casos con `decide`: quien cumple la edad en 2025 (66 años y 8 meses con 38 años y 2 meses cotizados) y pide la pensión a los 67 años y 6 meses tiene 0 años completos de demora y no accede; a los 67 años y 8 meses tiene 1; quien se jubiló anticipadamente no accede nunca. Teorema: usar el art. 205.1.a) sin la DT 7.ª cambia el resultado en 2025 (`example` que lo muestra).",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-031",
+  "titulo": "Art. 214.2-3: escala del 45/55/65/80/100 %, incremento de 5 puntos por año y el 75 % con trabajador indefinido",
+  "norma": "TRLGSS art. 214.2 y 214.3 (reforma del RDL 11/2024, en vigor 1-4-2025)",
+  "fichero": "LeyEspanola/Autonomos/JubilacionActiva.lean",
+  "citas": [
+   "TRLGSS 214.2",
+   "TRLGSS 214.3"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a214",
+  "depende_de": [
+   "s5-prest-030"
+  ],
+  "prioridad": "media",
+  "descripcion": "`def porcentajePorDemora (anios : Nat) : PuntosBasicos` con 4.500 (1 año), 5.500 (2), 6.500 (3), 8.000 (4) y 10.000 (5 o más), y `def porcentajeConIncremento (anios : Nat) (mesesEnJubilacionActiva : Nat) : PuntosBasicos := min 10000 (porcentajePorDemora anios + 500 * (mesesEnJubilacionActiva / 12))`. `def porcentajeConTrabajadorIndefinido (anios : Nat) (indefinidoConDieciochoMeses oContratadoNuevo : Bool) : PuntosBasicos` con el 7.500 para 1 a 3 años de demora y la vuelta a la escala general desde el cuarto. `def cuantiaJubilacionActiva (pensionInicial : Centimos) (pct : PuntosBasicos) : Centimos := aplicarPB pensionInicial pct`. Casos con `decide`: 1 año → 45 %; 3 → 65 %; 5 → 100 %; 1 año más 12 meses en activa → 50 %; 4 años con trabajador indefinido → 80 % y no 75 %; 3 años con trabajador → 75 %; el incremento nunca pasa del 100 %. Teorema: `porcentajeConIncremento` es monótona en los meses y está acotada por 10.000.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-032",
+  "titulo": "Art. 214.4 a 214.9: lo que no se incrementa, exclusión del complemento de mínimos, sector público y restablecimiento",
+  "norma": "TRLGSS arts. 214.4, 214.5, 214.6, 214.7, 214.8 y 214.9",
+  "fichero": "LeyEspanola/Autonomos/JubilacionActiva.lean",
+  "citas": [
+   "TRLGSS 214.4",
+   "TRLGSS 214.5",
+   "TRLGSS 214.6",
+   "TRLGSS 214.8",
+   "TRLGSS 214.9"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724&p=20251231&tn=1#a214",
+  "depende_de": [
+   "s5-prest-031"
+  ],
+  "prioridad": "media",
+  "descripcion": "Reglas negativas y de salida de la jubilación activa. `def incrementaBaseReguladora (cotizaDuranteLaCompatibilidad : Bool) : Bool := false` y `def incrementaComplementoDeDemora : Bool := false` (art. 214.4); `def aplicaPorcentajeSobreRevalorizada (pensionConRevalorizaciones : Centimos) (pct : PuntosBasicos) : Centimos` (214.5); `def tieneDerechoAComplementoDeMinimos (compatibiliza : Bool) : Bool := !compatibiliza` (214.6); `def esPensionistaATodosLosEfectos : Bool := true` (214.7); `def restableceLaPensionIntegra (cesaElTrabajo : Bool) : Bool` (214.8); `def excluidoPorSectorPublico (altoCargoArt11Ley531984 : Bool) : Bool` (214.9 primer párrafo) y la salvedad del párrafo segundo. Teorema con contenido: la compatibilidad nunca mejora la pensión reconocida (`theorem laJubilacionActivaNoMejoraLaPension`). **No** se formaliza el art. 310 (contingencias cubiertas, 9 % de solidaridad y su base): corresponde a `s5-cot-033` (`BaseCotizacionRETA.lean`); este módulo importa su `cuotaDeSolidaridad`. Casos con `decide`: un alto cargo del sector público no compatibiliza; al cesar se restablece la pensión íntegra; quien compatibiliza no cobra el complemento de mínimos.",
+  "tamano": "M"
+ },
+ {
+  "id": "s5-prest-033",
+  "titulo": "RD 1541/2011 arts. 3, 11, 14, 15 y 16: reglas especiales, abono de cuota, reanudación y opción o reapertura",
+  "norma": "RD 1541/2011 arts. 3, 11, 14, 15 y 16",
+  "fichero": "LeyEspanola/Autonomos/ReglamentoCeseActividad.lean",
+  "citas": [
+   "RD1541/2011 3.a)",
+   "RD1541/2011 3.d)",
+   "RD1541/2011 14",
+   "RD1541/2011 15",
+   "RD1541/2011 16.2"
+  ],
+  "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-17173&p=20251231&tn=1#a16",
+  "depende_de": [
+   "s5-prest-016",
+   "s5-prest-018"
+  ],
+  "prioridad": "media",
+  "descripcion": "Módulo del reglamento, con la advertencia de que desarrolla la Ley 32/2010, derogada por la DD única del TRLGSS. Contenido propio que hay que conservar: `def hechoCausanteEsElUltimoDiaDelMes : Bool := true` (art. 3.a); `def abonoDeLaCuota` (art. 14) con la base del art. 329.1.b); `structure Reanudacion` (art. 15) con `causa`, `mesesConsumidos`, `def reanuda`; y `def reapertura` (art. 16) con `restaDeLaPrestacionInicial`, la base reguladora del derecho inicial, el nacimiento el día 1.º del mes siguiente y el plazo de **15 días hábiles** para optar (`def plazoDeOpcion := 15`, `def opcionIrrevocable : Bool := true`). Casos con `decide`: optar el día hábil 15 es válido y el 16 no; la reapertura mantiene la cuantía del derecho inicial aunque la base actual sea mayor; el hecho causante del 15 de mayo es el 31 de mayo. Registrar en «No formalizado» el art. 12.5 (duración ampliada a los 60 años) por estar derogado con la DA 1.ª de la Ley 32/2010.",
+  "tamano": "M"
+ }
+]

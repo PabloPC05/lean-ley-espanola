@@ -15,7 +15,7 @@ Cada entrada es una decisión que el texto de la Ley no zanja por sí solo:
 - **Fricción**: términos parecidos que cubren conjuntos distintos de artículos (p. ej.
   «rendimientos del trabajo» en los arts. 17 y 42.2).
 
-Total: 233 (56 criterios, 79 interpretaciones, 79 simplificaciones, 1 dudas, 6 lagunas, 12 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
+Total: 312 (66 criterios, 115 interpretaciones, 103 simplificaciones, 2 dudas, 10 lagunas, 16 fricciones). Sin caso concreto: 0. Sin fuente que la respalde: 0.
 
 Fuentes de contraste admitidas: el texto consolidado del BOE de la Ley 35/2006 y del Reglamento del IRPF (RD 439/2007, `fuentes/es/`), la Ley General Tributaria (Ley 58/2003), las leyes que la ley cita (planes y fondos de pensiones, LAU, Ley 12/2023…) y la doctrina administrativa y judicial asentada; las respuestas de la IA de Legálitas se usan como objeción, nunca como fuente.
 
@@ -25,7 +25,7 @@ Qué respalda cada afirmación de la formalización, de más a menos fuerte.
 
 ### (a) Probado por el kernel de Lean
 
-Estado de `lake build`: compila. Teoremas: 1483. Casos (`example`): 2986.
+Estado de `lake build`: compila. Teoremas: 1799. Casos (`example`): 3807.
 Cada uno lo ha comprobado el kernel de Lean; sin `sorry`, `axiom` propios ni
 `native_decide` (lo vigila el nivel b), su corrección depende solo del kernel y de que
 las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
@@ -35,21 +35,27 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | Módulo | Teoremas | Casos |
 |---|---|---|
 | `LeyEspanola/IRPF/ActividadesEconomicas.lean` | 80 | 184 |
-| `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean` | 76 | 145 |
+| `LeyEspanola/IRPF/ArrendamientoDetallado.lean` | 19 | 98 |
+| `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean` | 86 | 160 |
 | `LeyEspanola/IRPF/CapitalInmobiliario.lean` | 34 | 153 |
 | `LeyEspanola/IRPF/CapitalMobiliario.lean` | 77 | 195 |
-| `LeyEspanola/IRPF/CuotaYEscalas.lean` | 92 | 101 |
+| `LeyEspanola/IRPF/CuotaYEscalas.lean` | 98 | 117 |
 | `LeyEspanola/IRPF/Deducciones.lean` | 87 | 227 |
+| `LeyEspanola/IRPF/Disposiciones.lean` | 29 | 85 |
 | `LeyEspanola/IRPF/Exenciones.lean` | 56 | 127 |
+| `LeyEspanola/IRPF/FIFOValoresYCripto.lean` | 56 | 105 |
 | `LeyEspanola/IRPF/GananciasPatrimoniales.lean` | 81 | 152 |
 | `LeyEspanola/IRPF/Gestion.lean` | 98 | 267 |
 | `LeyEspanola/IRPF/HechoImponible.lean` | 81 | 152 |
+| `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean` | 45 | 72 |
 | `LeyEspanola/IRPF/ImputacionTemporal.lean` | 72 | 104 |
 | `LeyEspanola/IRPF/Liquidacion.lean` | 25 | 81 |
-| `LeyEspanola/IRPF/Minimos.lean` | 88 | 164 |
+| `LeyEspanola/IRPF/LiquidacionAutonomo.lean` | 36 | 87 |
+| `LeyEspanola/IRPF/Minimos.lean` | 95 | 178 |
 | `LeyEspanola/IRPF/PagosACuenta.lean` | 89 | 169 |
 | `LeyEspanola/IRPF/RegimenesInternacionales.lean` | 154 | 118 |
 | `LeyEspanola/IRPF/RegimenesTransitorios.lean` | 71 | 86 |
+| `LeyEspanola/IRPF/ReglamentoIRPF.lean` | 104 | 329 |
 | `LeyEspanola/IRPF/Remisiones.lean` | 11 | 0 |
 | `LeyEspanola/IRPF/RendimientosTrabajo.lean` | 24 | 111 |
 | `LeyEspanola/IRPF/RentasEnEspecie.lean` | 58 | 113 |
@@ -57,30 +63,33 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | `LeyEspanola/IRPF/TributacionConjunta.lean` | 38 | 50 |
 | `LeyEspanola/IRPF/ValoracionYLoterias.lean` | 55 | 71 |
 | `LeyEspanola/IRPF.lean` | 0 | 0 |
-| `LeyEspanola/Pruebas/AdversarialesIRPF.lean` | 32 | 198 |
+| `LeyEspanola/Pruebas/AdversarialesIRPF.lean` | 36 | 198 |
 
 </details>
 
 ### (b) Comprobación mecánica (scripts)
 
-- **Cobertura de citas**, separando lo que tiene formalización ejecutable de lo que solo se cita como «no formalizado» (`scripts/norma.py cobertura`): Apartados citados: 504/641 (79 %); formalizados ejecutables: 329/641 (51 %); citados como no formalizado: 175/641 (27 %)
-- **Cobertura de los artículos** (`--rango 1-108`): Apartados citados del rango 1-108: 322/322 (100 %); formalizados ejecutables: 183/322 (57 %); citados como no formalizado: 139/322 (43 %)
+- **Cobertura de citas**, separando lo que tiene formalización ejecutable de lo que solo se cita como «no formalizado» (`scripts/norma.py cobertura`): Apartados citados: 641/641 (100 %); formalizados ejecutables: 290/641 (45 %); citados como no formalizado: 351/641 (55 %)
 - **Atajos prohibidos** (`sorry`, `axiom`, `native_decide`…): ninguno
 - **Huellas del texto** (`scripts/norma.py desfase`, manifiesto en `fuentes/manifiesto/`): Sin desfase: los 641 apartados coinciden con el manifiesto
 - **Remisiones sin tipar** (`-- ENLACE`): 0
 
 ### (c) Revisión interpretativa (lectura humana o de modelo, contrastada con fuentes)
 
-- Decisiones interpretativas en el código: 233; con fuente verificable: 233; sin ella: 0.
+- Decisiones interpretativas en el código: 312; con fuente verificable: 312; sin ella: 0.
 - Contraste con la IA de Legálitas (`revision/contraste-legalitas-irpf.md`, sin abogados humanos: sirve de objeción, no de fuente): corregir 17, mantener 3.
 
 ## Lagunas procedimentales detectadas al formalizar
 
+- [LIRPF 9] — * El art. 9.A.3.a).2.º dispone que, «si en un mismo día se produjeran ambas circunstancias, la cuantía aplicable será la que corresponda según el mayor número de vuelos realizados», sin decir qué cuantía rige cuando el número de vuelos en España y al extranjero coincide. Se adopta la del territorio español, por ser la que el precepto hace aplicable cuando no hay un mayor número de vuelos al extranjero. Caso: un piloto con un vuelo en España y otro al extranjero el mismo día aplica 36,06 euros; con dos vuelos al extranjero y uno en España aplica 66,11 euros. (`LeyEspanola/IRPF/ReglamentoIRPF.lean:3`)
+- [LIRPF 9] — el precepto no resuelve el empate; se adopta el territorio español, porque la cuantía del extranjero exige un mayor número de vuelos. Caso: un vuelo en cada territorio aplica 36,06 euros y dos al extranjero frente a uno en España aplican 66,11 euros. (`LeyEspanola/IRPF/ReglamentoIRPF.lean:489`)
 - [LIRPF 11] — * Ni la DA 33.2 ni la DA 33.3 dicen cómo se redondea la reducción proporcional de la cuantía exenta ni el prorrateo entre cotitulares cuando la división no es exacta. Se trunca al céntimo, que es la convención del módulo y nunca aumenta la exención. Caso: premio de 100.000 € de titularidad compartida entre 3 cotitulares iguales: cada uno prorratea 13.333,33 € y la suma de las cuantías exentas queda un céntimo por debajo de 40.000 €. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:3`)
 - [LIRPF 25.3] [LIRPF 18] — * La edad de 70 años exactos queda sin porcentaje en la tabla del art. 25.3.a).2.º: el texto salta de «entre 66 y 69 años» a «más de 70 años». El valor por defecto del criterio (`Criterios.edad70AplicaOcho := true`) la resuelve aplicando el 8 %, que es lo que hace el Manual práctico de Renta de la AEAT; la lectura literal sigue disponible con `Criterios.edad70AplicaOcho := false` y `porcentajeVitaliciaLiteral`, y entonces esa edad se queda sin porcentaje, de modo que la elección entre ambas cambia el resultado del módulo. Caso: renta vitalicia inmediata de 100.000 euros constituida a los 70 años exactos: con el criterio por defecto el porcentaje es el 8 % (8.000 euros de renta anual) y con la lectura literal la tabla no le da ninguno. (`LeyEspanola/IRPF/CapitalMobiliario.lean:3`)
+- [LIRPF 32.2] — el art. 32.2.4.º prohíbe que el saldo de las reducciones del apartado 2 sea negativo, pero no dice qué ocurre con el exceso de la reducción cuando el rendimiento neto es menor, ni si ese exceso puede aplicarse en el ejercicio siguiente. El flujo acota la reducción al rendimiento neto positivo, que es la lectura que el texto permite, y pierde el exceso. Caso: rendimiento neto de 1.500 euros y reducción de 2.000: se reducen 1.500 y los 500 restantes no aparecen en ningún ejercicio posterior. (`LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`)
 - [LIRPF 48] [LIRPF 50.3] — el art. 48 no dice qué ocurre si el compartimento a) es negativo y el b) también; el modelo deja la base imponible general negativa y la conduce al art. 50.3, que es la única regla de compensación de bases negativas que el texto da. Caso: a) = -1.000 y b) = -500 euros dan base imponible general de -1.000 euros, porque el b) negativo sólo puede compensarse con un a) positivo, y base liquidable general de -1.000, compensable en los cuatro años siguientes. (`LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:3`)
 - [LIRPF 56.2] [LIRPF 63.1] — el art. 56.2 imputa el mínimo personal y familiar a las dos bases liquidables y no dice qué ocurre con la parte que excede de las dos. `Minimos.parteSinBase` la mide y el flujo la expone en `Liquidacion.minimoSinBase`, pero no la traslada a ningún sitio: no reduce la cuota de los ejercicios siguientes ni la de este, y el texto tampoco lo manda. El efecto práctico coincide con el texto —el contribuyente no paga nada—, pero el modelo no puede afirmar que esa parte esté «consumida». Caso: base liquidable general de 1.698 euros, base del ahorro de 1.000 y mínimo de 5.550. Las dos cuotas íntegras son 0 y `minimoSinBase` es 2.852 euros, que no vuelven a aparecer en ningún paso posterior. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
-- [LIRPF 56.2] — el art. 56.2 imputa a la base del ahorro «el resto» del mínimo sin decir qué ocurre si ese resto excede la propia base del ahorro; el modelo no inventa un destino para esa parte, solo la mide. Caso: base general 0, base del ahorro 1.000 euros y mínimo 5.550: 4.550 euros quedan sin base a la que imputarse. (`LeyEspanola/IRPF/Minimos.lean:478`)
+- [LIRPF 56.2] [LIRPF 63.1] — el art. 56.2 imputa el mínimo personal y familiar a las dos bases liquidables y no dice qué ocurre con la parte que excede de las dos. `Minimos.parteSinBase` la mide y el flujo la expone en `LiquidacionAutonomo.minimoSinBase`, pero no la traslada a ningún sitio: no reduce la cuota de los ejercicios siguientes ni la de este, y el texto tampoco lo manda. Caso: un autónomo con base liquidable general de 1.698 euros, base del ahorro de 1.000 y mínimo de 5.550: las dos cuotas íntegras son 0 y `minimoSinBase` es 2.852 euros, que no vuelven a aparecer en ningún paso posterior. (`LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`)
+- [LIRPF 56.2] — el art. 56.2 imputa a la base del ahorro «el resto» del mínimo sin decir qué ocurre si ese resto excede la propia base del ahorro; el modelo no inventa un destino para esa parte, solo la mide. Caso: base general 0, base del ahorro 1.000 euros y mínimo 5.550: 4.550 euros quedan sin base a la que imputarse. (`LeyEspanola/IRPF/Minimos.lean:528`)
 - [LIRPF 64] [LIRPF 64.1] [LIRPF 57.2] — * Los arts. 64 y 75 no fijan un importe mínimo de las anualidades ni exigen que superen el incremento de 1.980 €, de modo que la fórmula legal, aplicada con un importe muy bajo, rebaja la cuota sin que el contribuyente soporte apenas anualidad; el modelo lo resuelve con el criterio `Criterios.anualidadesRequierenImportePositivo` y no con una regla que el texto no da. Caso: un contribuyente con 30.000 euros de base liquidable general y una anualidad por alimentos de 100 euros: con el criterio por defecto la anualidad no altera la cuota, y con la lectura literal la escala se aplica por separado a los 100 euros y al resto, de modo que la cuota baja. (`LeyEspanola/IRPF/CuotaYEscalas.lean:3`)
 
 ## Fricciones de alcance entre preceptos
@@ -88,12 +97,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - [LIRPF 14.2] — el art. 14.1.b ya permite la opción para toda ayuda del Marco Nacional destinada a la primera instalación, sin exigir ese destino, de modo que la letra l) añade un supuesto y no restringe el anterior. Caso: ayuda del Marco Nacional para la primera instalación destinada a maquinaria: cabe imputarla por cuartas partes por el art. 14.1.b aunque no se destine a capital de una sociedad agrícola. (`LeyEspanola/IRPF/ImputacionTemporal.lean:1196`)
 - [LIRPF 15.3] [LIRPF 50.1] [LIRPF 51] — el art. 15.3 y el art. 50.1 enumeran las reducciones de la base liquidable de forma distinta (el 15.3 habla de «dependencia y envejecimiento y pensiones compensatorias» y el 50.1 de los arts. 51, 53, 54, 55 y la disposición adicional undécima); se sigue la enumeración del art. 50.1, que es la regla de cálculo. Caso: una reducción por aportaciones a un plan de pensiones no es «de dependencia o envejecimiento», pero el art. 50.1 la incluye en la base liquidable general. (`LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:3`)
 - [LIRPF 31.1] [LIRPF 32.2] [LIRPF 31] [LIRPF 2.3] [LIRPF 30.1] — * Los límites del art. 31.1.3.ª.b).a´) y c) del texto consolidado de la LIRPF son 150.000, 75.000 y 150.000 euros, pero la DT 32.ª los fija en 250.000, 125.000 y 250.000 para los ejercicios 2016 a 2027. El RIRPF, en su art. 32.2, sigue redactado con las cifras legales sin actualizar. El módulo aplica la disposición transitoria, que es norma legal posterior y especial. Caso: en 2026 un contribuyente con 200.000 € de rendimientos íntegros no agrícolas no está excluido de los módulos (200.000 ≤ 250.000), mientras que con el texto del art. 31 sin la DT 32.ª sí lo estaría (200.000 > 150.000). (`LeyEspanola/IRPF/ActividadesEconomicas.lean:3`)
+- [LIRPF 32.2] [LIRPF 30.2] [LIRPF 26.1] — el art. 32.2.2.º.a) declara la reducción de 2.000 euros incompatible con la regla 4.ª del art. 30.2 —el gasto de difícil justificación—, que el art. 30.2.4.ª permite en la misma modalidad simplificada. El RIRPF no resuelve el choque como prohibición sino como opción del contribuyente: el porcentaje del 5 por ciento «no resultará de aplicación … cuando el contribuyente opte por la aplicación de la reducción prevista en el artículo 26.1 de este Reglamento» (art. 30.2.ª, párrafo 2.º, que remite a la reducción del art. 32.2.1.º de la Ley). `ActividadesEconomicas` lo resuelve en `cumpleRequisitoA` con el campo `aplicaRegla4Art30_2`, que el flujo deriva del gasto efectivamente practicado, y el flujo declara la opción en `DatosActividadEconomica.optaPorLaReduccion32_2`: en la simplificada se toma el 5 por ciento o los 2.000 euros, y optar por la reducción exige además cumplir los requisitos del número 2.º del art. 32.2 ([RIRPF 26.1]). Caso: 30.000 euros de ingresos y 6.000 de gastos, con rentas no exentas por encima de 12.000. Sin optar por la reducción, el 5 por ciento da 1.200 euros de gasto, el rendimiento neto previo es 22.800 y la del número 3.º no procede; optando por la reducción, el gasto de difícil justificación es 0, el rendimiento neto previo es 24.000 y la reducción de 2.000 lo deja en 22.000, 800 euros menos. (`LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`)
 - [LIRPF 42.3] [LIRPF 42.2] [LIRPF 1.25] —  Caso: las primas de un seguro de enfermedad satisfechas por la empresa se valoran por su coste para el pagador conforme a la letra d) —sin perjuicio de la exención del art. 42.3.c)—, porque las letras e) y f) que la letra d) invoca no figuran en el apartado 2. (`LeyEspanola/IRPF/RentasEnEspecie.lean:3`)
 - [LIRPF 50.1] [LIRPF 63.1] [LIRPF 48] — la base liquidable general es un saldo con signo en el módulo que la calcula y un importe sin signo en el módulo que grava. `BaseImponibleYLiquidable.BaseLiquidable.general` es un `Saldo`, porque el art. 50.1 permite que la base imponible general sea negativa y que esa pérdida se compense en los cuatro ejercicios siguientes; `CuotaYEscalas.BasesLiquidables.general` es un `Centimos`, porque los arts. 63.1 y 74.1 solo aplican la escala a una base efectiva. El flujo pasa de una a otra con `partePositiva`, y solo en el paso del gravamen: la pérdida sigue guardada en `Liquidacion.baseLiquidable`. Caso: base imponible general de −1.000 euros y base del ahorro de 8.000. La base liquidable general es −1.000 euros y se conserva como tal en `baseLiquidable`; los arts. 63.1 y 74.1 la ven como 0 y el mínimo personal y familiar entero pasa a la base del ahorro. El flujo no puede, por sí solo, decidir cuánto de esa pérdida se compensa en el ejercicio siguiente. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
+- [LIRPF 50.1] [LIRPF 63.1] [LIRPF 48] — la base liquidable general es un saldo con signo en el módulo que la calcula y un importe sin signo en el módulo que grava. `BaseImponibleYLiquidable.BaseLiquidable.general` es un `Saldo`, porque el art. 50.1 permite que la base imponible general sea negativa y que esa pérdida se compense en los cuatro ejercicios siguientes; `CuotaYEscalas.BasesLiquidables.general` es un `Centimos`, porque los arts. 63.1 y 74.1 solo aplican la escala a una base efectiva. El flujo pasa de una a otra con `partePositiva`, y solo en el paso del gravamen: la pérdida sigue guardada en `LiquidacionAutonomo.baseLiquidable`. Caso: un autónomo en la modalidad normal con 20.000 euros de ingresos y 25.000 de gastos tiene una base imponible general de −5.000; los arts. 63.1 y 74.1 la ven como 0 y el mínimo personal y familiar entero pasa a la base del ahorro. (`LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`)
 - [LIRPF 56.2] [LIRPF 63.1] — el reparto del mínimo personal y familiar del art. 56.2 se calcula dos veces. `Minimos.repartoArt56` da la parte de la base general y la del ahorro sin limitar la segunda por la base del ahorro, y por eso `Minimos.parteSinBase` mide aparte lo que no encuentra base; `CuotaYEscalas.minimoEnGeneral` y `minimoEnAhorro` repiten el reparto limitando cada parte por su base liquidable, que es lo que necesitan los arts. 63.1.2.º y 74.1.2.º para calcular la cuota. Las dos versiones coinciden en la parte general (`repartoArt56_coincideConLaCuotaGeneral`) y difieren exactamente en el tope de la base del ahorro (`repartoArt56_acotaLaParteDelAhorro`). Caso: base liquidable general 0, base del ahorro 1.000 euros y mínimo 5.550. `repartoArt56` imputa 5.550 euros a la base del ahorro y `minimoEnAhorro` solo 1.000: las dos son fieles al texto y describen cosas distintas, pero solo la segunda sirve para calcular la cuota. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
 - [LIRPF 68] [LIRPF 68.3] [LIRPF 67.1] — las deducciones de los apartados 2, 3, 4 y 5 del art. 68 se reparten entre la cuota íntegra estatal y la autonómica, y cada módulo lo calcula por su cuenta con una regla distinta para el céntimo impar. `Deducciones.DeduccionesArt68.totalEstatal` resta del Estado `aplicarPB x 5000`, que es la mitad truncada, de modo que a la comunidad le toca la mitad redondeada al alza. `CuotaYEscalas` trae el mismo reparto en `mitadDeduccionesEstatal` y `mitadDeduccionesAutonomica`, pero con `Criterios.centimoImparDeLaMitadAlEstado := true` por defecto, que da la mitad truncada a la comunidad y la alzada al Estado: justo al revés. Encadenar los dos valores por defecto resta una vez menos el céntimo impar, y el contribuyente paga un céntimo de más. El flujo recibe la bifurcación en `Criterios.centimoImparDelArt68ALaComunidad`, que por defecto cierra el reparto (`elArt68SeRestaUnaSolaVez`); con `false` se pierde el céntimo, como demuestra `elRepartoPorDefectoPierdeElCentimoImpar`. Caso: 5 céntimos de base de donativos del art. 68.3. Con el reparto del flujo el Estado resta `aplicarPB 5 5000 = 2` y la comunidad `(5+1)/2 = 3`, y se deducen los 5. Si la cuota líquida autonómica se calcula con el criterio por defecto de `CuotaYEscalas`, la comunidad resta `5/2 = 2` y solo se deducen 4: falta un céntimo. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
+- [LIRPF 68] [LIRPF 68.3] [LIRPF 67.1] — las deducciones de los apartados 2 a 5 del art. 68 se reparten entre la cuota íntegra estatal y la autonómica, y cada módulo lo hace con una regla distinta para el céntimo impar. `Deducciones.DeduccionesArt68.totalEstatal` resta del Estado `aplicarPB x 5000`, que es la mitad truncada, de modo que a la comunidad le toca la mitad alzada; `CuotaYEscalas` trae el mismo reparto en `mitadDeduccionesEstatal` y `mitadDeduccionesAutonomica`, pero con `Criterios.centimoImparDeLaMitadAlEstado := true` por defecto, que da la mitad truncada a la comunidad y la alzada al Estado, justo al revés. Encadenar los dos valores por defecto resta un céntimo de menos y el contribuyente paga un céntimo de más. El flujo recibe la bifurcación en `Criterios.centimoImparDelArt68ALaComunidad`, que por defecto cierra el reparto (`elArt68SeRestaUnaSolaVez`); con `false` se pierde el céntimo (`elRepartoPorDefectoPierdeElCentimoImpar`). Caso: 5 céntimos de base de donativos del art. 68.3. Con el reparto del flujo el Estado resta `aplicarPB 5 5000 = 2` y la comunidad `(5 + 1) / 2 = 3`, y se deducen los 5; con el criterio por defecto de `CuotaYEscalas` la comunidad resta 2 y solo se deducen 4. (`LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`)
 - [LIRPF 68.6] [LIRPF 67.1] — * La deducción por alquiler de la vivienda habitual del art. 68.6, vigente desde 2026, se resta íntegra de la cuota íntegra estatal (art. 67.1.a), mientras que la del régimen transitorio de la DT 15.ª se rige por la redacción a 31 de diciembre de 2014, que la repartía entre las dos cuotas. Además, el art. 68.6 y la DT 15.ª son incompatibles para la misma vivienda y período. Caso: quien celebró el contrato en 2014 no puede aplicar el art. 68.6 por esa vivienda, y quien lo celebró en 2024 no puede aplicar la DT 15.ª. (`LeyEspanola/IRPF/Deducciones.lean:3`)
 - [LIRPF 73] [LIRPF 62] [LIRPF 74.1] [LIRPF 76] — la escala autonómica general llega vacía por defecto. `CuotaYEscalas.EscalasAutonomicas` se declara con `general := []`, de modo que la cuota íntegra autonómica del art. 73 de un escenario que no fije la escala es cero, aunque la cuota íntegra estatal del art. 62 sea positiva. El flujo no puede rellenarla: el art. 74.1.1.º remite a las escalas aprobadas por cada comunidad conforme a la Ley 22/2009. Caso: el escenario `asalariadoSimple` con `escalas := {}` da una cuota íntegra estatal de 2.425,50 euros y una autonómica de 0, cuando la misma escala estatal aplicada como autonómica da 2.425,50 en las dos. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
+- [LIRPF 73] [LIRPF 74.1] [LIRPF 76] — la escala autonómica general llega vacía por defecto. `CuotaYEscalas.EscalasAutonomicas` se declara con `general := []`, de modo que la cuota íntegra autonómica del art. 73 de un escenario que no fije la escala es cero aunque la estatal sea positiva; el flujo no puede rellenarla porque el art. 74.1.1.º remite a las escalas aprobadas por cada comunidad. Caso: el escenario `profesionalSimplificada` con `escalas := {}` da una cuota íntegra autonómica de 0. (`LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`)
 - [LIRPF 99.5] [LIRPF 79.1] — el art. 99.5 limita qué retención es deducible y el art. 79.1.e) la resta sin mirar cómo se practicó. `PagosACuenta.retencionDeducible` aplica la elevación al íntegro del art. 99.5 y decide entre lo retenido y lo que debió retenerse según quién causó el defecto; `CuotaYEscalas.MinoracionesCuotaDiferencial` recibe el importe ya resuelto en sus campos y no llama a esa función, de modo que el encadenamiento es responsabilidad del flujo y ningún módulo lo comprueba. Caso: una paga de 3.000 euros de una Administración Pública satisfecha sin retención por error de la habilitación. El flujo debe pasar a `retencionesEIngresosACuenta` el resultado de `retencionDeducible`, que es 0; si pasa la retención que debió practicarse, 570 euros, la cuota diferencial baja en esa cuantía. (`LeyEspanola/IRPF/Liquidacion.lean:12`)
 - [LIRPF DA33.2] [LIRPF DA33.7] — * [LIRPF DA33.2] [LIRPF DA33.7] La DA 33.2 exime los premios de importe «igual o inferior» a la cuantía exenta, mientras que la DA 33.7 libera de autoliquidar solo los premios de cuantía «inferior al importe exento»: un premio de exactamente 40.000 € está exento y, leído al pie de la letra, obliga a presentar autoliquidación por cuota cero si no se practicó retención. Caso: décimo de 20 € premiado con 40.000 € sin retención: la base imponible es 0 y `DebeAutoliquidar` es verdadero. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:3`)
 - [LIRPF DA33.7] — el apartado libera de autoliquidar los premios de cuantía «inferior» al importe exento, mientras que el apartado 2 exime los de importe «igual o inferior»; el criterio `Criterios.exentoIgualObligaAutoliquidar` parametriza ambos extremos (`true` = literal, obliga por cuota cero; `false` = no obliga). Caso: premio de 40.000 euros sin retención: con `c.exentoIgualObligaAutoliquidar = true` la obligación existe; con `false`, no. (`LeyEspanola/IRPF/ValoracionYLoterias.lean:941`)
@@ -107,6 +120,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 | Real Decreto 439/2007, de 30 de marzo, por el que se aprueba el Reglamento del Impuesto sobre la Renta de las Personas Físicas y se modifica el Reglamento de Planes y Fondos de Pensiones, aprobado por Real Decreto 304/2004, de 20 de febrero (BOE-A-2007-6820) | [LIRPF 7] [LIRPF 14.1] [LIRPF 14.3] [LIRPF 16.2] [LIRPF 17.1] [LIRPF 18.2] [LIRPF 19.2] [LIRPF 23.1] [LIRPF 23.2] [LIRPF 23.3] [LIRPF 25.3] [LIRPF 26.2] [LIRPF 29.2] [LIRPF 30.1] [LIRPF 30.2] [LIRPF 31.1] [LIRPF 32.1] [LIRPF 32.2] [LIRPF 35.1] [LIRPF 37.1] [LIRPF 38.1] [LIRPF 38.2] [LIRPF 38.3] [LIRPF 42.3] [LIRPF 43.1] [LIRPF 51.3] [LIRPF 51.4] [LIRPF 51.5] [LIRPF 60.3] [LIRPF 68.2] [LIRPF 68.4] [LIRPF 81.5] [LIRPF 81bis.4] [LIRPF 90.1] [LIRPF 90.3] [LIRPF 92.8] [LIRPF 93.1] [LIRPF 93.2] [LIRPF 93.3] [LIRPF 94.1] [LIRPF 94.3] [LIRPF 95bis.2] [LIRPF 95bis.4] [LIRPF 95bis.6] [LIRPF 96.1] [LIRPF 96.2] [LIRPF 96.3] [LIRPF 97.6] [LIRPF 98.5] [LIRPF 99.2] [LIRPF 99.3] [LIRPF 99.7] [LIRPF 99.8] [LIRPF 99.10] [LIRPF 100.1] [LIRPF 100.2] [LIRPF 100.5] [LIRPF 101.1] [LIRPF 101.2] [LIRPF 101.5] [LIRPF 101.6] [LIRPF 101.11] [LIRPF 104.2] [LIRPF 104.3] [LIRPF 104.4] [LIRPF 104.5] [LIRPF 105.1] [LIRPF 105.2] [LIRPF DA3] [LIRPF DA10.4] [LIRPF DA10.5] [LIRPF DA10.6] [LIRPF DA11.2] [LIRPF DA13.1] [LIRPF DA13.2] [LIRPF DA13.3] [LIRPF DA13.4] [LIRPF DA13.5] [LIRPF DA13.6] [LIRPF DA13.7] [LIRPF DA22] [LIRPF DA26.3] [LIRPF DA26.6] [LIRPF DA31.2] [LIRPF DA35.2] [LIRPF DA35.3] [LIRPF DA42.1] [LIRPF DA42.4] [LIRPF DA45.2] [LIRPF DA47.2] [LIRPF DA47.3] [LIRPF DA56.1] [LIRPF DA56.2] [LIRPF DA57.2] [LIRPF DA58.6] [LIRPF DA64.1] [LIRPF DA67.1] [LIRPF DT19.1] [LIRPF DF2.10] [LIRPF DF2.18] [LIRPF DF2.22] [LIRPF DF3.2] [LIRPF DF3.5] [LIRPF DF3.6] [LIRPF DF5.2] [LIRPF DF5.3] [LIRPF DF5.5] [LIRPF DF5.6] |
 
 ## Decisiones por artículo
+
+
+### Artículo 2
+
+#### Interpretación · [LIRPF 2.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/Disposiciones.lean:3`
+- **Decisión:** la DA 37.ª exige que el inmueble se haya adquirido «a partir de la entrada en vigor del Real Decreto-Ley 18/2012», que el texto no fecha; se toma el 12 de mayo de 2012, día de su publicación en el BOE, porque los reales decretos-leyes entran en vigor el día de su publicación salvo que dispongan otra cosa.
+- **Caso:** un inmueble comprado el 11 de mayo de 2012 no entra en la exención del 50 por ciento y uno comprado el 12 de mayo sí.
+- **Fuente:** Real Decreto-ley 18/2012, de 11 de mayo, de medidas urgentes para la reducción del déficit público, publicado en el BOE de 12 de mayo de 2012 (https://www.boe.es/buscar/doc.php?id=BOE-A-2012-6376) y art. 2.1 del Código Civil.
 
 
 ### Artículo 4
@@ -244,7 +267,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 7] · `Criterios.ventanaDeLaDT22IncluyeElUltimoDia`
 
-- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:134`
+- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:149`
 - **Bifurcación:** DT 22.ª.1: los despidos comprendidos son los producidos «desde la entrada en vigor del Real Decreto-ley 3/2012 ... y hasta el día de la entrada en vigor de la Ley, de medidas urgentes para la reforma del mercado laboral». `false` = el último día queda fuera del régimen, porque desde esa fecha rige ya la Ley 3/2012 (lectura adoptada); `true` = el día de la entrada en vigor se incluye. Caso: un despido comunicado el mismo día de la entrada en vigor de la Ley 3/2012 con reconocimiento de improcedencia: con `false` queda fuera de la DT 22.ª.1 y solo cabe el art. 7.e); con `true`, se le aplica la exención de la DT 22.ª.1. Fuente: BOE-A-2006-20764, DT 22.ª, apartado 1, y nota de la disposición final 11.2 de la Ley 3/2012, de 6 de julio, que lo añade «con efectos desde el 12 de febrero de 2012».
 - **Lectura por defecto:** `false`
 - **Caso:** un despido comunicado el mismo día de la entrada en vigor de la Ley 3/2012 con reconocimiento de improcedencia: con `false` queda fuera de la DT 22.ª.1 y solo cabe el art. 7.e); con `true`, se le aplica la exención de la DT 22.ª.1.
@@ -270,6 +293,56 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 
 ### Artículo 9
+
+#### Laguna · [LIRPF 9] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** * El art. 9.A.3.a).2.º dispone que, «si en un mismo día se produjeran ambas circunstancias, la cuantía aplicable será la que corresponda según el mayor número de vuelos realizados», sin decir qué cuantía rige cuando el número de vuelos en España y al extranjero coincide. Se adopta la del territorio español, por ser la que el precepto hace aplicable cuando no hay un mayor número de vuelos al extranjero.
+- **Caso:** un piloto con un vuelo en España y otro al extranjero el mismo día aplica 36,06 euros; con dos vuelos al extranjero y uno en España aplica 66,11 euros.
+- **Fuente:** art. 9.A.3.a).2.º del RD 439/2007, que no resuelve el empate (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
+
+#### Interpretación · [LIRPF 9] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** El art. 9.A.3.a).1.º exceptúa «los importes que se justifiquen» de estancia, y para los conductores de vehículos de transporte de mercancías por carretera añade que «no precisarán justificación en cuanto a su importe los gastos de estancia que no excedan de 15 euros diarios» (25 en el extranjero). Se interpreta que, sin justificante, solo esos conductores exceptúan hasta el límite diario, y que con justificante se exceptúa el importe acreditado sin tope; en ambos casos la estancia exige que se haya pernoctado, porque el precepto la regula en el número 1.º.
+- **Caso:** un conductor con 20 euros diarios de estancia y sin factura exceptúa 15 euros al día en España; un comercial con los mismos 20 euros y sin factura no exceptúa nada.
+- **Fuente:** art. 9.A.3.a).1.º del RD 439/2007 (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
+
+#### Interpretación · [LIRPF 9] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** El art. 9.A.3.a).2.º sitúa las cuantías del personal de vuelo («36,06 euros diarios [...] o 66,11 euros diarios») dentro del número 2.º, que se abre «cuando no se haya pernoctado». Se interpreta que esas cuantías solo sustituyen a las generales en el caso sin pernocta, y que con pernocta rige el número 1.º (53,34 y 91,35 euros).
+- **Caso:** un piloto con pernocta en España exceptúa 53,34 euros diarios de manutención y sin pernocta 36,06; al extranjero, 91,35 y 66,11.
+- **Fuente:** art. 9.A.3.a).1.º y 2.º del RD 439/2007 (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
+
+#### Interpretación · [LIRPF 9] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** El art. 9.A.3 excluye la dieta «cuando se trate de desplazamiento y permanencia por un período continuado superior a nueve meses» y añade que «no se descontará el tiempo de vacaciones, enfermedad u otras circunstancias que no impliquen alteración del destino». Se interpreta, de un lado, que la permanencia se mide por el tiempo transcurrido y no por el tiempo de trabajo efectivo, de modo que las vacaciones y las bajas por enfermedad no la interrumpen ni se descuentan; y, de otro, que el período es superior a nueve meses en cuanto se añade un solo día al noveno mes.
+- **Caso:** un desplazamiento de nueve meses con un mes de vacaciones sigue siendo de nueve meses (no se descuenta) y todavía se exceptúa; uno de nueve meses y un día ya está sujeto a gravamen.
+- **Fuente:** art. 9.A.3 del RD 439/2007, que usa «superior a nueve meses» y ordena no descontar las vacaciones ni la enfermedad (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
+
+#### Criterio · [LIRPF 9] · `Criterios.aplicaLaRevisionDeDietas`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:288`
+- **Bifurcación:** Art. 9.A.2.b) y B.1.a): ¿se aplica la cuantía de 0,19 euros por kilómetro que figura en el Reglamento o la de 0,26 euros con que la revisó la Orden HFP/792/2023? `true` = 0,26 euros (cuantía vigente, adoptada); `false` = 0,19 euros (texto consolidado del Reglamento). Caso: 100 kilómetros de desplazamiento en vehículo privado exceptúan 26 euros con `true` y 19 euros con `false`. Fuente: art. 9.A.2.b) del RD 439/2007 y art. único.1 y 2 de la Orden HFP/792/2023, de 12 de julio (https://www.boe.es/buscar/doc.php?id=BOE-A-2023-16461), que dispone que «se excluirá la cantidad que resulte de multiplicar 0,26 euros por el número de kilómetros recorridos».
+- **Lectura por defecto:** `true`
+- **Caso:** 100 kilómetros de desplazamiento en vehículo privado exceptúan 26 euros con `true` y 19 euros con `false`.
+- **Fuente:** art. 9.A.2.b) del RD 439/2007 y art. único.1 y 2 de la Orden HFP/792/2023, de 12 de julio (https://www.boe.es/buscar/doc.php?id=BOE-A-2023-16461), que dispone que «se excluirá la cantidad que resulte de multiplicar 0,26 euros por el número de kilómetros recorridos».
+
+#### Interpretación · [LIRPF 9] · `def estanciaExceptuada`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:369`
+- **Decisión:** con justificante se exceptúa el importe acreditado aunque supere la cuantía diaria del conductor, porque el precepto exceptúa «los importes que se justifiquen» y la cuantía del conductor solo suple la falta de justificación.
+- **Caso:** un conductor con 40 euros justificados de estancia y pernocta exceptúa 40; sin factura, 15 al día en España; sin pernocta, nada en ninguno de los dos casos.
+- **Fuente:** art. 9.A.3.a).1.º y 2.º del RD 439/2007 (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
+
+#### Laguna · [LIRPF 9] · `def Desplazamiento.ambitoDelMayorNumeroDeVuelos`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:489`
+- **Decisión:** el precepto no resuelve el empate; se adopta el territorio español, porque la cuantía del extranjero exige un mayor número de vuelos.
+- **Caso:** un vuelo en cada territorio aplica 36,06 euros y dos al extranjero frente a uno en España aplican 66,11 euros.
+- **Fuente:** art. 9.A.3.a).2.º del RD 439/2007 (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
 
 #### Simplificación · [LIRPF 9.1] · `(módulo)`
 
@@ -337,6 +410,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF 11] · `(módulo)`
 
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** Los importes van en céntimos de euro y los porcentajes en puntos básicos, con división entera truncada, como el resto de `LeyEspanola/IRPF/`.
+- **Caso:** los 3.600 euros de intereses y reparación del caso completo, prorrateados a 300 días de 366, dan 295.081 céntimos (2.950,81 euros) y no 295.082 (2.950,82 euros).
+- **Fuente:** `LeyEspanola/IRPF/Tipos.lean`, que documenta la convención con el art. 11 de la Ley 46/1998, de 17 de diciembre, sobre introducción del euro (redondeo al céntimo más próximo).
+
+#### Simplificación · [LIRPF 11] · `(módulo)`
+
 - **Dónde:** `LeyEspanola/IRPF/CapitalMobiliario.lean:3`
 - **Decisión:** Todos los importes van en céntimos de euro y los porcentajes en puntos básicos, con la misma convención de división entera truncada que el resto de `LeyEspanola/IRPF/`.
 - **Caso:** el 8 % de una anualidad de 1.000,00 € (100.000 céntimos) da 8.000 céntimos, y el 25 % de 1.000,01 € da 25.000 céntimos, no 25.000,25.
@@ -376,6 +456,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** Los importes van en céntimos de euro y los porcentajes en puntos básicos, con división entera truncada, como el resto de `LeyEspanola/IRPF/`.
 - **Caso:** una parte de ganancia anterior al 20 de enero de 2006 de 3,33 € (333 céntimos) reducida en el 11,11 por ciento da 36 céntimos y no 37; la diferencia de un céntimo no alcanza ninguno de los umbrales de años ni el límite de 400.000 euros, que se comprueban sobre importes sin redondeo.
 - **Fuente:** `LeyEspanola/IRPF/Tipos.lean`, que documenta la convención con el art. 11 de la Ley 46/1998, de 17 de diciembre, sobre introducción del euro (redondeo al céntimo más próximo); BOE-A-2006-20764, DT 9.ª, apartados 1 y 2, que no fija regla de redondeo de los coeficientes.
+
+#### Simplificación · [LIRPF 11] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** Todos los importes van en céntimos de euro y los porcentajes en puntos básicos, con división entera truncada, como el resto de `LeyEspanola/IRPF/`.
+- **Caso:** el 5 por ciento de un rendimiento neto de 39.999,99 euros da 199.999 céntimos y no 200.000, porque la división entera trunca los 0,95 céntimos que faltan para el tope de 2.000 euros.
+- **Fuente:** Ley 46/1998, de 17 de diciembre, sobre introducción del euro, art. 11 (redondeo al céntimo más próximo), y `LeyEspanola/IRPF/Tipos.lean`, donde se fija la misma convención.
 
 #### Simplificación · [LIRPF 11] · `(módulo)`
 
@@ -446,6 +533,27 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** una actividad económica cuyo ingreso se devenga en 2024 y se cobra en 2025: el modelo toma el período que le da la normativa del Impuesto sobre Sociedades, no el del cobro ni el de la exigibilidad.
 - **Fuente:** BOE-A-2006-20764, art. 14.1.b; la norma remitida (Ley 27/2014, del Impuesto sobre Sociedades) queda fuera de este capítulo.
 
+#### Simplificación · [LIRPF 14.2] [LIRPF 23.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** La cuota anual de amortización del inmueble se prorratea por los días arrendados, en lugar de aplicar el porcentaje a la base ya prorrateada. Las dos lecturas dan el mismo importe salvo el céntimo de truncamiento.
+- **Caso:** una base de 147.000 euros alquilada 300 días de 2024 da 361.475 céntimos por las dos vías (4.410 euros al 3 por ciento del techo, prorrateados a 300/366, y 3 por ciento de 120.491,80 euros).
+- **Fuente:** art. 14.2.a) del RD 439/2007, que fija el 3 por ciento «en cada año», y art. 23.1.b) LIRPF.
+
+#### Interpretación · [LIRPF 14.2] [LIRPF 35.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** El art. 14.2.a) habla del «coste de adquisición satisfecho» sin decir si comprende los gastos e impuestos de la adquisición. Se interpreta que sí los comprende, como el valor de adquisición del art. 35.1 de la Ley, porque el coste satisfecho por el contribuyente es el desembolso total.
+- **Caso:** dos pisos de 200.000 euros de precio, uno adquirido con 16.000 euros de ITP y notaría: la base de amortización del primero es 200.000 euros (6.000 de amortización anual) y la del segundo 216.000 (6.480).
+- **Fuente:** art. 14.2.a) del RD 439/2007, art. 35.1 LIRPF («el importe real por el que dicha adquisición se hubiera efectuado» más «los gastos y tributos ... satisfechos por el adquirente») y Manual práctico de Renta 2025 de la AEAT.
+
+#### Interpretación · [LIRPF 14.2] [LIRPF 14.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** El art. 14.2.b) presume la efectividad de la amortización del mobiliario «cuando, en cada año, no exceda del resultado de aplicar a los costes de adquisición satisfechos los coeficientes de amortización»; no menciona el período máximo de la tabla. Repartir el coste en más años que ese período no anula la cuota: solo la reduce, y sigue sin exceder del coeficiente.
+- **Caso:** un mobiliario de 3.000 euros con coeficiente del 10 por ciento repartido en 21 años se amortiza a 142,85 euros anuales (el 4,76 por ciento, por debajo del 10) y no a cero.
+- **Fuente:** art. 14.2.b) y art. 14.1 del RD 439/2007.
+
 #### Simplificación · [LIRPF 14.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/ImputacionTemporal.lean:3`
@@ -505,6 +613,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** ayuda del Marco Nacional para la primera instalación destinada a maquinaria: cabe imputarla por cuartas partes por el art. 14.1.b aunque no se destine a capital de una sociedad agrícola.
 - **Fuente:** BOE-A-2006-20764, arts. 14.1.b y 14.2.l (texto consolidado, BOE 25/11/2026).
 
+#### Interpretación · [LIRPF 14.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** El art. 14.2.a) aplica el 3 por ciento «sobre el mayor de los siguientes valores: el coste de adquisición satisfecho o el valor catastral, sin incluir en el cómputo el del suelo», y el párrafo siguiente calcula el suelo desconocido prorrateando el coste entre los valores catastrales del suelo y de la construcción. Se interpreta que cada una de las dos magnitudes que se comparan excluye su propio suelo —del coste, el suelo en él incluido, conocido o prorrateado; del valor catastral, el valor catastral del suelo—, y no que un solo suelo se descuente de las dos.
+- **Caso:** inmueble con coste de 300.000 euros y valor catastral de 400.000 (40.000 de suelo y 360.000 de construcción), con el suelo del coste desconocido: el suelo prorrateado es 30.000, la base es el mayor de 270.000 (coste sin suelo) y 360.000 (catastral sin suelo), esto es 360.000 euros, y la amortización 10.800 euros; descontando un solo suelo de las dos magnitudes saldrían 11.100 o 12.000 euros.
+- **Fuente:** art. 14.2.a) del RD 439/2007 (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
+
 #### Interpretación · [LIRPF 14.3] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/ImputacionTemporal.lean:3`
@@ -542,15 +657,29 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 17
 
-#### Interpretación · [LIRPF 17] · `(módulo)`
+#### Simplificación · [LIRPF 17] [LIRPF 17.2] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:3`
-- **Decisión:** La DT 12.ª remite a «la reducción prevista en el artículo 17 del texto refundido ... vigente a 31 de diciembre de 2006» sin reproducir su cuantía ni sus requisitos. El porcentaje se recibe como parámetro (`porcentaje`), con el 40 por ciento como valor del régimen anterior, y la reducción se aplica solo a las prestaciones percibidas en forma de capital.
+- **Decisión:** La reducción del art. 17 del texto refundido de 2004 exigía además «que hayan transcurrido más de dos años desde la primera aportación»; el módulo no recibe la fecha de la primera aportación y aplica la reducción a toda prestación en forma de capital que entre en el régimen transitorio.
+- **Caso:** una prestación en forma de capital por una contingencia de 2005 con primera aportación de 2004 se reduce en el 40 por ciento, igual que si la aportación fuera de 2006.
+- **Fuente:** art. 17.2.b) del texto refundido aprobado por el Real Decreto Legislativo 3/2004 (BOE-A-2004-4347), transcrito en la primera entrada de `Interpretaciones`, y LIRPF DT 12.ª.1 y DT 12.ª.2, que remiten a él «en su caso».
+
+#### Interpretación · [LIRPF 17] [LIRPF 17.2] [LIRPF 16.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:3`
+- **Decisión:** La DT 12.ª remite a «la reducción prevista en el artículo 17 del texto refundido ... vigente a 31 de diciembre de 2006» sin reproducir su cuantía ni sus requisitos: el 40 por ciento y la exigencia de percibir la prestación en forma de capital están en el art. 17.2.b) de ese texto refundido, que no está en `fuentes/` y se ha comprobado en el BOE. El porcentaje se recibe como parámetro (`porcentaje`), con el 40 por ciento como valor del régimen anterior, y la reducción se aplica solo a las prestaciones percibidas en forma de capital.
 - **Caso:** 100.000 € de prestación en forma de capital correspondientes a aportaciones de 2005 se reducen en 40.000 €; percibidos como renta vitalicia, la reducción es cero aunque la contingencia sea de 2005.
-- **Fuente:** BOE-A-2006-20764, exposición de motivos IV: «se elimina la reducción del 40 por ciento anteriormente vigente para las retiradas del sistema del capital acumulado en forma de pago único», en relación con la DT 12.ª, apartados 1 y 2, y su inciso «en su caso».
+- **Fuente:** art. 17.2.b) del texto refundido aprobado por el Real Decreto Legislativo 3/2004, de 5 de marzo (BOE-A-2004-4347, https://www.boe.es/buscar/act.php?id=BOE-A-2004-4347&tn=1): «El 40 por ciento de reducción en el caso de las prestaciones establecidas en el artículo 16.2.a) de esta ley, excluidas las previstas en el apartado 5.o, que se perciban en forma de capital, siempre que hayan transcurrido más de dos años desde la primera aportación»; y BOE-A-2006-20764, exposición de motivos IV («se elimina la reducción del 40 por ciento anteriormente vigente para las retiradas del sistema del capital acumulado en forma de pago único»), en relación con la DT 12.ª, apartados 1 y 2, y su inciso «en su caso».
 
 
 ### Artículo 18
+
+#### Simplificación · [LIRPF 18] [LIRPF 84] [LIRPF 61.2] [LIRPF 56] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** El mínimo personal y familiar, el importe de las retribuciones en especie y las reducciones de los arts. 18 y 19 de la Ley se reciben ya calculados, porque sus reglas están en la Ley y no en el Reglamento.
+- **Caso:** el art. 84 ordena aplicar el título V de la Ley con dos especialidades (no computar la circunstancia del art. 61.2.ª y computar los descendientes por mitad); el módulo recibe el mínimo ya determinado y solo aplica esas dos especialidades.
+- **Fuente:** LIRPF arts. 56 a 61 y RIRPF art. 84 (BOE-A-2006-20764 y BOE-A-2007-6820).
 
 #### Simplificación · [LIRPF 18.2] · `(módulo)`
 
@@ -611,6 +740,43 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 23
 
+#### Interpretación · [LIRPF 23.1] [LIRPF 13] [LIRPF 14.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** El art. 23.1.a) deduce «todos los gastos necesarios para la obtención de los rendimientos» y el art. 13 del Reglamento los enumera sin prorratearlos, pero la Administración solo admite la parte de cada gasto que corresponde a los días en que el inmueble estuvo arrendado: el gasto del tiempo en que el inmueble está a disposición del titular no es necesario para obtener el rendimiento. La lectura se extiende a las amortizaciones, que el art. 14.1 del Reglamento llama también gasto deducible. Se modela con el criterio `prorratearLosGastosPorLosDiasArrendados`, que por defecto prorratea por los días arrendados; con `false` se prorratea por los días de posesión, que es el máximo que admite cualquier lectura: el gasto de los días en que el inmueble no era del contribuyente no es gasto suyo.
+- **Caso:** un IBI de 600 euros y una amortización de 4.410 euros de un piso alquilado 182 días de 2025 se deducen por 299,17 y 2.198,95 euros con el criterio adoptado, y por 600 y 4.410 con el contrario.
+- **Fuente:** arts. 23.1.a) y 23.1.b) LIRPF, arts. 13.a) a h) y 14.1 del RD 439/2007, y Manual práctico de Renta 2025 de la AEAT, capítulo «Rendimientos del capital inmobiliario», que prorratea los gastos y la amortización por los días de arrendamiento cuando el inmueble ha estado a disposición del titular parte del año.
+
+#### Interpretación · [LIRPF 23.1] [LIRPF 14.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** El 3 por ciento del art. 23.1.b) y del art. 14.2.a) es el techo de la presunción de efectividad, no la cuota única: el precepto presume cumplido el requisito «si no excede» de ese resultado, de modo que el contribuyente puede amortizar menos y la cuota es un dato del inmueble, acotado por arriba en el 3 por ciento. El texto no fija porcentaje mínimo.
+- **Caso:** los 147.000 euros de base del caso al 1 por ciento dan 1.470 euros de amortización anual, no los 4.410 del techo; y un inmueble declarado al 10 por ciento se queda en esos 4.410.
+- **Fuente:** art. 23.1.b) LIRPF («se entiende que la amortización cumple el requisito de efectividad si no excede del resultado de aplicar el 3 por ciento») y art. 14.2.a) del RD 439/2007 («se considerará que las amortizaciones cumplen el requisito de efectividad ... cuando, en cada año, no excedan del resultado de aplicar el 3 por ciento»).
+
+#### Interpretación · [LIRPF 23.1] [LIRPF 14.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** La amortización acumulada no puede rebasar el valor que se amortiza: el art. 23.1.b) solo admite las cantidades que «respondan a su depreciación efectiva», y un bien ya amortizado por entero no se deprecia más. El texto no enuncia el tope; se toma como límite la base de la amortización, que es la magnitud que se está recuperando.
+- **Caso:** con 147.000 euros de base y 146.000 ya amortizados, la cuota del ejercicio es 1.000 euros y no los 4.410 de la anualidad; con la base entera amortizada es cero.
+- **Fuente:** art. 23.1.b) LIRPF («siempre que respondan a su depreciación efectiva») y art. 14.1 del RD 439/2007.
+
+#### Criterio · [LIRPF 23.1] · `Criterios.delLimite`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:312`
+- **Bifurcación:** Art. 23.1.a.1.º: las bifurcaciones del límite conjunto son las que documenta `LeyEspanola.IRPF.CapitalInmobiliario` (qué gastos consumen primero el margen de los rendimientos íntegros). Se reciben aquí para que la cadena de ejercicios aplique el mismo criterio. Caso: con 6.000 euros de intereses del ejercicio y 1.000 de exceso pendiente, el orden decide si pasa al año siguiente el exceso antiguo o el nuevo. Fuente: art. 23.1.a.1.º LIRPF y `LeyEspanola.IRPF.CapitalInmobiliario.Criterios`.
+- **Lectura por defecto:** `{}`
+- **Caso:** con 6.000 euros de intereses del ejercicio y 1.000 de exceso pendiente, el orden decide si pasa al año siguiente el exceso antiguo o el nuevo.
+- **Fuente:** art. 23.1.a.1.º LIRPF y `LeyEspanola.IRPF.CapitalInmobiliario.Criterios`.
+
+#### Criterio · [LIRPF 23.1] [LIRPF 13] · `Criterios.prorratearLosGastosPorLosDiasArrendados`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:320`
+- **Bifurcación:** Arts. 23.1.a) y 23.1.b): ¿se deduce el gasto y la amortización solo en la parte que corresponde a los días en que el inmueble estuvo arrendado o en la que corresponde a los días en que fue del contribuyente? `true` = por los días arrendados (lectura adoptada); `false` = por los días de posesión, porque ni el art. 23.1 ni los arts. 13 y 14 del Reglamento prorratean por el arrendamiento. En las dos lecturas quedan fuera los días en que el inmueble no era del contribuyente. Caso: un IBI de 600 euros de un piso alquilado 182 días de 2025, del que el contribuyente fue dueño todo el año, se deduce por 299,17 euros con `true` y por 600 con `false`; si solo fue suyo 182 días, también con `false` se queda en 299,17. Fuente: art. 23.1.a) LIRPF, arts. 13.a) a h) del RD 439/2007 y Manual práctico de Renta 2025 de la AEAT, capítulo «Rendimientos del capital inmobiliario».
+- **Lectura por defecto:** `true`
+- **Caso:** un IBI de 600 euros de un piso alquilado 182 días de 2025, del que el contribuyente fue dueño todo el año, se deduce por 299,17 euros con `true` y por 600 con `false`; si solo fue suyo 182 días, también con `false` se queda en 299,17.
+- **Fuente:** art. 23.1.a) LIRPF, arts. 13.a) a h) del RD 439/2007 y Manual práctico de Renta 2025 de la AEAT, capítulo «Rendimientos del capital inmobiliario».
+
 #### Simplificación · [LIRPF 23.1] [LIRPF 13] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:3`
@@ -625,6 +791,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Lectura por defecto:** `true`
 - **Caso:** 6.000 € de intereses y 1.000 € de exceso pendiente del año anterior, con 5.000 € de rendimientos íntegros: con `true` se deducen 5.000 € del ejercicio, pasan al año siguiente 1.000 € de este y el exceso antiguo envejece sin consumirse; con `false` se deduce primero el exceso antiguo y pasan 2.000 € del ejercicio.
 - **Fuente:** BOE-A-2006-20764, art. 23.1.a.1.º, y art. 13.a) del RD 439/2007, que limita el cómputo conjunto de cada año sin fijar el orden de consumo del exceso.
+
+#### Simplificación · [LIRPF 23.2] [LIRPF 23.1] [LIRPF 85] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** La reducción del art. 23.2 se aplica al rendimiento neto positivo del art. 23.1 y deja fuera la renta imputada del art. 85, que no es rendimiento del capital inmobiliario. La parte del rendimiento regularizada en un procedimiento de verificación, comprobación limitada o inspección se recibe como cero, porque el caso describe una autoliquidación sin regularizar.
+- **Caso:** un neto de 1.139,37 euros con la reducción general del 50 por ciento deja 569,69 euros, y los 324,59 de renta imputada se suman íntegros: el inmueble renta 894,28 euros y no los 731,98 que saldrían de reducir también la imputación.
+- **Fuente:** art. 23.2 LIRPF («el rendimiento neto positivo calculado con arreglo a lo dispuesto en el apartado anterior»), párrafos noveno y décimo, y `CapitalInmobiliario.reduccionPorArrendamientoDeVivienda`, que recibe la parte regularizada como parámetro.
 
 #### Simplificación · [LIRPF 23.2] · `(módulo)`
 
@@ -683,6 +856,16 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** Los importes van en céntimos de euro y los porcentajes en puntos básicos, con división entera truncada, como el resto de `LeyEspanola/IRPF/`.
 - **Caso:** un rendimiento neto de 3,33 € (333 céntimos) con la reducción del 30 por ciento del art. 23.3 da 99 céntimos (0,99 €) y no 100; la diferencia de un céntimo no altera ningún umbral del capítulo.
 - **Fuente:** `LeyEspanola/IRPF/Tipos.lean`, que documenta la misma convención con el art. 11 de la Ley 46/1998, de 17 de diciembre, sobre introducción del euro (redondeo al céntimo más próximo).
+
+
+### Artículo 24
+
+#### Simplificación · [LIRPF 24] [LIRPF 23.1] [LIRPF 85] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** El caso supone un arrendatario que no es el cónyuge ni un pariente, incluidos los afines, hasta el tercer grado, de modo que no se aplica el mínimo del art. 24. La regla se formaliza en `CapitalInmobiliario.rendimientoNetoConParentescoSaldo` y no se duplica aquí.
+- **Caso:** un piso de 90.000 euros de valor catastral y sin revisión catastral, alquilado al hermano, da 700 euros de rendimiento neto en el art. 23.1, pero el porcentaje medio efectivo del art. 24 —el 2 por ciento, que es la renta imputada del art. 85 sobre esos 90.000 euros— lo eleva a 1.800 euros.
+- **Fuente:** art. 24 LIRPF.
 
 
 ### Artículo 25
@@ -816,6 +999,14 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** retribución estipulada de 30.000 € y de mercado de 24.000 €: con `true` se deducen 24.000 €; con `false`, 0 €.
 - **Fuente:** LIRPF art. 30.2.2.ª (BOE-A-2006-20764): «se deducirán ... las retribuciones estipuladas con cada uno de ellos, siempre que no sean superiores a las de mercado».
 
+#### Criterio · [LIRPF 30.2] [LIRPF 32.2] · `Criterios.criteriosDeActividades`
+
+- **Dónde:** `LeyEspanola/IRPF/LiquidacionAutonomo.lean:277`
+- **Bifurcación:** Criterios del módulo de actividades económicas que el flujo hereda al cuantificar las reglas especiales del art. 30.2: manutención con o sin desplazamiento, retribución familiar por encima del valor de mercado y acumulación de los adicionales del art. 32.2.1.º. El flujo no los reinterpreta: los pasa tal cual, de modo que la bifurcación se decide una sola vez en el módulo que formaliza el precepto. Caso: con `acumulaAdicionales32_2 := false`, un autónomo con rendimiento neto de 10.000 euros y discapacidad del 33 por ciento deduce 6.498 euros de adicional en lugar de 9.998. Fuente: LIRPF art. 32.2.1.º (BOE-A-2006-20764): «Adicionalmente, el rendimiento neto de estas actividades económicas se minorará en las siguientes cuantías: a) ... b) ...».
+- **Lectura por defecto:** `{}`
+- **Caso:** con `acumulaAdicionales32_2 := false`, un autónomo con rendimiento neto de 10.000 euros y discapacidad del 33 por ciento deduce 6.498 euros de adicional en lugar de 9.998.
+- **Fuente:** LIRPF art. 32.2.1.º (BOE-A-2006-20764): «Adicionalmente, el rendimiento neto de estas actividades económicas se minorará en las siguientes cuantías: a) ... b) ...».
+
 
 ### Artículo 31
 
@@ -858,6 +1049,27 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** persona con discapacidad del 33 % y rendimiento neto de 10.000 €: con `true`, 2.000 + 6.498 + 3.500 = 11.998 €, cortados en 10.000 €; con `false`, 2.000 + 6.498 = 8.498 €.
 - **Fuente:** LIRPF art. 32.2.1.º (BOE-A-2006-20764): «Adicionalmente, el rendimiento neto de estas actividades económicas se minorará en las siguientes cuantías: a) ... b) ...».
 
+#### Fricción · [LIRPF 32.2] [LIRPF 30.2] [LIRPF 26.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`
+- **Decisión:** el art. 32.2.2.º.a) declara la reducción de 2.000 euros incompatible con la regla 4.ª del art. 30.2 —el gasto de difícil justificación—, que el art. 30.2.4.ª permite en la misma modalidad simplificada. El RIRPF no resuelve el choque como prohibición sino como opción del contribuyente: el porcentaje del 5 por ciento «no resultará de aplicación … cuando el contribuyente opte por la aplicación de la reducción prevista en el artículo 26.1 de este Reglamento» (art. 30.2.ª, párrafo 2.º, que remite a la reducción del art. 32.2.1.º de la Ley). `ActividadesEconomicas` lo resuelve en `cumpleRequisitoA` con el campo `aplicaRegla4Art30_2`, que el flujo deriva del gasto efectivamente practicado, y el flujo declara la opción en `DatosActividadEconomica.optaPorLaReduccion32_2`: en la simplificada se toma el 5 por ciento o los 2.000 euros, y optar por la reducción exige además cumplir los requisitos del número 2.º del art. 32.2 ([RIRPF 26.1]).
+- **Caso:** 30.000 euros de ingresos y 6.000 de gastos, con rentas no exentas por encima de 12.000. Sin optar por la reducción, el 5 por ciento da 1.200 euros de gasto, el rendimiento neto previo es 22.800 y la del número 3.º no procede; optando por la reducción, el gasto de difícil justificación es 0, el rendimiento neto previo es 24.000 y la reducción de 2.000 lo deja en 22.000, 800 euros menos.
+- **Fuente:** LIRPF art. 30.2.4.ª y art. 32.2.2.º.a) (BOE-A-2006-20764) y RIRPF art. 30.2.ª, párrafo 2.º (BOE-A-2007-6820): «No obstante, no resultará de aplicación dicho porcentaje de deducción cuando el contribuyente opte por la aplicación de la reducción prevista en el artículo 26.1 de este Reglamento».
+
+#### Laguna · [LIRPF 32.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`
+- **Decisión:** el art. 32.2.4.º prohíbe que el saldo de las reducciones del apartado 2 sea negativo, pero no dice qué ocurre con el exceso de la reducción cuando el rendimiento neto es menor, ni si ese exceso puede aplicarse en el ejercicio siguiente. El flujo acota la reducción al rendimiento neto positivo, que es la lectura que el texto permite, y pierde el exceso.
+- **Caso:** rendimiento neto de 1.500 euros y reducción de 2.000: se reducen 1.500 y los 500 restantes no aparecen en ningún ejercicio posterior.
+- **Fuente:** LIRPF art. 32.2.4.º (BOE-A-2006-20764).
+
+#### Interpretación · [LIRPF 32.2] · `def rentasNoExentas`
+
+- **Dónde:** `LeyEspanola/IRPF/LiquidacionAutonomo.lean:562`
+- **Decisión:** por «rentas» se toma el rendimiento neto de la actividad y las rentas netas del contribuyente en las demás fuentes, no los ingresos íntegros, porque el precepto mide el límite de la reducción que se practica sobre el neto.
+- **Caso:** un autónomo con 20.000 euros de ingresos y 12.000 de gastos tiene 8.000 de rentas y entra en el número 3.º; medido por los ingresos íntegros, 20.000, se quedaría fuera.
+- **Fuente:** LIRPF art. 32.2.3.º (BOE-A-2006-20764): «los contribuyentes con rentas no exentas inferiores a 12.000 euros, incluidas las de la propia actividad económica, podrán reducir el rendimiento neto de las actividades económicas».
+
 
 ### Artículo 33
 
@@ -888,6 +1100,36 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** el precepto habla de «la transmisión de su vivienda habitual» sin distinguir el desmembramiento del dominio; se distingue por el criterio de ocupación del art. 41 bis.3 del RD 439/2007.
 - **Caso:** un viudo de 70 años vende la nuda propiedad de su piso reservándose el usufructo vitalicio: la ganancia está exenta; si el usufructo vitalicio lo tiene su hermana y él es solo nudo propietario, la misma venta no está exenta.
 - **Fuente:** art. 33.4.b) LIRPF y art. 41 bis.3 del RD 439/2007, que exige que la edificación constituya la vivienda habitual del transmitente ([LIRPF 33.4.b], [RIRPF 41 bis.3]).
+
+#### Interpretación · [LIRPF 33.4] [LIRPF 38.3] · `def exencionDelMayorDe65`
+
+- **Dónde:** `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean:1189`
+- **Decisión:** el texto no ordena acumular las dos vías ni prefiere una; se toma la mayor porque ambas son «podrán excluirse» y el resultado nunca puede superar la ganancia obtenida. No se modela la acumulación porque ninguna de las dos normas la autoriza para la misma ganancia.
+- **Caso:** venta de la vivienda habitual por 300.000 € con una ganancia de 120.000 € y 240.000 € destinados a renta vitalicia: la vivienda excluye 120.000 € y la renta vitalicia 96.000 €; se aplica la primera.
+- **Fuente:** arts. 33.4.b) y 38.3 LIRPF («podrán excluirse de gravamen»), sin regla de acumulación.
+
+#### Simplificación · [LIRPF 33.5] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** El motor cuenta la pérdida diferida por la regla antiaplicación en unidades de la cartera que permanece en el patrimonio y la integra, en las letras f) y g), en proporción a las unidades que se transmiten después; en la letra e) la integra íntegra en cuanto se produce una transmisión posterior del elemento patrimonial.
+- **Caso:** diferidos 2.000 € de pérdida con 0,2 bitcoin en cartera, transmitir los 0,2 bitcoin íntegros integra los 2.000 €; con la letra e) transmitir solo 0,1 bitcoin también integra los 2.000 €, porque la regla no prorratea.
+- **Fuente:** art. 33.5, párrafo final, LIRPF («las pérdidas patrimoniales se integrarán a medida que se transmitan los valores o participaciones que permanezcan en el patrimonio del contribuyente»), que solo alcanza a los párrafos f) y g), frente a la letra e), que dice «esta pérdida patrimonial se integrará cuando se produzca la posterior transmisión del elemento patrimonial».
+
+#### Criterio · [LIRPF 33.5] · `Criterios.laRecompraSonLosValoresQuePermanecen`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:208`
+- **Bifurcación:** Art. 33.5.f) y g): ¿la recompra que activa la regla antiaplicación son los valores homogéneos que permanecen en el patrimonio del contribuyente (`true`, lectura adoptada) o también la propia adquisición de los valores que se transmiten cuando cae dentro del plazo (`false`)? Caso: comprar 100 acciones el 1 de febrero y venderlas todas con pérdida el 1 de marzo. Con la lectura adoptada la pérdida se computa, porque no queda ningún valor homogéneo en el patrimonio; con la otra se difiere siempre, porque la adquisición de esos mismos valores está dentro de los dos meses anteriores. Fuente: art. 33.5, párrafo final, LIRPF («las pérdidas patrimoniales se integrarán a medida que se transmitan los valores o participaciones que permanezcan en el patrimonio del contribuyente»), que liga la pérdida diferida a los valores que permanecen y no a los transmitidos.
+- **Lectura por defecto:** `true`
+- **Caso:** comprar 100 acciones el 1 de febrero y venderlas todas con pérdida el 1 de marzo. Con la lectura adoptada la pérdida se computa, porque no queda ningún valor homogéneo en el patrimonio; con la otra se difiere siempre, porque la adquisición de esos mismos valores está dentro de los dos meses anteriores.
+- **Fuente:** art. 33.5, párrafo final, LIRPF («las pérdidas patrimoniales se integrarán a medida que se transmitan los valores o participaciones que permanezcan en el patrimonio del contribuyente»), que liga la pérdida diferida a los valores que permanecen y no a los transmitidos.
+
+#### Criterio · [LIRPF 33.5] · `Criterios.criptoSeRigePorLaLetraE`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:219`
+- **Bifurcación:** Art. 33.5.e): ¿la pérdida de la transmisión de un elemento patrimonial que no es valor ni participación —una criptomoneda— se rige por la letra e) (`true`, lectura adoptada), con ventana solo posterior de un año e integración íntegra en la transmisión posterior, o se trata como un valor no admitido a negociación de la letra g) (`false`), con ventana de un año en ambos sentidos e integración prorrateada? Caso: vender 1 bitcoin con 2.000 € de pérdida el 1 de marzo de 2020 y recomprar 0,2 bitcoin el 1 de diciembre de 2019. Con la lectura adoptada la pérdida se computa, porque la recompra es anterior; con la otra se difiere, porque la letra g) también mira el año anterior. Fuente: art. 33.5.e) LIRPF, que habla de «elementos patrimoniales» y de «el año siguiente», frente a las letras f) y g), que hablan de «valores o participaciones» admitidos o no a negociación en los mercados de la Directiva 2004/39/CE y de «el año anterior o posterior».
+- **Lectura por defecto:** `true`
+- **Caso:** vender 1 bitcoin con 2.000 € de pérdida el 1 de marzo de 2020 y recomprar 0,2 bitcoin el 1 de diciembre de 2019. Con la lectura adoptada la pérdida se computa, porque la recompra es anterior; con la otra se difiere, porque la letra g) también mira el año anterior.
+- **Fuente:** art. 33.5.e) LIRPF, que habla de «elementos patrimoniales» y de «el año siguiente», frente a las letras f) y g), que hablan de «valores o participaciones» admitidos o no a negociación en los mercados de la Directiva 2004/39/CE y de «el año anterior o posterior».
 
 #### Simplificación · [LIRPF 33.5] · `(módulo)`
 
@@ -921,8 +1163,36 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** vivienda adquirida por 80.000 € y mejorada con 20.000 €, vendida por 130.000 €: la parte de la enajenación que corresponde a las mejoras es 26.000 € (130.000 × 20.000 / 100.000) y la del inmueble 104.000 €, con 6.000 € y 24.000 € de ganancia; con un reparto a partes iguales las mejoras aportarían 65.000 € de enajenación y 45.000 € de ganancia.
 - **Fuente:** art. 34.2 LIRPF («se distinguirá la parte del valor de enajenación que corresponda a cada componente del mismo»).
 
+#### Simplificación · [LIRPF 34.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean:5`
+- **Decisión:** Todos los importes van en céntimos de euro y las operaciones con porcentajes truncan, como el resto de `LeyEspanola/IRPF/`.
+- **Caso:** el 50 por 100 de un precio de venta de 100.001 céntimos son 50.000 céntimos por tramo, de modo que el reparto entre dos tramos deja un céntimo sin asignar a ninguno ([LIRPF 34.2]).
+- **Fuente:** Ley 46/1998, de 17 de diciembre, sobre introducción del euro, art. 11 (redondeo al céntimo más próximo); el truncamiento no altera ningún umbral ni requisito de los arts. 34 a 38 LIRPF.
+
+#### Simplificación · [LIRPF 34.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean:5`
+- **Decisión:** El reparto del precio y de los gastos de venta entre los tramos se hace por el porcentaje de titularidad de cada uno, que es el criterio que el art. 34.2 usa para las mejoras y que aquí se aplica por analogía («la parte del valor de enajenación que corresponda a cada componente»).
+- **Caso:** un piso del que el contribuyente tiene el 50 por 100 por compra y el 50 por 100 por herencia, vendido por 400.000 € con 4.000 € de gastos: a cada tramo le corresponden 200.000 € de precio y 2.000 € de gastos ([LIRPF 34.2]).
+- **Fuente:** art. 34.2 LIRPF (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764).
+
 
 ### Artículo 35
+
+#### Simplificación · [LIRPF 35.1] [LIRPF 37.2] [LIRPF 11] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** La parte proporcional del coste que corresponde a una transmisión parcial se calcula con división entera truncada y el resto permanece en el lote por diferencia, de modo que el coste de la cartera ni se crea ni se destruye.
+- **Caso:** un lote de 3 unidades adquirido por 100 céntimos del que se venden 1 consume 33 céntimos de coste y deja 67 en el lote.
+- **Fuente:** art. 35.1 LIRPF (el valor de adquisición es el importe real más los gastos inherentes) y art. 37.2 LIRPF (los transmitidos son los adquiridos en primer lugar). Que el resto permanezca en el lote, de modo que el coste total ni se cree ni se destruya, es la regla del apartado 2 del art. 11 de la Ley 46/1998, de 17 de diciembre, sobre introducción del euro, que impide alterar el importe por redondeos de operaciones intermedias; la división entera truncada —y no el redondeo al céntimo más próximo de su apartado 1— es la convención del módulo `LeyEspanola/IRPF/Tipos.lean`, y la diferencia nunca excede de un céntimo por lote.
+
+#### Simplificación · [LIRPF 35.1] [LIRPF 35.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** Las comisiones de adquisición se suman al coste del lote y las de transmisión se restan del valor de transmisión; en la permuta y en el traspaso no se modelan comisiones del lado de lo recibido.
+- **Caso:** comprar 1 bitcoin por 30.000 € con 100 € de comisión y venderlo por 40.000 € con 150 € de comisión da 9.750 € de ganancia (3.985.000 − 3.010.000 céntimos), no 10.000 €.
+- **Fuente:** art. 35.1.b) LIRPF («los gastos y tributos inherentes a la adquisición, excluidos los intereses, que hubieran sido satisfechos por el adquirente») y art. 35.2 LIRPF («De este valor se deducirán los gastos y tributos a que se refiere la letra b) del apartado 1 en cuanto resulten satisfechos por el transmitente»).
 
 #### Simplificación · [LIRPF 35.1] · `(módulo)`
 
@@ -930,6 +1200,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** Todos los importes van en céntimos de euro y las operaciones con porcentajes usan división entera truncada, como el resto de `LeyEspanola/IRPF/`.
 - **Caso:** un valor de adquisición de 1.000,00 € con 1.200,00 € de amortización acumulada da 0 €, no -200 €, porque la resta en `Nat` se trunca en cero ([LIRPF 35.1]).
 - **Fuente:** art. 35.1 LIRPF («este valor se minorará en el importe de las amortizaciones») y art. 40.1 del RD 439/2007 (se computa en todo caso la amortización mínima), que impiden que la amortización supere el valor de adquisición en un caso regular.
+
+#### Interpretación · [LIRPF 35.1] [LIRPF 36] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean:5`
+- **Decisión:** La cuota del Impuesto sobre Sucesiones y Donaciones satisfecha por el heredero o donatario es un «tributo inherente a la adquisición» del art. 35.1.b) y se suma siempre al valor del bien, sin quedar cubierta por el tope del mercado. No es una opción de cálculo: el precepto no excluye ningún tributo y el heredero la satisface como adquirente.
+- **Caso:** un piso heredado valorado en 200.000 € a efectos del Impuesto sobre Sucesiones y Donaciones, con 20.000 € de cuota de ese impuesto y 2.000 € de notaría, vendido por 250.000 €: el valor de adquisición son 222.000 € y la ganancia 28.000 €; sin computar la cuota del impuesto la ganancia sería 48.000 € ([LIRPF 35.1.b)], [LIRPF 36]).
+- **Fuente:** art. 35.1.b) LIRPF («los gastos y tributos inherentes a la adquisición, excluidos los intereses, que hubieran sido satisfechos por el adquirente») y Manual práctico de Renta 2025 de la AEAT, «Reglas generales de cálculo», que incluye entre esos tributos el «Impuesto sobre Sucesiones o Donaciones si la adquisición se realizó a título gratuito».
 
 #### Criterio · [LIRPF 35.2] · `Criterios.mercadoAntesDeGastos`
 
@@ -940,7 +1217,46 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Fuente:** art. 35.2 LIRPF, párrafos 1 y 3 (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764).
 
 
+### Artículo 36
+
+#### Interpretación · [LIRPF 36] [LIRPF 35.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean:5`
+- **Decisión:** El art. 36, párrafo 1, remite a «las reglas del artículo anterior», de modo que el valor de adquisición lucrativo es el valor del Impuesto sobre Sucesiones y Donaciones con el tope del mercado más los gastos y tributos inherentes a la adquisición del art. 35.1.b), y el de transmisión es el precio menos los gastos y tributos satisfechos por el transmitente del art. 35.2.
+- **Caso:** heredar un piso valorado en 200.000 € a efectos del Impuesto sobre Sucesiones y Donaciones y venderlo al mismo valor con 3.000 € de gastos de la herencia da una pérdida de 3.000 €, no una ganancia nula ([LIRPF 36], [LIRPF 35.1.b)]).
+- **Fuente:** art. 36, párrafo 1, LIRPF («se aplicarán las reglas del artículo anterior») y art. 35.1.b) y 35.2 LIRPF.
+
+#### Interpretación · [LIRPF 36] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean:5`
+- **Decisión:** El tope del valor de mercado del art. 36 acota «el importe real de los valores respectivos», es decir, el valor que resulta de las normas del Impuesto sobre Sucesiones y Donaciones, y no el valor más los gastos, que se suman después por el art. 35.1.b). Alcanza a «los valores respectivos» de cada adquisición, de modo que se aplica tramo a tramo y no sobre la suma: la sobrevaloración de un tramo no se compensa con la infravaloración de otro.
+- **Caso:** bien heredado con valor del Impuesto sobre Sucesiones y Donaciones de 200.000 €, mercado de 201.000 € y 5.000 € de gastos: el valor de adquisición es 205.000 €, no 201.000 €; y dos tramos del 50 por 100, uno valorado en 150.000 € con mercado de 100.000 € y otro en 50.000 € con mercado de 100.000 €, dan 150.000 € de valor de adquisición por tramos y 200.000 € si el tope se aplicara a la suma ([LIRPF 36]).
+- **Fuente:** art. 36, párrafo 1, LIRPF («tomando por importe real de los valores respectivos aquéllos que resulten de la aplicación de las normas del Impuesto sobre Sucesiones y Donaciones, sin que puedan exceder del valor de mercado») y art. 35.1.b) LIRPF.
+
+
 ### Artículo 37
+
+#### Interpretación · [LIRPF 37.1] [LIRPF 94.1] [LIRPF 33.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** La permuta cripto-cripto es una alteración patrimonial sujeta: el art. 37.1.h) determina la ganancia o pérdida «por la diferencia entre el valor de adquisición del bien o derecho que se cede y el mayor de los dos siguientes: – El valor de mercado del bien o derecho entregado. – El valor de mercado del bien o derecho que se recibe a cambio», y la ley no contempla para ella un diferimiento equivalente al del art. 94.1 para los fondos.
+- **Caso:** permutar 1 bitcoin comprado por 10.000 € por 1 ether cuando el bitcoin vale 40.000 € y el ether 39.000 € deja una ganancia de 30.000 €.
+- **Fuente:** art. 37.1.h) LIRPF y art. 33.1 LIRPF, que sujeta las variaciones patrimoniales salvo que la ley las califique de otra forma.
+
+#### Interpretación · [LIRPF 37.1] [LIRPF 35.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** El art. 37.1.h) fija el valor de la transmisión, pero no el de adquisición del bien recibido a cambio. Este módulo lo anota por el mayor de los dos valores de mercado (`true`, lectura adoptada), que es lo coherente con la valoración de la transmisión y con el art. 37.1.b), párrafo 3, y con el art. 37.1.d), párrafo final; el criterio `loteRecibidoAlMayorDeLosDos := false` lo anota, en cambio, por el valor de mercado de lo que se recibe, que es la lectura literal del art. 35.1.a) («el importe real por el que dicha adquisición se hubiera efectuado»).
+- **Caso:** permutar un bitcoin que vale 40.000 € por un ether que vale 39.000 €: con la lectura adoptada el ether entra por 40.000 € y no se fabrica una pérdida latente de 1.000 €; con la otra entra por 39.000 €.
+- **Fuente:** art. 37.1.h) LIRPF, que solo valora la transmisión, y art. 35.1.a) LIRPF, que remite al importe real de la adquisición; ninguna de las dos fija cuál es ese importe cuando lo adquirido no se compra, sino que se permuta.
+
+#### Criterio · [LIRPF 37.1] [LIRPF 35.1] · `Criterios.loteRecibidoAlMayorDeLosDos`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:231`
+- **Bifurcación:** Art. 37.1.h) y 35.1.a): ¿el lote recibido en la permuta se anota por el mayor de los dos valores de mercado (`true`, lectura adoptada) o por el valor de mercado del bien que se recibe (`false`)? Caso: permutar un bitcoin que vale 40.000 € por un ether que vale 39.000 €: con la lectura adoptada el ether entra por 40.000 €, y con la otra por 39.000 €, 1.000 € menos. Fuente: art. 37.1.h) LIRPF, que solo fija el valor de la transmisión, y art. 35.1.a) LIRPF, que remite al «importe real por el que dicha adquisición se hubiera efectuado».
+- **Lectura por defecto:** `true`
+- **Caso:** permutar un bitcoin que vale 40.000 € por un ether que vale 39.000 €: con la lectura adoptada el ether entra por 40.000 €, y con la otra por 39.000 €, 1.000 € menos.
+- **Fuente:** art. 37.1.h) LIRPF, que solo fija el valor de la transmisión, y art. 35.1.a) LIRPF, que remite al «importe real por el que dicha adquisición se hubiera efectuado».
 
 #### Criterio · [LIRPF 37.1] [LIRPF 1.22] · `Criterios.derechosDeSuscripcionReducenValorDeAdquisicion`
 
@@ -957,6 +1273,34 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un bien adquirido por 10.000 € con un siniestro que destruye la mitad se indemniza con 4.000 €: el resultado es 0 € y no una pérdida de 1.000 €; si la indemnización es de 8.000 €, la ganancia es 3.000 €.
 - **Fuente:** art. 37.1.g) LIRPF, párrafo único.
 
+#### Simplificación · [LIRPF 37.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** Las cantidades se anotan en la unidad mínima divisible de cada valor, sin decimales: satoshis para las criptomonedas y millonésimas de participación para los fondos.
+- **Caso:** 0,5 bitcoin son `50000000` unidades y 12,345678 participaciones son `12345678`.
+- **Fuente:** no hay norma que fije la unidad de cuenta: el art. 37.2 LIRPF no la regula, y ni la LIRPF ni el Reglamento de desarrollo de la Ley 35/2003 aprobado por el RD 1082/2012, de 13 de julio, fijan seis decimales para las participaciones. La anotación en millonésimas es una convención interna del modelo y el bitcoin se divide en cien millones de satoshis por un hecho técnico, no jurídico.
+
+#### Simplificación · [LIRPF 37.2] [LIRPF 35.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** Toda adquisición anota unidades: las carteras que maneja el motor no tienen lotes vacíos, y ese invariante (`SinLotesVacios`) es la hipótesis con la que se demuestra que transmitir toda la cartera la deja vacía.
+- **Caso:** un lote de 0 unidades y 200 céntimos de coste no es alcanzable con las operaciones del módulo, porque una compra de cero unidades no adquiere nada y el consumo parcial deja siempre unidades.
+- **Fuente:** art. 37.2 LIRPF (los lotes son valores adquiridos) y art. 35.1 LIRPF (el valor de adquisición es el importe satisfecho por lo adquirido).
+
+#### Interpretación · [LIRPF 37.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** El art. 37.2 ordena consumir los valores adquiridos en primer lugar, pero no dice qué ocurre con el resto del lote cuando la transmisión no lo agota. Este módulo lo parte: la parte transmitida lleva su parte proporcional del coste y lo que permanece conserva la fecha de adquisición original y el coste no consumido, de modo que la transmisión siguiente vuelve a tomar de ese mismo lote antes que de los posteriores.
+- **Caso:** dos lotes de 1.000 acciones a 10 € y 30 €; transmitir 500 consume 500 acciones del lote antiguo por 5.000 € y las 500 restantes siguen siendo las más antiguas.
+- **Fuente:** art. 37.2, párrafo 1, LIRPF («cuando existan valores homogéneos se considerará que los transmitidos por el contribuyente son aquéllos que adquirió en primer lugar»).
+
+#### Interpretación · [LIRPF 37.2] [LIRPF 33.3] [LIRPF 94.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** El art. 37.2 limita su regla a «las letras a), b) y c) del apartado anterior»: no alcanza a la permuta de la letra h). Aplicar el orden de antigüedad a la permuta cripto-cripto es una decisión de modelización coherente con el art. 33.3.a), que considera amortizadas las adquiridas en primer lugar, y con el art. 94.1.a) para las instituciones de inversión colectiva, pero no está ordenada por el art. 37.2.
+- **Caso:** quien permuta 0,5 bitcoin de un lote de 2021 teniendo otro de 2019 consume primero el de 2019; el art. 37.2 no impone ese orden en la permuta, y el art. 33.3.a) sí lo impone en la reducción de capital.
+- **Fuente:** art. 37.2 LIRPF («A efectos de lo dispuesto en las letras a), b) y c) del apartado anterior, cuando existan valores homogéneos…»), art. 33.3.a) LIRPF y art. 94.1.a) LIRPF.
+
 
 ### Artículo 38
 
@@ -966,6 +1310,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** La calificación de un inmueble como vivienda habitual se recibe como dato (`esViviendaHabitual`), porque el art. 38.1 la remite a «las condiciones que reglamentariamente se determinen».
 - **Caso:** una vivienda ocupada 2 años y 11 meses no es habitual para el art. 38.1, y una ocupada 3 años sí, aunque en ambos casos se reinvierta todo el importe obtenido.
 - **Fuente:** art. 41 bis.1 del RD 439/2007: «se considera vivienda habitual del contribuyente la edificación que constituya su residencia durante un plazo continuado de, al menos, tres años».
+
+#### Interpretación · [LIRPF 38.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean:5`
+- **Decisión:** La financiación ajena de la **nueva** vivienda no limita el importe que se considera reinvertido: el art. 41.1 del RD 439/2007 minora el importe obtenido por el préstamo pendiente de la vivienda **transmitida**, y el art. 41.4 y el art. 38.1, párrafo 2, LIRPF prorratean por «la cantidad efectivamente invertida», que se mide por el valor de adquisición de la nueva vivienda y no por el dinero desembolsado.
+- **Caso:** venta de la vivienda habitual por 200.000 € con una hipoteca pendiente de 80.000 € y una ganancia de 100.000 €; la nueva vivienda cuesta 180.000 € y se financia con un préstamo de 60.000 € y 120.000 € de la venta: se consideran reinvertidos los 120.000 € obtenidos y la ganancia exenta son 100.000 €. La misma compra sin préstamo, pagada entera con 180.000 € propios, da exactamente el mismo resultado, porque el préstamo nuevo no entra en el cálculo ([RIRPF 41.1], [LIRPF 38.1]).
+- **Fuente:** art. 41.1 y 41.4 del RD 439/2007, y la doctrina de la STS 1239/2020, de 1 de octubre (ROJ STS 3049/2020, rec. 1056/2019), seguida por la STS 1810/2022, de 29 de abril (rec. 2554/2020) y por el Manual práctico de Renta de la AEAT: «para considerar realizada la reinversión se tendrá en cuenta la totalidad del valor de adquisición de la nueva vivienda con independencia de si su importe ha sido satisfecho o financiado».
 
 #### Simplificación · [LIRPF 38.3] [LIRPF 42.4] [LIRPF 42.3] · `(módulo)`
 
@@ -980,6 +1331,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** el precepto somete a gravamen «la ganancia patrimonial correspondiente» sin fijar la proporción de la anticipación parcial; se toma la parte proporcional al importe anticipado, que es la única que no grava más ganancia que la que la renta vitalicia aseguraba.
 - **Caso:** renta vitalicia de 150.000 € que excluyó 60.000 € de ganancia; anticipar 50.000 € somete a gravamen 20.000 € (60.000 × 50.000 / 150.000) y anticiparlos todos, 60.000 €.
 - **Fuente:** art. 38.3, párrafo 3, LIRPF y art. 42.5 del RD 439/2007 («la anticipación, total o parcial, de los derechos económicos derivados de la renta vitalicia constituida, determinará el sometimiento a gravamen de la ganancia patrimonial correspondiente»).
+
+#### Interpretación · [LIRPF 38.3] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean:5`
+- **Decisión:** El art. 38.3 mide el importe a reinvertir en la renta vitalicia sobre el valor de transmisión, sin descontar el préstamo pendiente: la minoración por el principal pendiente del art. 41.1 del RD 439/2007 se limita «exclusivamente» a la reinversión en vivienda habitual y el art. 42 no la reproduce, de modo que allí «el importe total obtenido por la transmisión» es el valor de transmisión.
+- **Caso:** un contribuyente de 70 años vende por 300.000 € un local con una hipoteca pendiente de 100.000 € y destina 200.000 € a la renta vitalicia: reinvierte el 66,66 por 100 de lo percibido y excluye 80.000 € de los 120.000 € de ganancia; si se descontara la hipoteca, lo percibido serían 200.000 € y la exclusión, los 120.000 € íntegros ([LIRPF 38.3], [RIRPF 41.1], [RIRPF 42.1]).
+- **Fuente:** art. 41.1 del RD 439/2007 («se considerará, exclusivamente a estos efectos, como importe total obtenido el resultante de minorar el valor de transmisión en el principal del préstamo que se encuentre pendiente de amortizar en el momento de la transmisión») y art. 42 del mismo Reglamento, que no contiene esa minoración para la renta vitalicia.
 
 
 ### Artículo 39
@@ -1055,8 +1413,29 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un padre vende a su hijo por 100.000 € un bien que vale 150.000 €: si están vinculados se valora en 150.000 €; si el comprador fuera un tercero, en 100.000 €.
 - **Fuente:** LIRPF art. 41 (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764), que remite al art. 16 del texto refundido del Impuesto sobre Sociedades.
 
+#### Simplificación · [LIRPF 41.3] [LIRPF 41.4] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean:5`
+- **Decisión:** La cantidad que se considera reinvertida en la nueva vivienda habitual es la de las entregas documentadas dentro del plazo, con el límite del precio de la nueva vivienda: el módulo no exige identificar el dinero, pero tampoco presume reinvertido lo que no consta entregado.
+- **Caso:** comprar una vivienda de 300.000 € íntegramente con un préstamo y no documentar ninguna entrega con el dinero de la venta no da exclusión alguna en este modelo, aunque el valor de adquisición de la nueva vivienda supere lo obtenido ([RIRPF 41.3], [RIRPF 41.4]).
+- **Fuente:** art. 41.3 del RD 439/2007, que exige que la reinversión se efectúe «de una sola vez o sucesivamente, en un período no superior a dos años», y art. 41.4, que prorratea por «la cantidad efectivamente invertida».
+
+#### Simplificación · [LIRPF 41.3] [LIRPF 5.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** Las fechas se comparan por su clave ordinal (año, mes, día) y los plazos se cuentan de fecha a fecha sumando meses, sin ajustar el día cuando el mes de vencimiento no lo tiene.
+- **Caso:** dos años desde el 10 de marzo de 2020 vencen el 10 de marzo de 2022; una reinversión del 11 de marzo de 2022 queda fuera del plazo del art. 41.3.
+- **Fuente:** art. 5.1 del Código Civil (cómputo de los plazos por meses o años: https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763).
+
 
 ### Artículo 42
+
+#### Simplificación · [LIRPF 42.3] [LIRPF 41] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/HerenciasYTransmisionesComplejas.lean:5`
+- **Decisión:** Los conceptos que el texto remite al reglamento se reciben como datos de la operación: la calificación de la vivienda como habitual ([RIRPF 41 bis]), el precio de la nueva vivienda, el préstamo con que se financia —que no limita lo reinvertido, como se explica en «Interpretaciones»— y los requisitos del contrato de renta vitalicia distintos del plazo y del límite: los del art. 42.3 y los de la disposición adicional novena del Reglamento para los mecanismos de reversión, períodos ciertos de prestación y fórmulas de contraseguro ([RIRPF 42.3], [RIRPF DA9]).
+- **Caso:** se recibe como dato si la vivienda transmitida era la habitual, de modo que ocuparla 2 años y 11 meses no la hace habitual y ocuparla 3 años sí ([RIRPF 41 bis.1]); y se recibe como dato si el contrato de renta vitalicia prevé un período cierto de prestación de 12 años, que la letra b) de la disposición adicional novena no admite porque no puede exceder de 10 ([RIRPF DA9]).
+- **Fuente:** art. 41 bis.1 del RD 439/2007: «se considera vivienda habitual del contribuyente la edificación que constituya su residencia durante un plazo continuado de, al menos, tres años»; y disposición adicional novena del mismo Reglamento: «en el supuesto de periodos ciertos de prestación, dichos períodos no podrán exceder de 10 años desde la constitución de la renta vitalicia».
 
 #### Fricción · [LIRPF 42.3] [LIRPF 42.2] [LIRPF 1.25] · `(módulo)`
 
@@ -1097,7 +1476,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 46] · `Criterios.excesoVinculadasProporcional`
 
-- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:199`
+- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:219`
 - **Bifurcación:** Art. 46.a): el rendimiento que pasa a la renta general por el exceso de capitales cedidos a una entidad vinculada es el proporcional al exceso (`true`, lectura adoptada) o el rendimiento entero (`false`). Caso: 10.000 euros cedidos, fondos propios imputables de 8.000 y rendimiento de 5.000: con `true` van a la renta general 2.000 euros y con `false` 5.000. Fuente: LIRPF art. 46.a), párrafo segundo, texto consolidado BOE-A-2006-20764.
 - **Lectura por defecto:** `true`
 - **Caso:** 10.000 euros cedidos, fondos propios imputables de 8.000 y rendimiento de 5.000: con `true` van a la renta general 2.000 euros y con `false` 5.000.
@@ -1115,11 +1494,28 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 48] · `Criterios.compensarPrimeroLosMasAntiguos`
 
-- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:185`
-- **Bifurcación:** Arts. 48 y 49: ¿se compensan antes las pérdidas pendientes más antiguas? `true` = sí, porque el art. 48 obliga a compensar «en la cuantía máxima que permita cada uno de los ejercicios siguientes» y prohíbe que la compensación se practique fuera del plazo de cuatro años (lectura adoptada); `false` = se compensan antes las más recientes. Caso: con 1.000 euros de capacidad y pendientes de 1.000 (2021) y 1.500 (2022), con `true` el cierre deja pendiente sólo la de 2022 y con `false` deja 1.000 euros de 2021, que caduca en 2025. Fuente: LIRPF arts. 48 y 49.2, texto consolidado BOE-A-2006-20764.
+- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:199`
+- **Bifurcación:** Arts. 48 y 49: ¿se compensan antes las pérdidas pendientes más antiguas? `true` = sí, porque el art. 48 obliga a compensar «en la cuantía máxima que permita cada uno de los ejercicios siguientes» y prohíbe que la compensación se practique fuera del plazo de cuatro años (lectura adoptada); `false` = se compensan antes las más recientes. Caso: con 1.000 euros de capacidad y pendientes de 1.000 (2021) y 1.500 (2022), con `true` el cierre deja pendiente sólo la de 2022 y con `false` deja 1.000 euros de 2021, que caduca en 2025. En la base del ahorro decide además qué partida consume el techo compartido del 25 %: en el caso práctico del manual de 2025, con `true` se compensa el pendiente de rendimientos de 2021 (500) y quedan 300 del negativo del propio ejercicio (no caducan); con `false` se compensa antes el propio ejercicio (800) y los 300 que quedan son de 2021, que caducan. La base es 200 en las dos lecturas. Fuente: LIRPF arts. 48 y 49.2, texto consolidado BOE-A-2006-20764, y Manual práctico de Renta 2025, capítulo 12, caso práctico (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c12-integracion-compensacion-rentas/caso-practico.html).
 - **Lectura por defecto:** `true`
-- **Caso:** con 1.000 euros de capacidad y pendientes de 1.000 (2021) y 1.500 (2022), con `true` el cierre deja pendiente sólo la de 2022 y con `false` deja 1.000 euros de 2021, que caduca en 2025.
-- **Fuente:** LIRPF arts. 48 y 49.2, texto consolidado BOE-A-2006-20764.
+- **Caso:** con 1.000 euros de capacidad y pendientes de 1.000 (2021) y 1.500 (2022), con `true` el cierre deja pendiente sólo la de 2022 y con `false` deja 1.000 euros de 2021, que caduca en 2025. En la base del ahorro decide además qué partida consume el techo compartido del 25 %: en el caso práctico del manual de 2025, con `true` se compensa el pendiente de rendimientos de 2021 (500) y quedan 300 del negativo del propio ejercicio (no caducan); con `false` se compensa antes el propio ejercicio (800) y los 300 que quedan son de 2021, que caducan. La base es 200 en las dos lecturas.
+- **Fuente:** LIRPF arts. 48 y 49.2, texto consolidado BOE-A-2006-20764, y Manual práctico de Renta 2025, capítulo 12, caso práctico (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c12-integracion-compensacion-rentas/caso-practico.html).
+
+
+### Artículo 49
+
+#### Interpretación · [LIRPF 49] · `def liquidarEjercicioAhorro`
+
+- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:1053`
+- **Decisión:** el art. 49.1.a) fija un solo techo por ejercicio —el 25 por ciento del saldo positivo del otro compartimento «obtenido en el mismo período impositivo»— y no uno por cada partida negativa, de modo que lo que consume una partida no queda disponible para la otra; el texto no dice cuál de ellas se compensa antes.
+- **Caso:** en el caso práctico del Manual de Renta 2025 (cap. 12), con 4.000 euros de ganancias del ejercicio, 800 de rendimientos negativos del propio ejercicio, 500 de rendimientos pendientes de 2021 y 2.800 de ganancias pendientes, la base imponible del ahorro es 200 euros; compensando antes el negativo del propio ejercicio (800) quedan 300 de 2021, que caducan al cerrar 2025, y compensando antes el pendiente de 2021 quedan 300 del propio ejercicio, que llegan hasta 2029.
+- **Fuente:** LIRPF art. 49.1.a) y 49.2, texto consolidado BOE-A-2006-20764, y Manual práctico de Renta 2025, capítulo 12, caso práctico (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c12-integracion-compensacion-rentas/caso-practico.html).
+
+#### Interpretación · [LIRPF 49.1] · `def capacidadCruzadaDelEjercicio`
+
+- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:963`
+- **Decisión:** el art. 49.1.a) mide el límite sobre el «saldo positivo de las rentas previstas en la letra b) de este apartado, obtenido en el mismo período impositivo», es decir sobre el saldo del propio ejercicio y no sobre el que resulta después de compensar en él las pérdidas de ejercicios anteriores. El segundo tope no es un límite distinto del texto, sino que se sigue de que la base del ahorro es «el saldo positivo de sumar» los dos compartimentos: sin él la compensación podría dejar la base en negativo.
+- **Caso:** en el caso práctico del Manual de Renta 2025 (cap. 12), con 4.000 euros de ganancias del ejercicio y 2.800 de ganancias pendientes (700 de 2021 y 2.100 de 2022), la capacidad es 1.000 euros (el 25 % de 4.000) y no los 300 que saldrían del saldo ya minorado (1.200); con ella se compensan los 800 de rendimientos negativos del ejercicio y 200 de los 500 pendientes de 2021.
+- **Fuente:** LIRPF art. 49.1.a), párrafo segundo, texto consolidado BOE-A-2006-20764, y Manual práctico de Renta 2025, capítulo 12, caso práctico (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c12-integracion-compensacion-rentas/caso-practico.html).
 
 
 ### Artículo 50
@@ -1131,12 +1527,19 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** base imponible general de −1.000 euros y base del ahorro de 8.000. La base liquidable general es −1.000 euros y se conserva como tal en `baseLiquidable`; los arts. 63.1 y 74.1 la ven como 0 y el mínimo personal y familiar entero pasa a la base del ahorro. El flujo no puede, por sí solo, decidir cuánto de esa pérdida se compensa en el ejercicio siguiente.
 - **Fuente:** LIRPF arts. 48, 50.1, 63.1.1.º y 74.1.1.º (BOE-A-2006-20764), y el distinto tratamiento del saldo en cada uno.
 
+#### Fricción · [LIRPF 50.1] [LIRPF 63.1] [LIRPF 48] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`
+- **Decisión:** la base liquidable general es un saldo con signo en el módulo que la calcula y un importe sin signo en el módulo que grava. `BaseImponibleYLiquidable.BaseLiquidable.general` es un `Saldo`, porque el art. 50.1 permite que la base imponible general sea negativa y que esa pérdida se compense en los cuatro ejercicios siguientes; `CuotaYEscalas.BasesLiquidables.general` es un `Centimos`, porque los arts. 63.1 y 74.1 solo aplican la escala a una base efectiva. El flujo pasa de una a otra con `partePositiva`, y solo en el paso del gravamen: la pérdida sigue guardada en `LiquidacionAutonomo.baseLiquidable`.
+- **Caso:** un autónomo en la modalidad normal con 20.000 euros de ingresos y 25.000 de gastos tiene una base imponible general de −5.000; los arts. 63.1 y 74.1 la ven como 0 y el mínimo personal y familiar entero pasa a la base del ahorro.
+- **Fuente:** LIRPF arts. 48, 50.1, 63.1.1.º y 74.1.1.º (BOE-A-2006-20764).
+
 
 ### Artículo 51
 
 #### Interpretación · [LIRPF 51] · `def totalAportacionesPrevisionSocial`
 
-- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:1290`
+- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:1572`
 - **Decisión:** el cuadro del art. 52.1.1.º no recorta aquí la aportación del trabajador, porque condiciona el incremento del límite y no el importe de lo aportado; el exceso sobre el cuadro sigue compitiendo por el límite general del art. 52.1, que es la menor entre el 30 por ciento de los rendimientos netos y 1.500 euros más los incrementos.
 - **Caso:** con una contribución empresarial de 500 euros y 3.000 aportados por el trabajador, lo aportado son 3.500 y la reducción 3.250; truncando la aportación del trabajador por el cuadro (1.250) lo aportado serían 1.750 y la reducción se quedaría en 1.750.
 - **Fuente:** LIRPF arts. 51 (aportaciones que dan derecho a reducción) y 52.1 (límite conjunto de la menor entre el 30 por ciento y 1.500 euros más los incrementos), texto consolidado BOE-A-2006-20764.
@@ -1146,7 +1549,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 52.1] · `def incrementoEmpresarialArt52`
 
-- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:1254`
+- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:1536`
 - **Decisión:** el cuadro condiciona el incremento de hasta 8.500 euros y no el importe de lo aportado; aquí sólo se computa la aportación del trabajador hasta el máximo del cuadro y su exceso queda para `totalAportacionesPrevisionSocial`.
 - **Caso:** con una contribución empresarial de 500 euros y 3.000 de aportación del trabajador, el incremento es 1.750 (500 más los 1.250 del cuadro) y el límite 3.250, de modo que la reducción llega a 3.250 y no a los 1.750 que saldrían si el cuadro recortara también lo aportado.
 - **Fuente:** LIRPF art. 52.1.1.º («por importe igual o inferior a las cantidades que resulten del siguiente cuadro») y art. 52.1, texto consolidado BOE-A-2006-20764.
@@ -1156,7 +1559,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 53.1] · `Criterios.prorrateoArt53ProporcionalALaAportacion`
 
-- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:193`
+- **Dónde:** `LeyEspanola/IRPF/BaseImponibleYLiquidable.lean:213`
 - **Bifurcación:** Art. 53.1.b): el reparto entre las personas que aportan a favor de una misma persona con discapacidad es proporcional a lo aportado (`true`, lectura adoptada) o por partes iguales (`false`). Caso: con un remanente de 24.250 euros y aportaciones de 10.000 y 2.000 euros, `true` reparte 20.208 y 4.041 céntimos antes de los topes y `false` 12.125 euros para cada una, luego topadas a 10.000. Fuente: LIRPF art. 53.1.b) («de forma proporcional»), texto consolidado BOE-A-2006-20764.
 - **Lectura por defecto:** `true`
 - **Caso:** con un remanente de 24.250 euros y aportaciones de 10.000 y 2.000 euros, `true` reparte 20.208 y 4.041 céntimos antes de los topes y `false` 12.125 euros para cada una, luego topadas a 10.000.
@@ -1179,12 +1582,26 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** base liquidable general de 1.698 euros, base del ahorro de 1.000 y mínimo de 5.550. Las dos cuotas íntegras son 0 y `minimoSinBase` es 2.852 euros, que no vuelven a aparecer en ningún paso posterior.
 - **Fuente:** LIRPF art. 56.2 frente a los arts. 63.1.1.º y 74.1.1.º (BOE-A-2006-20764), que solo aplican la escala a la base liquidable efectiva.
 
+#### Laguna · [LIRPF 56.2] [LIRPF 63.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`
+- **Decisión:** el art. 56.2 imputa el mínimo personal y familiar a las dos bases liquidables y no dice qué ocurre con la parte que excede de las dos. `Minimos.parteSinBase` la mide y el flujo la expone en `LiquidacionAutonomo.minimoSinBase`, pero no la traslada a ningún sitio: no reduce la cuota de los ejercicios siguientes ni la de este, y el texto tampoco lo manda.
+- **Caso:** un autónomo con base liquidable general de 1.698 euros, base del ahorro de 1.000 y mínimo de 5.550: las dos cuotas íntegras son 0 y `minimoSinBase` es 2.852 euros, que no vuelven a aparecer en ningún paso posterior.
+- **Fuente:** LIRPF art. 56.2 frente a los arts. 63.1.1.º y 74.1.1.º (BOE-A-2006-20764).
+
 #### Laguna · [LIRPF 56.2] · `def parteSinBase`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:478`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:528`
 - **Decisión:** el art. 56.2 imputa a la base del ahorro «el resto» del mínimo sin decir qué ocurre si ese resto excede la propia base del ahorro; el modelo no inventa un destino para esa parte, solo la mide.
 - **Caso:** base general 0, base del ahorro 1.000 euros y mínimo 5.550: 4.550 euros quedan sin base a la que imputarse.
 - **Fuente:** LIRPF art. 56.2 frente a los arts. 63.1.1.º y 74.1.1.º, que solo aplican la escala a la base liquidable efectiva.
+
+#### Interpretación · [LIRPF 56.3] [LIRPF 84.2] [LIRPF 57.1] [LIRPF 57.2] · `example`
+
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:2178`
+- **Decisión:** en la declaración conjunta el art. 84.2.2.º aplica el importe general del art. 57.1 una sola vez por unidad familiar y añade el incremento por edad que corresponda a cada cónyuge, de modo que el mínimo del contribuyente se compone aquí con `minimoDelContribuyente 67` y `incrementoPorEdad 65` en lugar de con dos mínimos completos.
+- **Caso:** el total de la AEAT son 53.800 euros; con la lectura literal del art. 57.2 la mujer de 65 años no sumaría su incremento y el mismo ejemplo daría 52.650 euros, que es lo que daba el modelo antes de corregir la frontera de la edad.
+- **Fuente:** Manual práctico de Renta 2025 de la AEAT, «Ejemplo 3. Matrimonio con el que convive un nieto y el padre de uno de los cónyuges, residentes en la Comunidad Autónoma de Aragón» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-3.html); LIRPF arts. 56.3, 57, 58, 59, 60 y 84.2.2.º.
 
 
 ### Artículo 57
@@ -1196,19 +1613,41 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** `TributacionConjunta.minimoDelContribuyente` vale 5.550 € y se aplica una sola vez por la unidad familiar, mientras que `Minimos.minimoDelContribuyente 66` vale 6.700 € porque ya suma el incremento por edad.
 - **Fuente:** LIRPF arts. 57.1, 57.2, 58.1 y 60.1, texto consolidado (BOE-A-2006-20764).
 
+#### Criterio · [LIRPF 57.2] · `Criterios.incrementoDesdeEdadCumplida`
+
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:205`
+- **Bifurcación:** Art. 57.2: la ley dice «cuando el contribuyente tenga una edad superior a 65 años» y «si la edad es superior a 75 años», pero la AEAT aplica los dos incrementos con la edad cumplida. `true` = basta con haber cumplido la edad, 65 o 75 años (lectura de la AEAT, adoptada por defecto); `false` = lectura literal, que exige superarla, de modo que los incrementos empiezan a los 66 y a los 76 años. Caso: un contribuyente que cumple 65 años en el período impositivo: con `true` su mínimo del contribuyente es de 6.700 euros (5.550 + 1.150); con `false`, de 5.550. La AEAT lo resuelve con `true`: en el ejemplo 3 de su Manual práctico de Renta 2025 da «Incremento por edad superior a 65 años de la mujer 1.150» a una contribuyente de «65 años de edad». Fuente: LIRPF art. 57.2, texto consolidado (BOE-A-2006-20764); Manual práctico de Renta 2025 de la AEAT, «Mínimo del contribuyente» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-contribuyente.html), que habla de «contribuyentes de edad igual o superior a 65 años o a 75 años», y «Ejemplo 3» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-3.html).
+- **Lectura por defecto:** `true`
+- **Caso:** un contribuyente que cumple 65 años en el período impositivo: con `true` su mínimo del contribuyente es de 6.700 euros (5.550 + 1.150); con `false`, de 5.550. La AEAT lo resuelve con `true`: en el ejemplo 3 de su Manual práctico de Renta 2025 da «Incremento por edad superior a 65 años de la mujer 1.150» a una contribuyente de «65 años de edad».
+- **Fuente:** LIRPF art. 57.2, texto consolidado (BOE-A-2006-20764); Manual práctico de Renta 2025 de la AEAT, «Mínimo del contribuyente» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-contribuyente.html), que habla de «contribuyentes de edad igual o superior a 65 años o a 75 años», y «Ejemplo 3» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-3.html).
+
+#### Interpretación · [LIRPF 57.2] · `def edadDelIncrementoCon`
+
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:582`
+- **Decisión:** la ley dice «cuando el contribuyente tenga una edad superior a 65 años» y «si la edad es superior a 75 años», pero la AEAT aplica los dos incrementos con la edad cumplida a la fecha de devengo.
+- **Caso:** quien nace el 31 de diciembre de 1960 tiene 65 años a 31 de diciembre de 2025 y suma los 1.150 euros; quien nace el 1 de enero de 1961 tiene 64 y no suma nada en 2025.
+- **Fuente:** LIRPF arts. 57.2 y 61 norma 3.ª, texto consolidado (BOE-A-2006-20764), consultado en la API de legislación consolidada del BOE (https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a57 y …/texto/bloque/a61); Ley 22/2009, art. 46.1.a) y 46.2.e), en la misma API (https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2009-20375/texto/bloque/a46); Manual práctico de Renta 2025 de la AEAT, «Mínimo del contribuyente» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-contribuyente.html), que habla de «contribuyentes de edad igual o superior a 65 años o a 75 años».
+
+#### Interpretación · [LIRPF 57.2] · `def edadDelIncremento`
+
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:615`
+- **Decisión:** el art. 57.2 dice «una edad superior a 65 años» y «si la edad es superior a 75»; la AEAT aplica los incrementos desde la edad cumplida, como queda en `Criterios.incrementoDesdeEdadCumplida`.
+- **Caso:** con el criterio por defecto la edad mínima del primer incremento son 65 años y con el literal 66.
+- **Fuente:** LIRPF art. 57.2, texto consolidado (BOE-A-2006-20764), consultado en la API de legislación consolidada del BOE (https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2006-20764/texto/bloque/a57), y Manual práctico de Renta 2025 de la AEAT, «Mínimo del contribuyente» (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c14-adecuacion-impuesto-circunstancias-personales/minimo-contribuyente.html).
+
 
 ### Artículo 58
 
 #### Interpretación · [LIRPF 58.1] [LIRPF 58.2] [LIRPF 61] · `structure Descendiente`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:619`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:842`
 - **Decisión:** el art. 58.1 asimila a la convivencia la dependencia respecto del contribuyente «salvo cuando resulte de aplicación lo dispuesto en los artículos 64 y 75», que son las especialidades de las anualidades por alimentos a los hijos; el modelo lo recoge con la marca `anualidadesPorAlimentosArt64o75`, que desactiva la asimilación.
 - **Caso:** un hijo que no convive pero depende del contribuyente genera el mínimo; si se le satisfacen anualidades por alimentos de las de los arts. 64 y 75, no.
 - **Fuente:** LIRPF art. 58.1, párrafo 2.º, y arts. 64 y 75, texto consolidado (BOE-A-2006-20764).
 
 #### Interpretación · [LIRPF 58.1] [LIRPF 58.2] [LIRPF 61] · `def minimoPorDescendientes`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:857`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1080`
 - **Decisión:** el art. 61 norma 4.ª da 2.400 euros por el descendiente fallecido «no obstante lo dispuesto en el apartado anterior», de modo que esa cuantía sustituye a la del art. 58.1 y al aumento del art. 58.2. El texto no dice qué número de orden ocupaba el fallecido: el modelo entiende que los descendientes que sobreviven se ordenan entre sí, y la lectura contraria, que conserva el puesto del fallecido y lo deja vacío, queda en `Criterios.elFallecidoConservaSuOrden`.
 - **Caso:** de tres hijos fallece el segundo, de 2 años: el modelo da 2.400 euros por el fallecido más 2.400 y 2.700 por los otros dos, en total 7.500; si el fallecido conservara el segundo puesto, serían 8.800.
 - **Fuente:** LIRPF art. 61 norma 4.ª y art. 58.1 y 58.2, texto consolidado (BOE-A-2006-20764).
@@ -1218,7 +1657,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 59.1] [LIRPF 59.2] [LIRPF 61] · `def minimoPorAscendientes`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1027`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1250`
 - **Decisión:** el art. 61 norma 4.ª da 1.150 euros por el ascendiente fallecido «no obstante lo dispuesto en el apartado anterior», de modo que esa cuantía sustituye a la del art. 59.1 y al aumento del art. 59.2.
 - **Caso:** un padre de 80 años que fallece en el período aporta 1.150 euros y no 1.150 más 1.400.
 - **Fuente:** LIRPF art. 61 norma 4.ª y art. 59.1 y 59.2, texto consolidado (BOE-A-2006-20764).
@@ -1228,21 +1667,21 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 60.2] · `def minimoPorDiscapacidadDeDependientes`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1140`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1365`
 - **Decisión:** el art. 60.2 exige que el ascendiente o descendiente «genere derecho a la aplicación del mínimo a que se refieren los artículos 58 y 59»; el que ha fallecido en el período lo genera por la norma 4.ª del art. 61, de modo que también aporta el mínimo por discapacidad aunque el fallecimiento reduzca su mínimo por descendientes o ascendientes a los 2.400 o 1.150 euros.
 - **Caso:** un hijo con grado del 65 por ciento que fallece en el período aporta los 2.400 euros de la norma 4.ª y, además, 9.000 euros más 3.000 de gastos de asistencia del art. 60.2; si el fallecido no computara aquí, solo serían 2.400 euros.
 - **Fuente:** LIRPF art. 60.2, art. 61 norma 4.ª y art. 58.1, texto consolidado (BOE-A-2006-20764).
 
 #### Interpretación · [LIRPF 60.3] · `structure Discapacidad`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:204`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:254`
 - **Decisión:** el art. 60.3 considera acreditado el grado igual o superior al 65 por ciento cuando la incapacidad sea declarada judicialmente «aunque no alcance dicho grado», de modo que esa marca eleva el grado a los efectos de los arts. 60.1 y 60.2.
 - **Caso:** una persona con grado reconocido del 33 por ciento e incapacidad declarada judicialmente aplica 9.000 euros más 3.000 de gastos de asistencia, no 3.000.
 - **Fuente:** LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764).
 
 #### Interpretación · [LIRPF 60.3] · `structure Discapacidad`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:204`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:254`
 - **Decisión:** la Ley 8/2021, de 2 de junio, suprimió la incapacitación judicial y la sustituyó por las medidas de apoyo del Código Civil; el art. 60.3 sigue hablando de «personas cuya incapacidad sea declarada judicialmente» y la AEAT asimila a ese supuesto la curatela representativa establecida por resolución judicial, pero no la curatela meramente asistencial, que no acredita por sí sola ni la condición de persona con discapacidad ni el grado del 65 por ciento.
 - **Caso:** con grado reconocido del 33 por ciento y curatela representativa se aplican 9.000 euros más 3.000 de gastos de asistencia; con curatela meramente asistencial y el mismo grado, solo 3.000.
 - **Fuente:** LIRPF art. 60.3, texto consolidado (BOE-A-2006-20764); Ley 8/2021, de 2 de junio, por la que se reforma la legislación civil y procesal para el apoyo a las personas con discapacidad en el ejercicio de su capacidad jurídica; INFORMA de la AEAT 134574, «Acreditación condición de discapacitado: incapacidad judicial».
@@ -1252,7 +1691,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 61] · `Criterios.exigeTodasLasRentasAlGradoMasCercano`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:169`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:219`
 - **Bifurcación:** Art. 61 norma 1.ª: cuando varios contribuyentes con distinto grado de parentesco concurren sobre el mismo ascendiente o descendiente, ¿han de superar los 8.000 euros de rentas todos los del grado más cercano para que el mínimo se quede en ese grado? `false` = no, basta con que uno los supere (lectura adoptada); `true` = sí, han de superarlos todos. Caso: dos contribuyentes del grado 1 con 5.000 y 20.000 euros de rentas y uno del grado 2 con 30.000: con `false` el mínimo se queda en el grado 1 y se prorratea entre los dos; con `true` va al grado 2. Fuente: LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764).
 - **Lectura por defecto:** `false`
 - **Caso:** dos contribuyentes del grado 1 con 5.000 y 20.000 euros de rentas y uno del grado 2 con 30.000: con `false` el mínimo se queda en el grado 1 y se prorratea entre los dos; con `true` va al grado 2.
@@ -1260,7 +1699,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 61] [LIRPF 58.1] · `Criterios.elFallecidoConservaSuOrden`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:177`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:227`
 - **Bifurcación:** Art. 61 norma 4.ª: el descendiente que fallece en el período impositivo, ¿conserva su número de orden del art. 58.1, de modo que los supervivientes se ordenan como si siguiera vivo? `false` = no lo conserva (adoptado): los supervivientes se ordenan entre sí; `true` = lo conserva y su puesto queda vacío, de modo que el que le sigue pasa a la cuantía del orden que ocupa. Caso: de tres hijos fallece el segundo, de dos años: con `false` el mínimo por descendientes es de 7.500 euros (2.400 del fallecido más 2.400 y 2.700 de los otros dos); con `true`, de 8.800 (2.400 del fallecido más 2.400 y 4.000, la cuantía del tercer orden). Fuente: LIRPF art. 61 norma 4.ª y art. 58.1, texto consolidado (BOE-A-2006-20764).
 - **Lectura por defecto:** `false`
 - **Caso:** de tres hijos fallece el segundo, de dos años: con `false` el mínimo por descendientes es de 7.500 euros (2.400 del fallecido más 2.400 y 2.700 de los otros dos); con `true`, de 8.800 (2.400 del fallecido más 2.400 y 4.000, la cuantía del tercer orden).
@@ -1268,7 +1707,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 61] [LIRPF 57] · `Criterios.prorrateaTambienElMinimoDelContribuyente`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:186`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:236`
 - **Bifurcación:** Art. 61: la norma 1.ª manda prorratear «el mínimo por descendientes, ascendientes o discapacidad», pero el encabezamiento del artículo habla de «los mínimos a que se refieren los artículos 57, 58, 59 y 60», entre los que está el mínimo del contribuyente. ¿Alcanza el prorrateo también a ese mínimo? `false` = no (lectura adoptada): cada contribuyente aplica íntegro su mínimo del art. 57 y el prorrateo recae solo sobre los mínimos por descendientes, ascendientes y discapacidad de ascendientes y descendientes; `true` = sí, se reparte también el mínimo del contribuyente con los concurrentes que declare `Circunstancias.concurrentes.contribuyente`. Caso: el matrimonio con tres hijos del «Ejemplo 1» del Manual de la AEAT, en declaración individual: con `false` el mínimo personal y familiar es 5.550 + 4.550 + 1.500 = 11.600 euros; con `true` sería 2.775 + 4.550 + 1.500 = 8.825 y no cuadraría con la cifra publicada. Fuente: LIRPF art. 61, encabezamiento y norma 1.ª, texto consolidado (BOE-A-2006-20764), y AEAT, Manual práctico de Renta 2024, capítulo 14, «Ejemplo 1», que en la declaración individual de cada cónyuge parte de los 5.550 euros íntegros del mínimo del contribuyente: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html
 - **Lectura por defecto:** `false`
 - **Caso:** el matrimonio con tres hijos del «Ejemplo 1» del Manual de la AEAT, en declaración individual: con `false` el mínimo personal y familiar es 5.550 + 4.550 + 1.500 = 11.600 euros; con `true` sería 2.775 + 4.550 + 1.500 = 8.825 y no cuadraría con la cifra publicada.
@@ -1276,21 +1715,21 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF 61] · `def gradoQueAplica`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1295`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1520`
 - **Decisión:** el art. 61 norma 1.ª solo prevé el desplazamiento «a los del siguiente grado» cuando los del grado más cercano no superan los 8.000 euros. El modelo aplica esa regla grado a grado, de modo que el mínimo pasa al siguiente y, si tampoco este los supera, al primero que sí los supere; solo cuando no los supera ningún grado se queda en el más cercano, porque el texto no dice entonces a quién corresponde.
 - **Caso:** con 5.000 euros en el grado 1, 6.000 en el grado 2 y 20.000 en el grado 3, el modelo atribuye el mínimo a los del grado 3; con 5.000, 6.000 y 7.000 lo deja en el grado 1.
 - **Fuente:** LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764).
 
 #### Interpretación · [LIRPF 61] · `structure ConcurrentesDelMinimo`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1496`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1721`
 - **Decisión:** el art. 61 norma 1.ª solo reparte «cuando dos o más contribuyentes tengan derecho a la aplicación del mínimo [...] respecto de los mismos ascendientes o descendientes», y cada mínimo se reparte por separado (el de descendientes entre los que tienen derecho por el mismo descendiente, el de ascendientes y el de discapacidad de dependientes con sus propios concurrentes), de modo que el modelo da una lista a cada uno y deja vacías las que no se compartan.
 - **Caso:** dos hermanos sostienen el mínimo por ascendientes de su madre, que convive solo con uno de ellos: el que convive con ella se queda los 1.150 euros enteros —lista vacía en `ascendientes`— aunque los dos hermanos compartan, en cambio, el mínimo por descendientes de sus propios hijos.
 - **Fuente:** LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764).
 
 #### Interpretación · [LIRPF 61] · `def parteDelMinimo`
 
-- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1525`
+- **Dónde:** `LeyEspanola/IRPF/Minimos.lean:1750`
 - **Decisión:** como `prorrateo` da partes iguales, cualquiera de ellas vale para el declarante, y la lista ha de contenerlo con el grado de parentesco que aplica; si no lo contiene, la parte devuelta es la de otro concurrente y el modelo no puede detectarlo.
 - **Caso:** dos cónyuges con un hijo comparten el mínimo por descendientes de 2.400 euros: con `[{ grado := 1, rentasAnuales := euros 20000 }, { grado := 1, rentasAnuales := euros 20000 }]` cada uno aplica 1.200 euros; con la lista vacía, 2.400.
 - **Fuente:** LIRPF art. 61 norma 1.ª, texto consolidado (BOE-A-2006-20764), y AEAT, Manual práctico de Renta 2024, capítulo 14, «Ejemplo 1», que reparte el mínimo por descendientes al 50 por ciento entre los dos cónyuges: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c14-adecuacion-impuesto-circunstancias-personales/ejemplos-practicos/ejemplo-1.html
@@ -1324,7 +1763,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 64] [LIRPF 63.1] · `Criterios.anualidadesRequierenImportePositivo`
 
-- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:179`
+- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:199`
 - **Bifurcación:** Arts. 64 y 75: ¿la especialidad de las anualidades por alimentos exige un importe positivo? `true` = sí, porque la ley habla de contribuyentes «que satisfagan las anualidades» (lectura adoptada); `false` = basta con que el importe sea inferior a la base liquidable general, como dice literalmente el precepto. Caso: base liquidable general de 30.000 €, mínimo de 5.550 € y anualidades de 0 €: con `true` rige el art. 63.1 (3.055,50 €); con `false`, la fórmula del art. 64 (2.867,40 €). Fuente: LIRPF arts. 64 y 75 (BOE-A-2006-20764): «Los contribuyentes que satisfagan las anualidades por alimentos a sus hijos … cuando el importe de aquellas sea inferior a la base liquidable general».
 - **Lectura por defecto:** `true`
 - **Caso:** base liquidable general de 30.000 €, mínimo de 5.550 € y anualidades de 0 €: con `true` rige el art. 63.1 (3.055,50 €); con `false`, la fórmula del art. 64 (2.867,40 €).
@@ -1333,12 +1772,12 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 67
 
-#### Interpretación · [LIRPF 67.1] · `(módulo)`
+#### Interpretación · [LIRPF 67.1] [LIRPF 68.7] [LIRPF 68.1] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:3`
-- **Decisión:** Los regímenes transitorios de la DT 15.ª y de la DT 18.ª remiten a la redacción vigente a 31 de diciembre de 2014 y a 31 de diciembre de 2012, que el texto consolidado no reproduce. Los porcentajes, bases máximas y coeficientes de esa redacción se reciben como parámetros (`ParametrosAlquiler2014`, `ParametrosVivienda2012`): la estructura del régimen transitorio —a quién alcanza y con qué incompatibilidades— sí se formaliza, y las cifras pueden corregirse sin tocar las definiciones.
+- **Decisión:** Los regímenes transitorios de la DT 15.ª y de la DT 18.ª remiten a la redacción vigente a 31 de diciembre de 2014 y a 31 de diciembre de 2012, que el texto consolidado de `fuentes/` no reproduce. Las dos redacciones se han comprobado en las versiones del BOE consolidadas por fecha, y sus porcentajes, bases máximas y coeficientes se reciben como parámetros (`ParametrosAlquiler2014`, `ParametrosVivienda2012`): la estructura del régimen transitorio —a quién alcanza y con qué incompatibilidades— sí se formaliza, y las cifras pueden corregirse sin tocar las definiciones.
 - **Caso:** la base máxima de la deducción por alquiler llega a cero justo en la base imponible de 24.107,20 €, que es el límite subjetivo de la deducción en la redacción a la que remite la DT 15.ª.
-- **Fuente:** LIRPF DT 15.ª.2 (remisión a los arts. 67.1, 68.7 y 77.1 en su redacción en vigor a 31 de diciembre de 2014) y DT 18.ª.2 (remisión a los arts. 67.1, 68.1, 70.1, 77.1 y 78 en su redacción en vigor a 31 de diciembre de 2012), BOE-A-2006-20764.
+- **Fuente:** LIRPF DT 15.ª.2, que remite a los arts. 67.1, 68.7 y 77.1 en su redacción en vigor a 31 de diciembre de 2014: el art. 68.7 de la versión consolidada publicada el 17 de octubre de 2014 (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20141017&tn=1), la última con el apartado en vigor y sin cambios desde el 28 de septiembre de 2013 (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20130928&tn=1), dice «el 10,05 por ciento», «24.107,20 euros», «9.040 euros» y «1,4125», y el reparto al 50 por ciento entre las dos cuotas está en los arts. 67.1.b) y 77.1.a) de esa misma versión. DT 18.ª.2, que remite a los arts. 67.1, 68.1, 70.1, 77.1 y 78: los arts. 68.1.1.º (el 7,5 por ciento estatal y los 9.040 euros de base máxima) y 78.2.a) (el 7,5 por ciento autonómico) de la versión publicada el 31 de octubre de 2012 (https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764&p=20121031&tn=1), la última en vigor el 31 de diciembre de 2012: la supresión del art. 68.1 por la Ley 16/2012, de 27 de diciembre, tiene efectos desde el 1 de enero de 2013.
 
 
 ### Artículo 68
@@ -1348,11 +1787,26 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:12`
 - **Decisión:** las deducciones de los apartados 2, 3, 4 y 5 del art. 68 se reparten entre la cuota íntegra estatal y la autonómica, y cada módulo lo calcula por su cuenta con una regla distinta para el céntimo impar. `Deducciones.DeduccionesArt68.totalEstatal` resta del Estado `aplicarPB x 5000`, que es la mitad truncada, de modo que a la comunidad le toca la mitad redondeada al alza. `CuotaYEscalas` trae el mismo reparto en `mitadDeduccionesEstatal` y `mitadDeduccionesAutonomica`, pero con `Criterios.centimoImparDeLaMitadAlEstado := true` por defecto, que da la mitad truncada a la comunidad y la alzada al Estado: justo al revés. Encadenar los dos valores por defecto resta una vez menos el céntimo impar, y el contribuyente paga un céntimo de más. El flujo recibe la bifurcación en `Criterios.centimoImparDelArt68ALaComunidad`, que por defecto cierra el reparto (`elArt68SeRestaUnaSolaVez`); con `false` se pierde el céntimo, como demuestra `elRepartoPorDefectoPierdeElCentimoImpar`.
 - **Caso:** 5 céntimos de base de donativos del art. 68.3. Con el reparto del flujo el Estado resta `aplicarPB 5 5000 = 2` y la comunidad `(5+1)/2 = 3`, y se deducen los 5. Si la cuota líquida autonómica se calcula con el criterio por defecto de `CuotaYEscalas`, la comunidad resta `5/2 = 2` y solo se deducen 4: falta un céntimo.
-- **Fuente:** LIRPF arts. 67.1.a) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68». El texto fija el porcentaje pero no el redondeo del céntimo impar.
+- **Fuente:** LIRPF arts. 67.1.b) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68». El 67.1.a) resta íntegras las de los apartados 1 y 6 del art. 68, sin porcentaje. El texto fija el porcentaje pero no el redondeo del céntimo impar.
 
 #### Criterio · [LIRPF 68] [LIRPF 67.1] [LIRPF 68.3] · `Criterios.centimoImparDelArt68ALaComunidad`
 
-- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:162`
+- **Dónde:** `LeyEspanola/IRPF/Liquidacion.lean:165`
+- **Bifurcación:** Reparto del céntimo impar de la mitad de las deducciones de los apartados 2 a 5 del art. 68 entre las cuotas íntegras estatal y autonómica (arts. 67.1.b) y 77.1.a). `true` = la comunidad resta la mitad redondeada al alza, que es el complemento exacto de la mitad truncada que le da al Estado `Deducciones.DeduccionesArt68.totalEstatal` (lectura adoptada por el flujo); `false` = se usa el criterio por defecto de `CuotaYEscalas`, que también da la mitad truncada a la comunidad y deja un céntimo sin deducir. Caso: 5 céntimos de base de donativos del art. 68.3. Con `true` se deducen los 5 (Estado 2, comunidad 3); con `false` se deducen 4 (Estado 2, comunidad 2). Fuente: LIRPF arts. 67.1.b) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68».
+- **Lectura por defecto:** `true`
+- **Caso:** 5 céntimos de base de donativos del art. 68.3. Con `true` se deducen los 5 (Estado 2, comunidad 3); con `false` se deducen 4 (Estado 2, comunidad 2).
+- **Fuente:** LIRPF arts. 67.1.b) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68».
+
+#### Fricción · [LIRPF 68] [LIRPF 68.3] [LIRPF 67.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`
+- **Decisión:** las deducciones de los apartados 2 a 5 del art. 68 se reparten entre la cuota íntegra estatal y la autonómica, y cada módulo lo hace con una regla distinta para el céntimo impar. `Deducciones.DeduccionesArt68.totalEstatal` resta del Estado `aplicarPB x 5000`, que es la mitad truncada, de modo que a la comunidad le toca la mitad alzada; `CuotaYEscalas` trae el mismo reparto en `mitadDeduccionesEstatal` y `mitadDeduccionesAutonomica`, pero con `Criterios.centimoImparDeLaMitadAlEstado := true` por defecto, que da la mitad truncada a la comunidad y la alzada al Estado, justo al revés. Encadenar los dos valores por defecto resta un céntimo de menos y el contribuyente paga un céntimo de más. El flujo recibe la bifurcación en `Criterios.centimoImparDelArt68ALaComunidad`, que por defecto cierra el reparto (`elArt68SeRestaUnaSolaVez`); con `false` se pierde el céntimo (`elRepartoPorDefectoPierdeElCentimoImpar`).
+- **Caso:** 5 céntimos de base de donativos del art. 68.3. Con el reparto del flujo el Estado resta `aplicarPB 5 5000 = 2` y la comunidad `(5 + 1) / 2 = 3`, y se deducen los 5; con el criterio por defecto de `CuotaYEscalas` la comunidad resta 2 y solo se deducen 4.
+- **Fuente:** LIRPF arts. 67.1.a) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68»; el texto fija el porcentaje pero no el redondeo del céntimo impar.
+
+#### Criterio · [LIRPF 68] [LIRPF 67.1] [LIRPF 68.3] · `Criterios.centimoImparDelArt68ALaComunidad`
+
+- **Dónde:** `LeyEspanola/IRPF/LiquidacionAutonomo.lean:266`
 - **Bifurcación:** Reparto del céntimo impar de la mitad de las deducciones de los apartados 2 a 5 del art. 68 entre las cuotas íntegras estatal y autonómica (arts. 67.1.a) y 77.1.a). `true` = la comunidad resta la mitad redondeada al alza, que es el complemento exacto de la mitad truncada que le da al Estado `Deducciones.DeduccionesArt68.totalEstatal` (lectura adoptada por el flujo); `false` = se usa el criterio por defecto de `CuotaYEscalas`, que también da la mitad truncada a la comunidad y deja un céntimo sin deducir. Caso: 5 céntimos de base de donativos del art. 68.3. Con `true` se deducen los 5 (Estado 2, comunidad 3); con `false` se deducen 4 (Estado 2, comunidad 2). Fuente: LIRPF arts. 67.1.a) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones previstas en los apartados 2, 3, 4 y 5 del artículo 68».
 - **Lectura por defecto:** `true`
 - **Caso:** 5 céntimos de base de donativos del art. 68.3. Con `true` se deducen los 5 (Estado 2, comunidad 3); con `false` se deducen 4 (Estado 2, comunidad 2).
@@ -1367,7 +1821,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF 68.1] · `def deduccionNuevaEmpresa`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:424`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:433`
 - **Decisión:** la ventana de suscripción y la permanencia se comprueban como condiciones en el momento de la deducción; no se modela la pérdida posterior del beneficio si el contribuyente transmite antes del plazo, que el texto no acompaña de una regla de reintegro con intereses.
 - **Caso:** quien suscribe en 2026 y vende en 2028 —dos años— no alcanza la permanencia de más de tres años y no cumple la condición, sin que el precepto fije una regularización.
 - **Fuente:** LIRPF art. 68.1.3.º.a) (BOE-A-2006-20764).
@@ -1391,7 +1845,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 69.1] [LIRPF 68] [LIRPF 68.3] [LIRPF 68.5] · `Criterios.limiteBaseConjunto`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:149`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:158`
 - **Bifurcación:** Art. 69.1: ¿el 10 % de la base liquidable limita conjuntamente el conjunto de las bases de los apartados 3 y 5 del art. 68 o cada una por separado? `false` = por separado, porque el texto dice «para cada una de ellas» (lectura adoptada); `true` = conjuntamente. Caso: base liquidable de 30.000 €, con base de donativos (art. 68.3) de 4.000 € y base de Patrimonio Histórico (art. 68.5) de 4.000 €. Con `false` cada base se reduce a 3.000 € y se computan 6.000 €; con `true` el conjunto se reduce a 3.000 €. Fuente: LIRPF art. 69.1 (BOE-A-2006-20764): «no podrá exceder para cada una de ellas del 10 por ciento de la base liquidable del contribuyente».
 - **Lectura por defecto:** `false`
 - **Caso:** base liquidable de 30.000 €, con base de donativos (art. 68.3) de 4.000 € y base de Patrimonio Histórico (art. 68.5) de 4.000 €. Con `false` cada base se reduce a 3.000 € y se computan 6.000 €; con `true` el conjunto se reduce a 3.000 €.
@@ -1416,7 +1870,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 72.1] · `Criterios.empateDeDiasSeResuelvePorViviendaHabitual`
 
-- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:154`
+- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:171`
 - **Bifurcación:** Art. 72.1: cuando el contribuyente permanece el mismo número de días en dos comunidades autónomas, ¿decide la presunción de la vivienda habitual del ordinal 1.º (lectura adoptada) o se pasa al principal centro de intereses del ordinal 2.º? `true` = vivienda habitual; `false` = centro de intereses. Caso: 180 días en cada una de dos comunidades con vivienda habitual en la primera: con `true` reside en la primera; con `false` se acude al centro de intereses. Fuente: LIRPF art. 72.1.1.º (BOE-A-2006-20764): «Salvo prueba en contrario, se considerará que una persona física permanece en el territorio de una Comunidad Autónoma cuando en dicho territorio radique su vivienda habitual».
 - **Lectura por defecto:** `true`
 - **Caso:** 180 días en cada una de dos comunidades con vivienda habitual en la primera: con `true` reside en la primera; con `false` se acude al centro de intereses.
@@ -1439,6 +1893,13 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** el escenario `asalariadoSimple` con `escalas := {}` da una cuota íntegra estatal de 2.425,50 euros y una autonómica de 0, cuando la misma escala estatal aplicada como autonómica da 2.425,50 en las dos.
 - **Fuente:** LIRPF art. 74.1.1.º (BOE-A-2006-20764) y Ley 22/2009, de 18 de diciembre, a la que remite; el art. 76 sí fija la escala del ahorro y por eso `EscalasAutonomicas.ahorro` no viene vacía.
 
+#### Fricción · [LIRPF 73] [LIRPF 74.1] [LIRPF 76] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/LiquidacionAutonomo.lean:10`
+- **Decisión:** la escala autonómica general llega vacía por defecto. `CuotaYEscalas.EscalasAutonomicas` se declara con `general := []`, de modo que la cuota íntegra autonómica del art. 73 de un escenario que no fije la escala es cero aunque la estatal sea positiva; el flujo no puede rellenarla porque el art. 74.1.1.º remite a las escalas aprobadas por cada comunidad.
+- **Caso:** el escenario `profesionalSimplificada` con `escalas := {}` da una cuota íntegra autonómica de 0.
+- **Fuente:** LIRPF arts. 73 y 74.1.1.º (BOE-A-2006-20764) y Ley 22/2009, de 18 de diciembre; el art. 76 sí fija la escala del ahorro y por eso `EscalasAutonomicas.ahorro` no viene vacía.
+
 
 ### Artículo 77
 
@@ -1451,7 +1912,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 77.1] [LIRPF 67.1] [LIRPF 68] · `Criterios.centimoImparDeLaMitadAlEstado`
 
-- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:171`
+- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:191`
 - **Bifurcación:** Art. 77.1.a) frente al art. 67.1.a): reparto del céntimo impar de la mitad de las deducciones de los apartados 2 a 5 del art. 68. `true` = la mitad estatal se lleva el céntimo impar (lectura adoptada); `false` = se lo lleva la mitad autonómica. Caso: deducciones de 5 céntimos: con `true` el Estado resta 3 y la comunidad 2; con `false`, al contrario. Fuente: LIRPF arts. 67.1.a) y 77.1.a) (BOE-A-2006-20764): «El 50 por ciento del importe total de las deducciones».
 - **Lectura por defecto:** `true`
 - **Caso:** deducciones de 5 céntimos: con `true` el Estado resta 3 y la comunidad 2; con `false`, al contrario.
@@ -1469,11 +1930,18 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · [LIRPF 80.1] [LIRPF 80.2] · `Criterios.tipoMedioDeDobleImposicionPorClaseDeRenta`
 
-- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:163`
-- **Bifurcación:** Art. 80.1.b) y 80.2: ¿el límite del tipo medio efectivo se aplica por clases de renta (general y del ahorro) por separado, como pide diferenciar el tipo (lectura adoptada), o sobre el conjunto de la base liquidable? `true` = por clases. Caso: 10.000 € de renta general al 20 % y 10.000 € de renta del ahorro al 10 %: con `true` el límite es 2.000 € + 1.000 €; con `false`, 3.000 € sobre el conjunto. Fuente: LIRPF art. 80.2 (BOE-A-2006-20764): «se deberá diferenciar el tipo de gravamen que corresponda a las rentas generales y del ahorro, según proceda».
+- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:180`
+- **Bifurcación:** Art. 80.1.b) y 80.2: ¿el límite del tipo medio efectivo se aplica por clases de renta (general y del ahorro) por separado, como pide diferenciar el tipo (lectura adoptada), o sobre el conjunto de la base liquidable? `true` = por clases, cada una con el tipo medio de la cuota líquida que se le atribuye (`cuotaLiquidaAtribuida`); `false` = el tipo medio de la cuota líquida total sobre la base liquidable total. Caso: 10.000 € de renta general al 20 % y 10.000 € de renta del ahorro al 10 %: con `true` el límite es 2.000 € + 1.000 €; con `false`, 3.000 € sobre el conjunto. Fuente: LIRPF art. 80.2 (BOE-A-2006-20764): «se deberá diferenciar el tipo de gravamen que corresponda a las rentas generales y del ahorro, según proceda»; Manual práctico de Renta 2025, cap. 18, «Ejemplo: Deducción por doble imposición internacional», letras B.1 y B.2, que atribuye a cada clase su parte de la cuota líquida antes de calcular el tipo medio.
 - **Lectura por defecto:** `true`
 - **Caso:** 10.000 € de renta general al 20 % y 10.000 € de renta del ahorro al 10 %: con `true` el límite es 2.000 € + 1.000 €; con `false`, 3.000 € sobre el conjunto.
-- **Fuente:** LIRPF art. 80.2 (BOE-A-2006-20764): «se deberá diferenciar el tipo de gravamen que corresponda a las rentas generales y del ahorro, según proceda».
+- **Fuente:** LIRPF art. 80.2 (BOE-A-2006-20764): «se deberá diferenciar el tipo de gravamen que corresponda a las rentas generales y del ahorro, según proceda»; Manual práctico de Renta 2025, cap. 18, «Ejemplo: Deducción por doble imposición internacional», letras B.1 y B.2, que atribuye a cada clase su parte de la cuota líquida antes de calcular el tipo medio.
+
+#### Simplificación · [LIRPF 80.2] [LIRPF 11] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:3`
+- **Decisión:** El reparto de la cuota líquida del art. 80.2 se trunca al céntimo en cada clase, de modo que la suma de las cuotas atribuidas puede quedarse un céntimo por debajo de la cuota líquida total.
+- **Caso:** 7.330,25 € de cuota líquida total repartidos entre una clase con 6.430,25 € de cuota íntegra (5.337,93 €) y otra con 2.400 € (1.992,31 €) suman 7.330,24 €.
+- **Fuente:** LIRPF art. 80.2 (BOE-A-2006-20764); Ley 46/1998, art. 11 (redondeo al céntimo más próximo); el céntimo no repartido no altera el tipo medio de ninguna de las dos clases.
 
 #### Interpretación · [LIRPF 80.2] [LIRPF 80.1] · `(módulo)`
 
@@ -1482,16 +1950,52 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** 10.000 € de renta general gravada al 20 % y 10.000 € de renta del ahorro gravada al 10 %: con la lectura adoptada se deducen hasta 2.000 € y 1.000 € por separado; con la alternativa, hasta 3.000 € sobre el conjunto.
 - **Fuente:** LIRPF art. 80.2 (BOE-A-2006-20764): «A tal fin, se deberá diferenciar el tipo de gravamen que corresponda a las rentas generales y del ahorro, según proceda».
 
+#### Interpretación · [LIRPF 80.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:3`
+- **Decisión:** El art. 80.2 no dice cómo se reparte la cuota líquida total entre las dos clases de renta. Se adopta el reparto del Modelo 100, que atribuye a cada clase la parte de la cuota líquida proporcional a su cuota íntegra (`cuotaLiquidaAtribuida`), porque sin él el tipo medio de una clase se calcula sobre una cuota que no es la suya.
+- **Caso:** el ejemplo del Manual práctico de Renta 2025 da 1.885,20 € de deducción con el reparto (889,20 € por la renta general y 996,00 € por la del ahorro) y 2.180 € sin él, que es lo que sale de aplicar a cada clase los 7.330,25 € de cuota líquida total.
+- **Fuente:** LIRPF art. 80.2 (BOE-A-2006-20764); Manual práctico de Renta 2025, cap. 18, «Ejemplo: Deducción por doble imposición internacional», letras B.1 y B.2 (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c18-cuota-liquida-resultante-autoliquidacion/deducciones-cuota-liquida-total/deduccion-doble-imposicion-internacional/ejemplo-deduccion-doble-imposicion-internacional.html).
+
+#### Interpretación · [LIRPF 80.2] · `def cuotaLiquidaAtribuida`
+
+- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:1522`
+- **Decisión:** el art. 80.2 manda «diferenciar el tipo de gravamen que corresponda a las rentas generales y del ahorro», pero no dice cómo se reparte entre las dos clases la cuota líquida total. Se adopta el reparto con el que opera el Modelo 100: la cuota líquida de cada clase es la cuota líquida total multiplicada por el cociente entre su cuota íntegra y la cuota íntegra total.
+- **Caso:** cuota líquida total de 7.330,25 € y cuotas íntegras general de 6.430,25 € y total de 8.830,25 €: la clase general recibe 5.337,93 € y la del ahorro 1.992,31 €. Sin atribuir, cada clase partiría de los 7.330,25 € y el ejemplo del Manual daría 2.180 € de deducción en vez de 1.885,20 €.
+- **Fuente:** LIRPF art. 80.2 (BOE-A-2006-20764); Manual práctico de Renta 2025, cap. 18, «Ejemplo: Deducción por doble imposición internacional», letras B.1 y B.2, de la sede electrónica de la AEAT (https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c18-cuota-liquida-resultante-autoliquidacion/deducciones-cuota-liquida-total/deduccion-doble-imposicion-internacional/ejemplo-deduccion-doble-imposicion-internacional.html).
+
+#### Interpretación · [LIRPF 80.2] · `def tipoMedioEfectivoDeLaClase`
+
+- **Dónde:** `LeyEspanola/IRPF/CuotaYEscalas.lean:1540`
+- **Decisión:** el apartado 2 divide «la cuota líquida total» por «la base liquidable» sin decir de qué clase; en la lectura por clases de renta que adopta `Criterios.tipoMedioDeDobleImposicionPorClaseDeRenta` se toma la base liquidable de la propia clase, que es la que el Manual emplea para la general (31.200 €) y para el ahorro (12.000 €).
+- **Caso:** con la base del ahorro (12.000 €) el tipo del ejemplo del Manual es el 16,60 %; con la base general (31.200 €), el 6,38 %.
+- **Fuente:** LIRPF art. 80.2 (BOE-A-2006-20764): «multiplicar por 100 el cociente obtenido de dividir la cuota líquida total por la base liquidable»; Manual práctico de Renta 2025, cap. 18, «Ejemplo: Deducción por doble imposición internacional», letras B.1 y B.2.
+
+#### Interpretación · [LIRPF 80.2] [LIRPF 86.1] [LIRPF 86.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** El art. 80.2 reduce en un 60 por ciento «el tipo de retención a que se refiere el artículo 86.1» y los tipos fijos del 80.1.3.º a 5.º, mientras que el art. 86.2 prohíbe que el tipo «resultante de lo dispuesto en el apartado anterior» sea inferior al 2, 15, 0,8 o 6 por ciento. Se interpreta que la reducción se aplica al tipo del art. 86.1 y que los mínimos del art. 86.2 se comprueban después, porque el propio art. 86.2 ya fija en Ceuta y Melilla mínimos reducidos (0,8 y 6 por ciento, que son el 40 por ciento de 2 y 15) y aplicarlos también al tipo ya reducido contaría dos veces la minoración regional.
+- **Caso:** un residente en Ceuta con 21.000 euros de retribución y relación laboral ordinaria tiene un tipo del 14,87 por ciento, que el art. 80.2 deja en el 5,94; con una relación laboral especial de carácter dependiente el mínimo del 86.2 eleva el tipo al 6 por ciento, y no al 2,4 que saldría de reducir el mínimo ya aplicado.
+- **Fuente:** arts. 80.2 y 86.2 del RD 439/2007 (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
+
 
 ### Artículo 81
 
 #### Criterio · [LIRPF 81.1] · `Criterios.treintaDiasSoloSiAltaPosterior`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:168`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:177`
 - **Bifurcación:** Art. 81.1: «o que en dicho momento o en cualquier momento posterior estén dadas de alta en el régimen correspondiente de la Seguridad Social o mutualidad con un período mínimo, en este último caso, de 30 días cotizados». `true` = los 30 días solo se exigen cuando el alta es posterior al nacimiento, porque «en este último caso» se refiere a «en cualquier momento posterior» (lectura adoptada); `false` = se exigen siempre que el título sea el alta, porque se refiere al alta con su período mínimo. Caso: alta coetánea al nacimiento con 20 días cotizados y sin prestación por desempleo: con `true` la deducción es de 1.200 €; con `false`, de 0 €. Fuente: LIRPF art. 81.1 (BOE-A-2006-20764): «que en el momento del nacimiento del menor perciban prestaciones contributivas o asistenciales del sistema de protección de desempleo, o que en dicho momento o en cualquier momento posterior estén dadas de alta en el régimen correspondiente de la Seguridad Social o mutualidad con un período mínimo, en este último caso, de 30 días cotizados».
 - **Lectura por defecto:** `true`
 - **Caso:** alta coetánea al nacimiento con 20 días cotizados y sin prestación por desempleo: con `true` la deducción es de 1.200 €; con `false`, de 0 €.
 - **Fuente:** LIRPF art. 81.1 (BOE-A-2006-20764): «que en el momento del nacimiento del menor perciban prestaciones contributivas o asistenciales del sistema de protección de desempleo, o que en dicho momento o en cualquier momento posterior estén dadas de alta en el régimen correspondiente de la Seguridad Social o mutualidad con un período mínimo, en este último caso, de 30 días cotizados».
+
+#### Criterio · [LIRPF 81.2] [LIRPF 83.3] [LIRPF 83] · `Criterios.incrementosDel81SeAcumulan`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:297`
+- **Bifurcación:** Art. 81.2: los importes del cuadro «se incrementarán en 600 euros en el caso de pensiones o haberes pasivos [...] y en 1.200 euros para prestaciones o subsidios por desempleo». ¿Se acumulan los dos incrementos cuando el perceptor cobra a la vez una pensión y una prestación por desempleo? `false` = se aplica solo el mayor (adoptado); `true` = se suman, como el art. 83.3.e) dice expresamente de sus propias reducciones. Caso: perceptor de una pensión y de un subsidio de desempleo de 20.000 euros: con `false` el mínimo excluido sube 1.200 euros y con `true` 1.800. Fuente: art. 81.2 frente al art. 83.3.e), que añade «Estas reducciones son compatibles entre sí» solo para las del art. 83 (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
+- **Lectura por defecto:** `false`
+- **Caso:** perceptor de una pensión y de un subsidio de desempleo de 20.000 euros: con `false` el mínimo excluido sube 1.200 euros y con `true` 1.800.
+- **Fuente:** art. 81.2 frente al art. 83.3.e), que añade «Estas reducciones son compatibles entre sí» solo para las del art. 83 (texto consolidado, https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
 
 
 ### Artículo 82
@@ -1562,6 +2066,41 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 ### Artículo 85
 
+#### Simplificación · [LIRPF 85.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** El año del período impositivo se recibe como dato y los días de posesión se fijan en el campo `diasDePosesionEnElPeriodo`, que por defecto son todos los del período. Los días en que el inmueble no pertenece al contribuyente no generan rendimiento del capital ni renta imputada.
+- **Caso:** un piso comprado el 1 de julio de 2025 y alquilado desde el 1 de agosto tiene 184 días de posesión, 153 arrendados y 31 vacíos: imputa 31 días (152,87 euros) y no los 212 que saldrían de descontar los días arrendados de los 365 del período (1.045,47 euros).
+- **Fuente:** art. 85.1 LIRPF, que prorratea «el valor catastral correspondiente a cada inmueble ... de forma proporcional al número de días que corresponda en cada período impositivo».
+
+#### Simplificación · [LIRPF 85.1] [LIRPF 1.57] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** El tipo de imputación se despacha por la redacción del art. 85.1 que corresponde al año: el tipo único del 1,1 o 2 por ciento, con la DA 55.ª, hasta 2026 y la escala por tramos desde 2027. La base sustitutiva del párrafo tercero —el 50 por ciento del mayor entre el valor comprobado y el de adquisición, para inmuebles sin valor catastral— se formaliza en `LeyEspanola.IRPF.CapitalInmobiliario` y no se duplica aquí.
+- **Caso:** un inmueble de 90.000 euros de valor catastral con 66 días vacíos de 2024 imputa 32.459 céntimos al 2 por ciento, y los mismos 90.000 euros al 1,1 por ciento dan 17.852; en 2027, con la escala, el año entero imputa 99.000 céntimos y no los 180.000 del tipo único.
+- **Fuente:** art. 85.1 LIRPF en la redacción del art. 1.57 de la Ley 26/2014, de 27 de noviembre, que rige hasta el 31 de diciembre de 2026 —así lo dicen las notas de modificación del texto consolidado de `fuentes/es/BOE-A-2006-20764.md`, que citan esa reforma y anuncian la nueva redacción con efectos desde el 1 de enero de 2027— y la DA 55.ª; `LeyEspanola.IRPF.CapitalInmobiliario.tipoUnicoDeImputacion` e `imputacionPorEscala` formalizan las dos redacciones.
+
+#### Simplificación · [LIRPF 85.1] [LIRPF 6.3] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** La escala del art. 85.1 se aplica aquí al valor catastral de un solo inmueble, que es lo que el caso declara. El texto consolidado la aplica «a la suma de los valores catastrales de los inmuebles a los que se refiere este apartado», de modo que con varios inmuebles imputables la escala se aplica una sola vez sobre la suma y no inmueble a inmueble: la pieza conjunta es `CapitalInmobiliario.rentaImputadaConjunta`.
+- **Caso:** dos pisos de 60.000 euros de valor catastral imputan en 2027 1.400 euros con la escala agregada (1.100 euros del primer tramo y el 1,5 por ciento de los 20.000 restantes) y 1.320 con la escala aplicada a cada uno por separado (660 cada uno): la lectura del módulo solo coincide con el texto cuando el contribuyente no tiene otros inmuebles imputables.
+- **Fuente:** art. 85.1 LIRPF, párrafo primero, en la redacción con efectos desde el 1 de enero de 2027 (art. 6.3.2 del Real Decreto-ley 29/2026, de 6 de octubre, BOE-A-2026-20823).
+
+#### Simplificación · [LIRPF 85.1] [LIRPF 23.1] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** Los días arrendados no pueden exceder de los días de posesión del período: `diasVacios` es la resta truncada en cero de los dos, de modo que un caso con más días arrendados que de posesión deja la imputación en cero en lugar de fallar. Los teoremas `losDiasArrendadosYLosVaciosCubrenLosDiasDePosesion` y `losDiasArrendadosDeMasNoDejanRentaImputada` fijan la lectura.
+- **Caso:** 400 días arrendados de un período de 365 dejan 0 días vacíos y ninguna renta imputada, en vez de los 45 días que faltan para cubrir el período.
+- **Fuente:** art. 85.1 LIRPF, que prorratea el valor catastral «de forma proporcional al número de días que corresponda en cada período impositivo», y art. 23.1.a.1.º LIRPF, que limita los gastos a los del bien en el período.
+
+#### Interpretación · [LIRPF 85.1] [LIRPF 85] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ArrendamientoDetallado.lean:4`
+- **Decisión:** El art. 85.1 excluye de la imputación los inmuebles «generadores de rendimientos del capital». Se interpreta que esa exclusión opera día a día: los días arrendados generan rendimiento del capital inmobiliario y los restantes dejan el inmueble a disposición del titular y se imputan por el art. 85, sin que la imputación alcance a los días arrendados ni se compute dos veces.
+- **Caso:** un piso alquilado 300 días de 2024 y vacío los 66 restantes suma 113.937 céntimos de rendimiento neto y 32.459 de renta imputada; imputar el año entero daría 180.000 céntimos en lugar de 32.459, y no imputar los días vacíos perdería esos 32.459.
+- **Fuente:** art. 85.1 LIRPF, párrafo segundo («de forma proporcional al número de días que corresponda en cada período impositivo»), y Manual práctico de Renta 2025 de la AEAT, mismo capítulo.
+
 #### Interpretación · [LIRPF 85.1] [LIRPF 6.3] [LIRPF 85] · `(módulo)`
 
 - **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:3`
@@ -1583,8 +2122,36 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Caso:** un inmueble sin valor catastral con 300.000 € de valor comprobado, poseído 73 días de 2026: la base es 30.000 € (50 por ciento de 300.000 €, prorrateado a la quinta parte) y la renta imputada 600 €; sin prorratear el valor sustitutivo sería 3.000 €.
 - **Fuente:** BOE-A-2006-20764, art. 85.1, párrafos segundo y tercero.
 
+#### Interpretación · [LIRPF 85.3] [LIRPF 6] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** El art. 85.3 minora la cuota de retención «en la parte que proporcionalmente corresponda a tales retribuciones» cuando «todo o parte de la cuantía total de las retribuciones» derive de una relación laboral o estatutaria de cuantía inferior a 23.171,89 euros. Se interpreta que la minoración se prorratea por el cociente entre las retribuciones de esa relación y la cuantía total de las retribuciones, que es la única proporción que el precepto permite construir con los datos que él mismo maneja.
+- **Caso:** un trabajador con 20.000 euros de cuantía total, de los que 12.000 derivan de la relación laboral, minora la cuota en 1.033,58 × 12.000 / 20.000 = 620,14 euros en 2027; si los 20.000 derivaran íntegramente de esa relación, la minoración sería de 634,38 euros.
+- **Fuente:** art. 85.3 del RD 439/2007, en la redacción del art. 6 del Real Decreto-ley 38/2026, de 17 de noviembre (BOE-A-2026-24120), y texto consolidado del Reglamento (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
+
+#### Interpretación · [LIRPF 85.3] [LIRPF 6] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** El art. 85.3.b) dice que la minoración procede «cuando las retribuciones a las que se refiere este apartado estén comprendidas entre 23.171,89 euros anuales y 18.004 euros anuales», con los umbrales invertidos respecto del apartado 3 y de la letra a). Se interpreta que el tramo es el comprendido entre 18.004 y 23.171,89 euros, que es el único que queda libre entre las dos letras y el que permite que la minoración decrezca de forma continua desde 1.033,58 euros hasta cero.
+- **Caso:** con 20.000 euros de retribuciones de la relación laboral la minoración es de 634,38 euros, y con 23.171 euros de 18 céntimos; leer los umbrales al pie de la letra dejaría sin minoración todo el tramo entre 18.004 y 23.171,89 euros.
+- **Fuente:** art. 85.3.a) y b) del RD 439/2007, en la redacción del art. 6 del Real Decreto-ley 38/2026, de 17 de noviembre (BOE-A-2026-24120), y texto consolidado del Reglamento (https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820).
+
+#### Duda · [LIRPF 85.4] [LIRPF 81] [LIRPF 81.1] [LIRPF 88.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** * El art. 85.4 limita la cuota de retención al 43 por ciento de la diferencia entre la cuantía total de retribución y «el que corresponda, según su situación, de los mínimos excluidos de retención previstos en el artículo 81». El art. 81.1 condiciona ese mínimo al número de hijos y a la situación, pero no dice qué mínimo se toma cuando el contribuyente no ha comunicado su situación y el pagador aplica la situación 3.ª por defecto.
+- **Caso:** un contribuyente que no comunica sus datos y cobra 30.000 euros se limita con el mínimo de la situación 3.ª sin hijos (15.876 euros); si hubiera comunicado dos hijos, el límite subiría.
+- **Fuente:** arts. 81.1 y 85.4 del RD 439/2007 y art. 88.2 del mismo texto, que obliga al pagador a aplicar el tipo sin tener en cuenta las circunstancias no comunicadas.
+
 
 ### Artículo 89
+
+#### Simplificación · [LIRPF 89] [LIRPF 30.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/ReglamentoIRPF.lean:3`
+- **Decisión:** Los días de los plazos administrativos se cuentan como días naturales, salvo los que el texto califica de hábiles ([RIRPF 89.B.2]), que se reciben como un número de días distinto.
+- **Caso:** los diez días del art. 89.A.2.b) para que la Administración entregue la comunicación se cuentan seguidos, y los diez días hábiles del art. 89.B.2 excluyen domingos y festivos.
+- **Fuente:** art. 30.2 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común (https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565), y el propio texto, que solo usa «hábiles» en el art. 89.B.2.
 
 #### Simplificación · [LIRPF 89.3] · `(módulo)`
 
@@ -1652,6 +2219,23 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 - **Decisión:** El art. 93.3.d) exige que la suma de las bases liquidables de los familiares sea inferior a la del contribuyente principal; no se prorratea ni se compara por separado con cada uno.
 - **Caso:** cónyuge con base liquidable de 30.000 € e hijo con 25.000 € frente a una base del contribuyente principal de 60.000 €: la suma (55.000 €) es inferior y el régimen se extiende a ambos; con una base del principal de 50.000 € no se extiende a ninguno.
 - **Fuente:** art. 93.3.d) LIRPF (BOE-A-2006-20764): «que la suma de las bases liquidables ... de los contribuyentes en cada uno de los períodos impositivos en los que les resulte de aplicación este régimen especial, sea inferior a la base liquidable del contribuyente a que se refiere el apartado 1 anterior».
+
+
+### Artículo 94
+
+#### Interpretación · [LIRPF 94.1] [LIRPF 94.2] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** El art. 94.1 no exige que la institución de inversión colectiva esté armonizada con la Directiva 2009/65/CE: se aplica a las reguladas en la Ley 35/2003, de 4 de noviembre, y solo excluye del diferimiento los fondos de inversión cotizados y las acciones de las sociedades del mismo tipo. El apartado 1 no lo pide; el apartado 2 sí lo exige, junto con la inscripción en el registro especial de la Comisión Nacional del Mercado de Valores, para las instituciones constituidas y domiciliadas en otros Estados miembros, y añade que la operación se realice a través de entidades comercializadoras inscritas en la CNMV y que no tenga por objeto participaciones análogas a los fondos cotizados. El módulo no añade el requisito de armonización a las instituciones españolas y lo exige a las extranjeras.
+- **Caso:** el traspaso entre dos fondos españoles regulados por la Ley 35/2003 difiere aunque alguno no figure entre los armonizados; el reembolso de un fondo cotizado se computa siempre; y el traspaso a un fondo luxemburgués que no esté armonizado, inscrito y comercializado por entidad inscrita en la CNMV no difiere.
+- **Fuente:** art. 94.1.a), párrafo 1, LIRPF («instituciones de inversión colectiva reguladas en la Ley 35/2003, de 4 de noviembre, de Instituciones de Inversión Colectiva»), párrafo 3, que excluye «fondos de inversión cotizados o acciones de las sociedades del mismo tipo», y art. 94.2.a), que extiende el régimen a las instituciones «reguladas por la Directiva 2009/65/CE… constituidas y domiciliadas en algún Estado miembro de la Unión Europea e inscritas en el registro especial de la Comisión Nacional del Mercado de Valores» con los tres requisitos de sus números 1.º a 3.º.
+
+#### Interpretación · [LIRPF 94.1] [LIRPF 52.1] [LIRPF 52.2] [LIRPF 94.3] · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/FIFOValoresYCripto.lean:3`
+- **Decisión:** Las condiciones del art. 94.1.a), número 2.º, se acreditan por el procedimiento del Reglamento: el número de socios es el del último informe trimestral remitido a la CNMV y el contribuyente debe comunicar documentalmente, al ordenar la operación, que no ha participado en más del 5 por ciento del capital ([RIRPF 52.1], [RIRPF 52.2]); la exclusión de los fondos cotizados se reitera en la disposición adicional cuarta del Reglamento ([RIRPF DA4]).
+- **Caso:** una SICAV con 800 socios en la que el contribuyente tuvo el 3 % del capital difiere si comunica documentalmente ese extremo al ordenar la operación; si no lo comunica, la transmisión se computa.
+- **Fuente:** art. 52.1.a) y b) y art. 52.2 del Reglamento del IRPF, aprobado por el RD 439/2007, de 30 de marzo, y su disposición adicional cuarta; art. 94.3 LIRPF, que remite la determinación del número de socios y del porcentaje al «procedimiento que reglamentariamente se establezca».
 
 
 ### Artículo 95
@@ -1817,11 +2401,18 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · — · `Criterios.redondeoDa48AlEstado`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:158`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:167`
 - **Bifurcación:** DA 48.ª.1.4.º: «el resto minorará la cuota íntegra estatal y autonómica por partes iguales». `true` = el céntimo impar de la división por dos se imputa a la cuota estatal (lectura adoptada); `false` = a la autonómica. La disposición no fija el redondeo. Caso: resto de 5 céntimos: con `true` se minoran 3 céntimos la cuota estatal y 2 la autonómica; con `false`, al contrario. Fuente: LIRPF DA 48.ª.1.4.º (BOE-A-2006-20764): «se minorará la cuota íntegra estatal del Impuesto en la proporción que representen las cuotas del Impuesto sobre la Renta de no Residentes respecto de la cuantía total ... y el resto minorará la cuota íntegra estatal y autonómica por partes iguales».
 - **Lectura por defecto:** `true`
 - **Caso:** resto de 5 céntimos: con `true` se minoran 3 céntimos la cuota estatal y 2 la autonómica; con `false`, al contrario.
 - **Fuente:** LIRPF DA 48.ª.1.4.º (BOE-A-2006-20764): «se minorará la cuota íntegra estatal del Impuesto en la proporción que representen las cuotas del Impuesto sobre la Renta de no Residentes respecto de la cuantía total ... y el resto minorará la cuota íntegra estatal y autonómica por partes iguales».
+
+#### Simplificación · — · `(módulo)`
+
+- **Dónde:** `LeyEspanola/IRPF/Disposiciones.lean:3`
+- **Decisión:** los importes van en céntimos de euro y los porcentajes en puntos básicos, con división entera truncada, como en todo `LeyEspanola/IRPF/`.
+- **Caso:** el 30 por ciento de 150.000 euros (15.000.000 de céntimos) da 4.500.000 céntimos, los 45.000 euros que como máximo reduce la DA 60.ª; la multiplicación es exacta y no hay céntimos que redondear.
+- **Fuente:** `LeyEspanola/IRPF/Tipos.lean` y BOE-A-2006-20764, DA 60.ª, apartado 1.
 
 #### Simplificación · — · `(módulo)`
 
@@ -1846,7 +2437,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Criterio · — · `Criterios.sumaExactaDeCuatrocientosMilSeReduceEntera`
 
-- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:120`
+- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:135`
 - **Bifurcación:** DT 9.ª.1, regla 1.ª: la letra c) exige que la suma del valor de transmisión y de la cuantía de la letra b) sea «inferior a 400.000 euros» y la letra d) que sea «superior»; el caso de una suma exactamente igual a 400.000 euros no está previsto. `true` = se aplica la letra c) y la parte anterior a 2006 se reduce entera, porque no hay exceso sobre el límite (lectura adoptada); `false` = no se practica reducción alguna, porque ninguna de las dos letras lo autoriza. Caso: una ganancia anterior al 20 de enero de 2006 de 100.000 € de un inmueble con 15 años de permanencia a 31-12-1996, un valor de transmisión de 300.000 € y 100.000 € ya consumidos en transmisiones desde 2015 (suma exacta de 400.000 €): con `true` la parte queda no sujeta y no se integra nada; con `false` se integra la totalidad de los 100.000 €. Fuente: BOE-A-2006-20764, DT 9.ª, regla 1.ª, letras c) («cuando sea inferior a 400.000 euros la suma del valor de transmisión del elemento patrimonial y la cuantía a que se refiere la letra b) anterior») y d) («cuando sea superior a 400.000 euros la suma ... pero el resultado de lo dispuesto en la letra b) anterior sea inferior a 400.000 euros»).
 - **Lectura por defecto:** `true`
 - **Caso:** una ganancia anterior al 20 de enero de 2006 de 100.000 € de un inmueble con 15 años de permanencia a 31-12-1996, un valor de transmisión de 300.000 € y 100.000 € ya consumidos en transmisiones desde 2015 (suma exacta de 400.000 €): con `true` la parte queda no sujeta y no se integra nada; con `false` se integra la totalidad de los 100.000 €.
@@ -1971,7 +2562,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF DA50.3] · `def baseDa50EdificioAplicable`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2090`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2099`
 - **Decisión:** el límite de 5.000 € es anual y el de 15.000 € es el tope acumulado de la deducción por la obra, de modo que el margen de cada ejercicio es lo que reste hasta 15.000 €; el texto no reparte ese tope entre ejercicios.
 - **Caso:** 4.000 € de base del ejercicio y 3.000 € de arrastre solo permiten deducir 5.000 € ese año; si en los ejercicios anteriores ya se dedujeron 14.000 €, ese año solo caben 1.000 €.
 - **Fuente:** LIRPF DA 50.ª.3 (BOE-A-2006-20764): «Las cantidades satisfechas no deducidas por exceder de la base máxima anual de deducción podrán deducirse, con el mismo límite, en los cuatro ejercicios siguientes, sin que en ningún caso la base acumulada de la deducción pueda exceder de 15.000 euros».
@@ -1981,7 +2572,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Simplificación · [LIRPF DA58.1] · `def deduccionVehiculo`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2294`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2303`
 - **Decisión:** la función calcula la deducción de una adquisición; el límite de «una única compra» del precepto —con la opción, para esa misma compra, entre las letras a) y b)— se comprueba fuera.
 - **Caso:** dos vehículos adquiridos en el mismo período: la función devuelve la deducción de cada uno y el límite de una sola compra debe aplicarse al conjunto.
 - **Fuente:** LIRPF DA 58.ª.1, último inciso del primer párrafo (BOE-A-2006-20764).
@@ -2009,17 +2600,17 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF DT12.1] · `def porcentajeDelRegimenAnterior`
 
-- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:1351`
+- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:1366`
 - **Decisión:** la DT 12.ª no reproduce la cuantía ni los requisitos de la reducción del art. 17: remite a ellos. El porcentaje se recibe como parámetro (`porcentaje`) en `reduccionDelArt17` y este valor es el del régimen anterior; la exigencia de percibir la prestación en forma de capital se apoya en el mismo pasaje, que la refiere a «las retiradas del sistema del capital acumulado en forma de pago único».
 - **Caso:** 100.000 € percibidos en forma de capital de una prestación con aportaciones de 2005 se reducen en 40.000 €; los mismos 100.000 € percibidos como renta vitalicia no admiten reducción alguna.
-- **Fuente:** BOE-A-2006-20764, exposición de motivos IV: «se elimina la reducción del 40 por ciento anteriormente vigente para las retiradas del sistema del capital acumulado en forma de pago único», y DT 12.ª, apartados 1 y 2 («podrán aplicar el régimen financiero y, en su caso, aplicar la reducción»).
+- **Fuente:** art. 17.2.b) del texto refundido aprobado por el Real Decreto Legislativo 3/2004 (BOE-A-2004-4347): «El 40 por ciento de reducción en el caso de las prestaciones establecidas en el artículo 16.2.a) de esta ley, excluidas las previstas en el apartado 5.o, que se perciban en forma de capital»; BOE-A-2006-20764, exposición de motivos IV: «se elimina la reducción del 40 por ciento anteriormente vigente para las retiradas del sistema del capital acumulado en forma de pago único», y DT 12.ª, apartados 1 y 2 («podrán aplicar el régimen financiero y, en su caso, aplicar la reducción»).
 
 
 ### Disposición DT18
 
 #### Interpretación · [LIRPF DT18.1] · `?`
 
-- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2771`
+- **Dónde:** `LeyEspanola/IRPF/Deducciones.lean:2801`
 - **Decisión:** el art. 68.1.2.ª en la redacción a 31-12-2012 es la regla de las cuentas vivienda.
 - **Caso:** quien abrió una cuenta vivienda en 2010, depositó cantidades hasta 2012 y no practicó la deducción antes de 2013 accede al régimen transitorio; sin esa excepción quedaría fuera.
 - **Fuente:** LIRPF DT 18.ª.1, último párrafo, y DT 18.ª.4 (BOE-A-2006-20764), que regula la regularización de las cantidades depositadas en cuentas vivienda y presupone esa correspondencia.
@@ -2029,7 +2620,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF DT22.1] · `def entradaEnVigorDelRDL3de2012`
 
-- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:1509`
+- **Dónde:** `LeyEspanola/IRPF/RegimenesTransitorios.lean:1527`
 - **Decisión:** la disposición no escribe la fecha de entrada en vigor del Real Decreto-ley, sino que remite a ella; se toma el 12 de febrero de 2012, que es el que el propio texto consolidado declara como fecha de efectos de la norma que introdujo este apartado, y el día de la publicación del Real Decreto-ley (11 de febrero de 2012) más uno, conforme a su propia disposición final.
 - **Caso:** un despido comunicado el 11 de febrero de 2012 queda fuera del apartado 1 y otro el 12 de febrero de 2012 queda dentro.
 - **Fuente:** BOE-A-2006-20764, DT 22.ª, apartado 1 («desde la entrada en vigor del Real Decreto-ley 3/2012, de 10 de febrero»), y nota de la disposición final 11.2 de la Ley 3/2012, de 6 de julio, que lo añade «con efectos desde el 12 de febrero de 2012» (BOE-A-2012-9110); Real Decreto-ley 3/2012, de 10 de febrero (BOE-A-2012-2466), disposición final quinta.
@@ -2039,7 +2630,7 @@ las definiciones digan lo que dice el texto, que es lo que vigila el nivel c.
 
 #### Interpretación · [LIRPF DT38.2] [LIRPF 23.2] · `def candidatasDel2025`
 
-- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:1000`
+- **Dónde:** `LeyEspanola/IRPF/CapitalInmobiliario.lean:1003`
 - **Decisión:** las letras se encadenan con «cuando no cumpliéndose los requisitos anteriores» y no con la regla de la mayor cuantía, que el texto consolidado añade después; por eso manda el orden de la lista. La letra d) es una cláusula residual —«en cualquier otro caso»—, de modo que el 50 por ciento no alcanza a la parte del rendimiento que no corresponde a los arrendatarios de 18 a 35 años cuando procede el 70 por ciento proporcional de la letra b).1.º: esa parte se queda sin reducción.
 - **Caso:** dos arrendatarios de una vivienda alquilada por primera vez en zona tensionada, uno de 30 años y otro de 45, con 10.000 € de rendimiento neto y una proporción del 50 por ciento para el de 30 años: la reducción es el 70 por ciento de 5.000 € (3.500 €) y no esa cifra más el 50 por ciento de los otros 5.000 € (6.000 €).
 - **Fuente:** BOE-A-2023-12203, disposición final 2.1, art. 23.2, letra b).1.º («esta reducción se aplicará sobre la parte del rendimiento neto que proporcionalmente corresponda a los arrendatarios que cumplan los requisitos previstos en esta letra») y letra d) («En un 50 por ciento, en cualquier otro caso»); y AEAT, Manual práctico de Renta 2025, capítulo 4, «Cuadro-resumen: reducciones por arrendamiento de viviendas del artículo 23.2 de la Ley del IRPF aplicables en 2025», que da el 70 por ciento «cuando no cumpliéndose requisitos anteriores» concurra alguno de sus supuestos y el 60 por ciento «cuando no cumpliéndose requisitos anteriores» haya rehabilitación https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c04-rendimientos-capital-inmobiliario/reducciones-rendimiento-neto/arrendamiento-inmuebles-destinados-vivienda/cuadro-reducciones-arrendamiento.html

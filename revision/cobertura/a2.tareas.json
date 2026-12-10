@@ -1,0 +1,489 @@
+[
+  {
+    "id": "a2-001",
+    "titulo": "Estructura de mínimos autonómicos con ascendientes y discapacidad + arts. 2 quater y 2 quinquies de Asturias",
+    "fichero": "LeyEspanola/Territorial/MinimosIRPFAsturias.lean",
+    "citas": [
+      "Asturias 2 quater.1",
+      "Asturias 2 quater.2",
+      "Asturias 2 quinquies.1",
+      "Asturias 2 quinquies.2",
+      "Asturias 2 quinquies.3",
+      "Asturias 2 quinquies.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a2-4 (y /bloque/a2-5); añadidos por el art. único.2 de la Ley 3/2025, https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25707",
+    "depende_de": [
+      "LeyEspanola.Territorial.IRPFAutonomico",
+      "LeyEspanola.IRPF.Minimos"
+    ],
+    "descripcion": "Definir en el módulo nuevo la estructura `MinimosAutonomicos` que amplía los campos de `ParametrosIRPFAutonomico` con lo que hoy no cabe: mínimo por ascendientes y su incremento por más de 75 años, mínimo por discapacidad del contribuyente (3.300 €), su tramo agravado (9.900 € con grado ≥ 65 %) y el incremento de 3.300 € por gastos de asistencia (ayuda de terceras personas, movilidad reducida o grado ≥ 65 %), más el mínimo por discapacidad de ascendientes y descendientes con esos mismos tres importes. Instanciar Asturias con 1.265 € / 1.540 € por ascendientes y los importes de 2 quinquies. Casos con decide: contribuyente con grado 40 % sin ayuda de terceros → 3.300; con grado 65 % y ayuda → 13.200; ascendiente de 80 años → 1.265 + 1.540; la suma de mínimos del contribuyente, dos ascendientes y un descendiente con discapacidad del 33 % da 6.105 + 2 × 2.805 + 3.300 = 15.015. Comprobar con un teorema que el total es monótono en el número de ascendientes y que ningún importe se cuenta dos veces. Documentar en el docstring por qué la estructura vive aquí y no en `ParametrosIRPFAutonomico` (evitar tocar el módulo que comparten las diez comunidades) y proponer el traslado a `Nucleo/` si otra unidad lo necesita.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-002",
+    "titulo": "Art. 2 ter.2 asturiano: aumento de 3.080 € por menor de tres años en la adopción y el acogimiento",
+    "fichero": "LeyEspanola/Territorial/IRPFAutonomicoNorte.lean",
+    "citas": [
+      "Asturias 2 ter.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a2-3",
+    "depende_de": [
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Añadir a `parametrosAsturias` la regla del segundo párrafo del art. 2 ter.2: en los supuestos de adopción o acogimiento preadoptivo o permanente el aumento de 3.080 € se practica con independencia de la edad del menor en el período en que se inscribe en el Registro Civil y en los dos siguientes; cuando la inscripción no sea necesaria, en el período de la resolución judicial o administrativa y los dos siguientes. Modelarlo como `aumentoMenorDeTres (anioInscripcion anioActual edad : Nat) : Centimos` con `Decidable` y casos: adopción inscrita en 2024 de un menor de 8 años → 3.080 en 2024, 2025 y 2026 y 0 en 2027; inscripción en 2025 de un menor de 2 años → 3.080 por una sola vía, sin duplicar el importe; acogimiento sin inscripción con resolución de 2023 → 3.080 en 2023 a 2025. Teorema: en el tercer ejercicio posterior a la inscripción el aumento es cero.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-003",
+    "titulo": "Marco común de las deducciones asturianas + arts. 3 y 4 (acogimiento de mayores y vivienda de personas con discapacidad)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 3",
+      "Asturias 4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a3 (y /bloque/a4); cuantías contrastadas en https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias.html",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA",
+      "LeyEspanola.Territorial.IRPFAutonomico"
+    ],
+    "descripcion": "Crear el módulo con la clase `DeduccionAsturias` que reúne lo que las 27 deducciones comparten: base máxima del gasto, porcentaje en puntos básicos, cuantía por unidad, tope por declaración o por unidad, límite de base imponible individual y conjunta, prorrateo entre contribuyentes por partes iguales, minoración por ayudas de la Comunidad y régimen de incompatibilidades. Definir `importe`, `Cumple` con instancia `Decidable` y `sumaDeDeducciones`. Formalizar después el art. 3 (500 € por acogido mayor de 65 años con más de 183 días de convivencia y sin contraprestación, base ≤ 26.000 / 37.000 €) y el art. 4 (3 % de las cantidades satisfechas con base máxima de 15.000 €, para contribuyente, cónyuge, ascendientes o descendientes con grado ≥ 65 %, convivencia > 183 días y rentas de estos ≤ 35.000 €). Casos: 20.000 € de gasto en el art. 4 → 450 € y no 600, porque la base se corta en 15.000; dos acogidos → 1.000 €; base de 26.001 € → 0. Teorema: una deducción con tope nunca supera el tope y otra sin tope nunca supera el porcentaje de la base máxima.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-004",
+    "titulo": "Arts. 6 y 7.5 a 7.7 de Asturias: vivienda protegida con remanente de tres ejercicios y prorrateo del alquiler",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 6",
+      "Asturias 7.5",
+      "Asturias 7.6",
+      "Asturias 7.7"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a6 (y /bloque/a7); redacción del art. 39.uno y 39.dos de la Ley 5/2025, https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2888",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias"
+    ],
+    "descripcion": "Formalizar el art. 6: 100 % del gasto efectivo en adquisición o rehabilitación de vivienda habitual protegida, con tope de 5.000 € el ejercicio de la adquisición y de 1.000 € en los sucesivos, más la regla de arrastre —lo no deducido por insuficiencia de cuota se aplica en los tres períodos siguientes con el tope de 1.000 €—. Modelar el estado de la deducción como una estructura con el importe pendiente y los ejercicios restantes, y los casos: 6.000 € de gasto en 2025 con cuota íntegra autonómica de 3.000 € → 3.000 € aplicados y 2.000 € pendientes para 2026-2028; el mismo gasto en 2026 → 1.000 € y nada pendiente. Añadir el prorrateo del art. 7.7 (dos o más contribuyentes con derecho sobre los mismos bienes: tope dividido por partes iguales, y solo entre los que cumplen los requisitos) y las remisiones de 7.5 y 7.6 a la Ley 40/2003 y al art. 12. Casos: 30.000 € de alquiler con dos titulares → 750 € cada uno y no 1.500; si uno no cumple los requisitos, el otro no hereda su mitad.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-005",
+    "titulo": "Arts. 9 a 13 de Asturias: adopción internacional, partos múltiples, familia numerosa completa, monoparental y acogimiento de menores",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 9",
+      "Asturias 10",
+      "Asturias 11.1",
+      "Asturias 11.2",
+      "Asturias 11.3",
+      "Asturias 12",
+      "Asturias 13"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a9 a /bloque/a13",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias"
+    ],
+    "descripcion": "Formalizar el bloque familiar. Art. 9: 1.500 € por hijo adoptado internacionalmente que conviva con el declarante. Art. 10: 1.000 € por cada hijo nacido o adoptado en parto múltiple o en dos o más adopciones de la misma fecha, con sus dos condiciones acumulativas. Art. 11 completo: 1.000 € general y 2.000 € especial y, sobre todo, la equiparación del párrafo 2.º —las familias de uno o dos ascendientes con dos hijos se equiparan a la categoría general y solo con base ≤ 35.000 / 45.000 €—, que hoy falta. Art. 12: 500 € para la familia monoparental, con su elenco de descendientes de las letras a) a c), la asimilación de tutela y acogimiento y el límite de 45.000 € calculado con las anualidades por alimentos exentas. Art. 13: 500 € por menor acogido con más de 183 días de convivencia y 250 € entre 90 y 183. Casos con decide: familia de dos hijos sin título y base de 40.000 € → 0, y con 30.000 € → 1.000; parto de gemelos → 2.000; acogimiento de 120 días → 250; monoparental con base de 45.001 € contando anualidades → 0. Teorema: la deducción por familia numerosa no depende del número de hijos cuando hay título, y sí cuando se aplica la equiparación.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-006",
+    "titulo": "Arts. 14 y 14 ter de Asturias: certificación forestal sostenible y libros de texto con tramos por base",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 14",
+      "Asturias 14 ter.1",
+      "Asturias 14 ter.2",
+      "Asturias 14 ter.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a14 (y /bloque/a14ter); cuantias en https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-principado-asturias/adquisicion-libros-texto-material-escolar.html",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias"
+    ],
+    "descripcion": "Formalizar el art. 14 (30 % de lo invertido en la certificación de gestión forestal, tope de 1.000 €, imputado al ejercicio en que se obtiene) y el art. 14 ter, que es la deducción más ramificada de la comunidad: 100 % del gasto con tres topes por descendiente según la base —100/75/50 € en declaración conjunta y 50/37,50/25 € en individual—, un tramo propio de 150 € conjunta / 75 € individual para familias numerosas, el límite global de base de 26.000 € individual y 37.000 € conjunta, la atribución al ascendiente que pagó, el prorrateo entre progenitores y la minoración por becas y ayudas de cualquier Administración. Casos con decide: base individual de 6.000 € y 80 € de gasto → 50 €; base de 9.000 € → 37,50 €; base de 26.500 € → 0; familia numerosa con base de 30.000 € en conjunta → 150 €; 200 € de gasto y 80 € de beca → la deducción baja a 100 €. Teorema: el tope por descendiente es no creciente con la base imponible.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-007",
+    "titulo": "Arts. 14 bis y 14 quáter de Asturias: centros de 0 a 3 años y segundo hijo en concejos en riesgo de despoblamiento",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 14 bis.1",
+      "Asturias 14 bis.2",
+      "Asturias 14 quáter.1"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a14bis (y /bloque/a1-8); redacción del art. 39.cuatro a 39.siete de la Ley 5/2025",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias"
+    ],
+    "descripcion": "Formalizar el art. 14 bis en sus dos tramos: 15 % con tope de 500 € por descendiente y base ≤ 26.000 / 37.000 € en el general, y 30 % con tope de 1.000 € y base ≤ 35.000 / 45.000 € para residentes en concejos en riesgo de despoblamiento o crisis demográfica, ambos minorados por las ayudas autonómicas de conciliación, prorrateados entre progenitores y prorrateados por meses el año en que el menor cumple tres años. Añadir el art. 14 quáter: 300 € por el segundo hijo y sucesivos nacido o adoptado en el período, con residencia en concejo en riesgo de despoblamiento y base ≤ 35.000 / 45.000 €. Casos con decide: 4.000 € de gasto y base de 20.000 € → 500 €; el mismo gasto en concejo en riesgo de despoblamiento → 1.000; 1.000 € de gasto y 250 € de ayuda autonómica → 0; menor que cumple tres años en abril → tope proporcional a 4/12; tercer hijo → 300 € y el 14 bis del mismo hijo compatible (la incompatibilidad es con el 14 duodecies, no con el 14 quáter).",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-008",
+    "titulo": "Arts. 14 quinquies y 14 sexies de Asturias: autónomos y transporte público en concejos en riesgo de despoblamiento",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 14 quinquies.1",
+      "Asturias 14 sexies.1",
+      "Asturias 14 sexies.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a1-9 (y /bloque/a1-10); redacción del art. 39.ocho a 39.trece de la Ley 5/2025",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias"
+    ],
+    "descripcion": "Formalizar el art. 14 quinquies (1.000 € por contribuyente que se establezca como autónomo con residencia habitual en concejo en riesgo de despoblamiento, base ≤ 35.000 / 45.000 €, multiplicado por el número de contribuyentes con derecho en tributación conjunta) y el art. 14 sexies en sus dos apartados: 100 % de los abonos de transporte público unipersonal y nominal con tope de 100 € por contribuyente —multiplicado por los miembros con derecho en conjunta y limitado siempre al gasto efectivo— y 10 % de los gastos de transporte de cada descendiente que curse bachillerato, formación profesional o universidad fuera del concejo, con 300 € por descendiente, prefiriendo el grado de parentesco más cercano. Casos: pareja en conjunta con 150 € de abonos → 200 €; con 150 € de gasto y dos miembros → 150 €, no 200; un descendiente con 4.000 € de gastos → 300 €; dos ascendientes de grados distintos → solo deduce el de grado más cercano. Teorema: la deducción del apartado 1 nunca supera el gasto efectivo ni el número de contribuyentes con derecho por 100 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-009",
+    "titulo": "Arts. 14 septies y 14 octies de Asturias: formación de trabajos cualificados y traslado del domicilio fiscal",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 14 septies",
+      "Asturias 14 octies"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a1-11 (y /bloque/a1-12)",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias"
+    ],
+    "descripcion": "Formalizar el art. 14 septies (100 % de los gastos de formación del contribuyente que desarrolle trabajos especialmente cualificados de investigación, desarrollo, científicos o técnicos, tope de 2.000 €) y el art. 14 octies (15 % de los gastos del traslado del domicilio fiscal a Asturias por motivos laborales, con tope de 1.000 € y de 2.000 € si el trabajo es de los cualificados, por contribuyente en conjunta). Modelar la condición de trabajo cualificado como campo booleano del sujeto, no como juicio de valor, y documentarlo con Caso y Fuente. Casos con decide: 1.500 € de formación → 1.500; 2.500 € → 2.000; traslado con 9.000 € de gastos y trabajo no cualificado → 1.000; cualificado → 2.000; matrimonio en conjunta con dos traslados cualificados → 4.000. Teorema: el tope del art. 14 octies duplica exactamente el del supuesto general.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-010",
+    "titulo": "Arts. 14 decies y 14 undecies de Asturias: vivienda en concejos en riesgo de despoblamiento y vehículos eléctricos",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 14 decies.1",
+      "Asturias 14 decies.2",
+      "Asturias 14 decies.3",
+      "Asturias 14 undecies.1"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a1-14 (y /bloque/a1-15); redacción del art. 39.catorce y 39.quince de la Ley 5/2025",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias"
+    ],
+    "descripcion": "Formalizar el art. 14 decies con sus tres supuestos: 5 % de las cantidades satisfechas en adquisición o rehabilitación de vivienda en concejo en riesgo de despoblamiento, elevado al 10 % para menores de 36 años, familias numerosas y monoparentales (apartado 1, con la obligación de mantener el domicilio fiscal tres años); 5 % para menores de 36 años en vivienda fuera de esos concejos cuyo valor no exceda de 250.000 € (apartado 2); base máxima de 10.000 € en todos los casos y base imponible ≤ 35.000 / 45.000 €. Añadir el art. 14 undecies: 15 % de la adquisición de vehículo eléctrico nuevo o kilómetro cero, base máxima de 50.000 € por vehículo y para el conjunto de adquirentes, con la clasificación por categorías del vehículo (M1, L, N1 y demás) como tipo inductivo. Casos: 200.000 € de vivienda en concejo en riesgo con contribuyente de 40 años → 5 % de 10.000 = 500 €; el mismo con 30 años → 1.000 €; vivienda de 260.000 € fuera de concejo → 0; vehículo de 60.000 € adquirido por dos contribuyentes → 15 % de 50.000 = 7.500 € en total y 3.750 € cada uno. Teorema: el 10 % nunca supera el doble del 5 % con la misma base.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-011",
+    "titulo": "Arts. 14 duodecies, 14 terdecies y 14 septendecies de Asturias: cuidado de descendientes, emancipación y orfandad por accidente laboral",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 14 duodecies.1",
+      "Asturias 14 duodecies.2",
+      "Asturias 14 duodecies.3",
+      "Asturias 14 duodecies.5",
+      "Asturias 14 terdecies",
+      "Asturias 14 septendecies"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a1-16 a /bloque/a1-21; redacción del art. 39.dieciséis de la Ley 5/2025",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias"
+    ],
+    "descripcion": "Formalizar el art. 14 duodecies: 600 € por descendiente que genere derecho al mínimo del art. 58 LIRPF, extensible hasta que cumpla 26 años aunque no lo genere, base ≤ 35.000 / 45.000 €, prorrateo por meses el año en que cumple 26 y prorrateo entre progenitores, con la incompatibilidad del apartado 5 frente al art. 14 bis. Añadir el art. 14 terdecies (100 % de los gastos de emancipación de jóvenes de hasta 35 años, tope 1.000 €, base ≤ 35.000 / 45.000 €) y el art. 14 septendecies (1.000 € por descendiente que genere el mínimo del art. 58 cuando el progenitor falleció por accidente laboral). Casos con decide: un descendiente de 24 años y base de 30.000 € → 600 €; descendiente de 25 años que cumple 26 en septiembre → 600 × 9/12 = 450 €; con deducción del 14 bis por el mismo hijo → 0; emancipación con 1.400 € de gastos → 1.000 €; dos descendientes en orfandad → 2.000 €. Teorema: la incompatibilidad del 14 duodecies con el 14 bis es simétrica y se decide por descendiente.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-012",
+    "titulo": "Arts. 14 quaterdecies, 14 quindecies y 14 novodecies de Asturias: ELA, gastos de arrendamiento y celiaquía",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 14 quaterdecies",
+      "Asturias 14 quindecies",
+      "Asturias 14 novodecies"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a1-18 (y /bloque/a1-19, /bloque/a1-23)",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias",
+      "LeyEspanola.IRPF.CuotaYEscalas"
+    ],
+    "descripcion": "Formalizar las dos deducciones de tipo medio y la de gastos deducibles del arrendador. Art. 14 quaterdecies: cuando el contribuyente integra en la base imponible general una subvención autonómica a enfermos de ELA, deduce el resultado de aplicar el tipo medio de gravamen autonómico a la cuantía integrada en la base liquidable; reutilizar `tipoMedio` de `IRPF/CuotaYEscalas.lean` y pasar la escala autonómica asturiana, con casos: base liquidable general de 40.000 € y subvención de 6.000 € → tipo medio 1.500 puntos básicos y deducción de 900 €. Art. 14 quindecies: tope global de 500 € anuales por los gastos del arrendamiento de viviendas, por cada miembro de la unidad familiar que invierta con ingresos propios. Art. 14 novodecies: 100 € por persona del núcleo familiar diagnosticada de celiaquía, con base ≤ 35.000 / 45.000 € y prorrateo entre contribuyentes. Teorema: la deducción de tipo medio nunca supera la subvención integrada, porque el tipo medio es menor o igual que el marginal.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-013",
+    "titulo": "Arts. 14 sexdecies y 14 octodecies de Asturias: gastos vitales de los jóvenes e inversión en acciones de nuevas entidades",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFPrincipadoAsturias.lean",
+    "citas": [
+      "Asturias 14 sexdecies",
+      "Asturias 14 octodecies"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a1-20 (y /bloque/a1-22)",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias"
+    ],
+    "descripcion": "Formalizar el art. 14 sexdecies: tope de 2.000 € hasta 25 años, 1.500 € de 26 a 30 y 1.000 € de 31 a 35, aplicado por contribuyente también en conjunta, con base general más del ahorro ≤ 28.000 € y la regla de que quien cruza dos tramos de edad en el año toma el tope mayor. Añadir el art. 14 octodecies: 30 % de la inversión en acciones o participaciones de sociedades anónimas, limitadas y cooperativas —incluidas las laborales— constituidas o ampliadas, con tope de 6.000 € anuales por contribuyente y el requisito de no alcanzar el 40 % del capital con el grupo familiar hasta el tercer grado. Casos con decide: contribuyente de 24 años con base de 27.000 € → 2.000 €; de 30 años → 1.500 €; de 31 → 1.000 €; base de 28.001 € → 0; quien cumple 26 en marzo → 2.000 €, el tramo mayor; inversión de 30.000 € → 6.000 €; inversión que lleva al 40,5 % del capital → 0. Teorema: el tope de la deducción por gastos vitales es no creciente con la edad.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-014",
+    "titulo": "Completar el art. 7.3 asturiano: familias numerosas, monoparentales y víctimas de violencia de género",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean",
+    "citas": [
+      "Asturias 7.3",
+      "Asturias 7.5",
+      "Asturias 7.6"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a7",
+    "depende_de": [],
+    "descripcion": "Ampliar la instancia `asturias` para que el tramo del 30 % con tope de 1.500 € del art. 7.3 se aplique también a familias numerosas, familias monoparentales —con la remisión del art. 7.6 al art. 12— y mujeres víctimas de violencia de género, no solo a los menores de 36 años. Añadir a `Sujeto` los campos decidibles que faltan (título de familia numerosa con su categoría, condición de familia monoparental y condición de víctima de violencia de género acreditada) o, si se prefiere, un campo `colectivoDelArt73 : Bool` con el docstring explicando que la calificación llega ya hecha, como se hace con `categoriaFamiliaNumerosa`. Incluir además el criterio del manual de la AEAT de 2025, que extiende el tramo al año en que el contribuyente cumple 36 años, como `Criterios` con su Caso y su Fuente. Casos con decide: familia numerosa de 45 años con 6.000 € de alquiler y base de 30.000 € → 1.500 € (hoy da 500); víctima de violencia de género de 50 años → 1.500 €; contribuyente de 36 años que los cumple en el año → 1.500 € con el criterio activado y 500 € con el criterio desactivado. Teorema: el tramo del 7.3 nunca es inferior al del 7.1 para el mismo gasto.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-015",
+    "titulo": "Integración de Asturias: cuota líquida autonómica con las 27 deducciones y su orden de aplicación",
+    "fichero": "LeyEspanola/Territorial/LiquidacionIRPFAsturias.lean",
+    "citas": [
+      "Asturias 2",
+      "Asturias 2 bis",
+      "Asturias 2 ter",
+      "Asturias 2 quater",
+      "Asturias 2 quinquies",
+      "Asturias 3",
+      "Asturias 14 novodecies",
+      "Ley22/2009 46.1.c)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2015-945/texto/bloque/a1-23; art. 46.1 de la Ley 22/2009, https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2009-20375/texto/bloque/a46",
+    "depende_de": [
+      "LeyEspanola.Territorial.MinimosIRPFAsturias",
+      "LeyEspanola.Territorial.DeduccionesIRPFPrincipadoAsturias",
+      "LeyEspanola.Territorial.IRPFAutonomicoNorte",
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA"
+    ],
+    "descripcion": "Cerrar la unidad con una función `cuotaLiquidaAutonomaAsturias` que encadene lo ya formalizado: base liquidable general y del ahorro, mínimo personal y familiar completo (contribuyente, edad, descendientes con el aumento por menor de tres y por adopción, ascendientes y discapacidad), escala del art. 2, cuota íntegra autonómica, suma de las 27 deducciones vigentes y resta sin negativo. Debe devolver también el desglose por deducción y el importe no aplicado por insuficiencia de cuota, que el art. 6 arrastra tres ejercicios. Casos con decide: contribuyente con 30.000 € de base, un descendiente y 6.000 € de alquiler → cuota íntegra menos 1.500 € del art. 7.3 más el resto de deducciones que procedan; contribuyente con 90.000 € de base y todas las deducciones posibles → la cuota líquida nunca es negativa; contribuyente con ascendiente de 80 años y discapacidad del 65 % → el mínimo incluye 2.805 € y 13.200 € y la cuota baja frente a la versión sin ellos. Teorema de integración: la cuota líquida es no creciente al añadir cualquier deducción y no supera nunca la cuota íntegra autonómica.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-016",
+    "titulo": "Art. 2.c y 2.d de Illes Balears: incremento del 10 % de los mínimos por ascendientes y por discapacidad",
+    "fichero": "LeyEspanola/Territorial/MinimosIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 2",
+      "Illes Balears 2.c)",
+      "Illes Balears 2.d)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a2",
+    "depende_de": [
+      "LeyEspanola.Territorial.MinimosIRPFAsturias",
+      "LeyEspanola.Territorial.IRPFAutonomicoSurEspanaInsular"
+    ],
+    "descripcion": "Completar la regla del 10 % del art. 2 balear con las letras que hoy no tienen modelo: c) el mínimo por ascendientes (1.900 € estatales que pasan a 2.090 €) y d) el mínimo por discapacidad y sus incrementos (3.300 → 3.630, 9.900 → 10.890 y 3.300 → 3.630 por gastos de asistencia), tanto del contribuyente como de ascendientes y descendientes. Reutilizar `diezPorCientoMas` de `IRPFAutonomicoSurEspanaInsular.lean` y la estructura de mínimos creada en a2-001, sin duplicarla. Casos con decide: ascendiente a cargo → 2.090 €; contribuyente con grado 40 % sin ayuda → 3.630 €; con grado 65 % y ayuda de terceros → 10.890 + 3.630 = 14.520 €; un descendiente con discapacidad del 33 % → 3.630 €. Teorema: el incremento balear es exactamente el 10 % de cada importe estatal y la regla se aplica por separado a cada uno, de modo que 3.300 + 100 % no es lo mismo que aplicar el 10 % al total.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-017",
+    "titulo": "Marco de las deducciones baleares + arts. 3 y 3 ter: sostenibilidad de la vivienda y subvenciones por emergencia",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 3",
+      "Illes Balears 3 ter"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a3 (y /bloque/a3-12); cuantías en https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears.html",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA",
+      "LeyEspanola.IRPF.CuotaYEscalas"
+    ],
+    "descripcion": "Crear el módulo con la clase `DeduccionBalears`: base de la deducción, porcentaje, tope por declaración o por persona, límite de base imponible individual (33.000 / 52.800 / 84.480 € según la deducción), topes expresados en porcentaje de la cuota íntegra autonómica, prorrateo entre contribuyentes y reglas de incompatibilidad. Formalizar el art. 3 (50 % de las inversiones de mejora de la sostenibilidad de la vivienda habitual, base máxima de 10.000 €, con los requisitos de calificación energética y la distinción propietario/arrendador) y el art. 3 ter (deducción del tipo medio de gravamen sobre la subvención integrada por zona afectada gravemente por emergencia, sin límite temporal), reutilizando `tipoMedio`. Casos con decide: 12.000 € de inversión → base 10.000 € y deducción 5.000 €; 4.000 € → 2.000 €; base imponible de 33.001 € → 0; subvención de 10.000 € con base liquidable de 40.000 € y tipo medio de 1.500 puntos → 1.500 €. Teorema: el tope porcentual sobre la cuota se aplica después del porcentaje sobre la base, y ninguno de los dos puede dar una deducción mayor que la cuota íntegra.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-018",
+    "titulo": "Art. 3 bis balear completo: colectivos del tramo del 20 % y incremento del 20 % y 30 % de los límites de renta",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 3 bis.1",
+      "Illes Balears 3 bis.2",
+      "Illes Balears 3 bis.3",
+      "Illes Balears 3 bis.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a3bis; redacción de la df 67.1 de la Ley 4/2026 y, para 2025, de la df 2.1 de la Ley 6/2025, https://www.boe.es/buscar/doc.php?id=BOE-A-2025-22028",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears"
+    ],
+    "descripcion": "Completar el art. 3 bis: los requisitos del apartado 1 —contrato de duración igual o superior a un año, ausencia de otra vivienda en propiedad o uso a menos de 70 km durante al menos medio período, y no tener derecho a la deducción por inversión en vivienda habitual—, los cinco colectivos del tramo del 20 % con tope de 650 € del apartado 3 —menores de 30 años, grado de discapacidad ≥ 33 %, derecho al mínimo por discapacidad de ascendientes o descendientes, familia numerosa o monoparental del art. 7.7 de la Ley 8/2018 y autónomo con 183 días de alta— y el incremento del 20 % de los límites de renta para numerosas y monoparentales, del 30 % para numerosas de categoría especial (39.600 / 63.360 y 42.900 / 68.640 €). Casos con decide: 4.000 € de alquiler y 28 años → 650 €; 40 años con discapacidad del 40 % → 650 €; autónomo de 200 días → 650 €; familia numerosa general con base de 60.000 € en individual → 0 por base, y con 39.000 € → 530 € con el límite incrementado; familia numerosa especial con 42.000 € → 530 €. Teorema: el tramo del 20 % nunca es inferior al del 15 % para el mismo gasto y los límites incrementados son exactamente el 120 % y el 130 % de los generales.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-019",
+    "titulo": "Arts. 4, 4 bis y 4 ter baleares: libros de texto, idiomas extranjeros y estudios superiores fuera de la isla",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 4.1",
+      "Illes Balears 4.2",
+      "Illes Balears 4 bis",
+      "Illes Balears 4 ter"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a4 a /bloque/a4-12",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears"
+    ],
+    "descripcion": "Formalizar el art. 4 (100 % de los libros de texto, tope de 220 € por hijo y de 350 € para discapacidad, familia numerosa o monoparental, con los límites de renta de 33.000 / 52.800 y sus incrementos de 39.600 / 63.360 y 42.900 / 68.640 €, prorrateo entre progenitores y exigencia del mínimo por descendientes), el art. 4 bis (15 % del aprendizaje extraescolar de idiomas con tope de 110 € por hijo, acumulable como límite global) y el art. 4 ter (1.800 € por descendiente que curse estudios superiores fuera de su isla, sin superar el 50 % de la cuota íntegra autonómica y con descendientes cuyas rentas no pasen de 8.000 €). Casos con decide: dos hijos y 500 € de libros → 440 €; familia numerosa con 500 € → 700 €; tres hijos con 1.000 € de idiomas → 330 €; un descendiente fuera de la isla con cuota íntegra autonómica de 2.000 € → 1.000 € y no 1.800, por el tope del 50 %. Teorema: la deducción del art. 4 ter respeta simultáneamente el tope por descendiente y el porcentaje sobre la cuota.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-020",
+    "titulo": "Arts. 4 quater, 4 quinquies y 4 sexties baleares: deducciones del arrendador y de la vivienda",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 4 quater.1",
+      "Illes Balears 4 quater.2",
+      "Illes Balears 4 quinquies",
+      "Illes Balears 4 sexties"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a4-13 a /bloque/a4-16",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears"
+    ],
+    "descripcion": "Formalizar el art. 4 quater en sus dos apartados: 75 % de las primas de seguros de impago con tope de 440 € y 50 % de los demás gastos del arrendador con tope de 1.500 €, o de 1.800 € si arrienda a la Administración balear o a su sector público instrumental para subarrendamiento en los programas de alquiler seguro, con la exigencia de renta no superior a 15 €/m² y de base imponible ≤ 52.800 individual y 84.480 conjunta. Añadir el art. 4 quinquies (15 % del alquiler por traslado temporal de isla por motivos laborales, tope 440 €) y el art. 4 sexties (40 % de los gastos de vivienda ocupada ilegalmente o con lanzamiento suspendido, tope 500 € por declaración). Casos con decide: 600 € de prima → 440 €; 4.000 € de gastos con arriendo a la Administración → 1.800 € y no 1.500; renta de 16 €/m² → 0; traslado con 3.000 € de alquiler → 440 €; vivienda ocupada con 1.400 € de gastos → 500 €. Teorema: el tope incrementado del 4 quater.2 exige el arriendo a la Administración y no se alcanza por acumulación de gastos.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-021",
+    "titulo": "Arts. 5, 5 bis, 5 ter, 5 quater y 5 quinquies baleares: donaciones y mecenazgo con topes sobre la cuota",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 5",
+      "Illes Balears 5 bis",
+      "Illes Balears 5 ter",
+      "Illes Balears 5 quater",
+      "Illes Balears 5 quinquies"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a5 a /bloque/a5-12",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears"
+    ],
+    "descripcion": "Formalizar las cinco deducciones por donativos y mecenazgo: art. 5, 25 % de las donaciones a entidades de investigación con tope del 15 % de la cuota íntegra autonómica; art. 5 bis, 15 % del mecenazgo cultural con tope de 660 € y 25 % del supuesto reforzado con tope de 1.200 €, con el doble prorrateo de base y límite en las cesiones de uso inferiores al año; art. 5 ter, 15 % del mecenazgo deportivo con tope de 660 €; art. 5 quater, 15 % para el fomento del catalán con tope del 10 % de la cuota; y art. 5 quinquies, 25 % de las donaciones al tercer sector con base máxima de 165 €. Modelar los topes porcentuales sobre la cuota como campos distintos del tope en euros y comprobar que se aplican sobre la cuota íntegra autonómica. Casos con decide: donación de 3.000 € al art. 5 con cuota de 10.000 € → 750 € (tope del 15 % = 1.500, no se alcanza); con cuota de 4.000 € → 600 €; mecenazgo cultural de 5.000 € → 750 € pero limitado a 1.200 €; tercer sector de 1.000 € → base 165 € y deducción 41,25 €. Teorema: ninguna de las cinco deducciones supera su tope en euros ni su porcentaje de la cuota.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-022",
+    "titulo": "Arts. 6 y 6 quinquies baleares: declarantes con discapacidad y gastos de mayores o personas con discapacidad",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 6",
+      "Illes Balears 6 quinquies"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a6 (y /bloque/a6-15)",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears"
+    ],
+    "descripcion": "Formalizar el art. 6: 88 € por discapacidad física o sensorial del 33 al 65 %, 165 € por la del 65 % o más y 165 € por discapacidad psíquica del 33 % o más, del contribuyente o de sus descendientes, con base ≤ 33.000 / 52.800 € y prorrateo entre progenitores. Añadir el art. 6 quinquies: 40 % de los gastos de los servicios prestados a personas mayores de 65 años o con discapacidad ≥ 33 % que generen derecho al mínimo del art. 60 LIRPF, con tope de 660 € por persona y base ≤ 33.000 / 52.800 €. Modelar los tramos de grado como tipo inductivo para que la decisión sea exhaustiva. Casos con decide: contribuyente con grado 40 % → 88 €; grado 70 % → 165 €; discapacidad psíquica del 35 % → 165 €; dos descendientes con discapacidad del 33 % declarando individualmente con el otro progenitor → 165 € en total y 82,50 € cada uno; 2.000 € de gastos del art. 6 quinquies por una persona → 660 €. Teorema: el importe del art. 6 depende solo de la franja de grado y es no decreciente con ella.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-023",
+    "titulo": "Art. 6 bis balear: tramo del 50 % con tope de 900 € y requisitos de actividad de los progenitores",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 6 bis.1",
+      "Illes Balears 6 bis.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a6-12",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears",
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA"
+    ],
+    "descripcion": "Añadir a la deducción por gastos de descendientes o acogidos menores de seis años el tramo del 50 % con tope de 900 € para discapacidad del 33 %, familia numerosa o monoparental, sus límites de renta incrementados (39.600 / 63.360 y 42.900 / 68.640 €) y la exigencia del art. 6 bis.2 de que los progenitores desarrollen actividades por cuenta ajena o propia. Dejar la instancia antigua (`illesBalears.guarderia` en `DeduccionesIRPFRestoCCAA.lean:1058`) apuntando a la nueva o sustituida, para no duplicar el cálculo. Casos con decide: 1.500 € de guardería y base de 30.000 € → 40 % = 600 €; con familia numerosa → 50 % = 750 €; con 2.000 € y familia numerosa → 900 € y no 1.000; base de 33.001 € → 0; un progenitor sin actividad → 0 en el supuesto del apartado 2. Teorema: el tramo del 50 % nunca deja menos deducción que el del 40 %.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-024",
+    "titulo": "Art. 6 ter balear: corregir las cuantías de 2025 y añadir los incrementos y el prorrateo entre progenitores",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean",
+    "citas": [
+      "Illes Balears 6 ter.1",
+      "Illes Balears 6 ter.2",
+      "Illes Balears 6 ter.3",
+      "Illes Balears 6 ter.4",
+      "Illes Balears 6 ter.5"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a6-13 (versión vigente en 2025, anterior a la df 67.11 de la Ley 4/2026); cuantías de 2025 en https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/nacimiento.html",
+    "depende_de": [],
+    "descripcion": "Corregir la instancia `illesBalears.nacimiento` (DeduccionesIRPFRestoCCAA.lean:1053), que hoy usa 900/1.200/1.500/1.800 € —redacción que introdujo la df 67.11 de la Ley 4/2026—, por las cuantías de 2025: 800/1.000/1.200/1.400 €. Añadir además el resto del art. 6 ter: el incremento del 20 % de los límites de renta para familias numerosas y monoparentales (63.360 individual y 101.376 conjunta), el 30 % para numerosas especiales, la reducción al 50 % de la deducción para quien supera los límites, el prorrateo del 50 % entre progenitores cuando no tributan conjuntamente y la regla del apartado 5 para hijos preexistentes de distinto número. Casos con decide: un hijo nacido en 2025 con base de 40.000 € → 800 €; base de 60.000 € → 400 €; familia numerosa general con base de 70.000 € → 800 € con el límite incrementado, y con 110.000 € → 400 €; dos progenitores que declaran individualmente con un hijo → 400 € cada uno. Teorema: con las cuantías de 2025 la deducción por el primer hijo es 800 €, y nunca 900 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-025",
+    "titulo": "Art. 6 quater balear: deducción por adopción",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 6 quater"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a6-14; cuantías en https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-illes-balears/adopcion.html",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears"
+    ],
+    "descripcion": "Formalizar el art. 6 quater: 800, 1.000, 1.200 y 1.400 € por el primer, segundo, tercer y cuarto hijo adoptado y siguientes, con base imponible total ≤ 33.000 individual y 52.800 conjunta, incrementos del 20 % para familias numerosas y monoparentales y del 30 % para numerosas especiales, prorrateo entre progenitores y la misma estructura de apartados que el art. 6 ter en cuanto al orden de los hijos y a la incompatibilidad con ayudas públicas por adopción. Casos con decide: primera adopción con base de 30.000 € → 800 €; segunda adopción → 1.000 €; cuarta → 1.400 €; familia numerosa con base de 60.000 € → 800 € por el límite incrementado; base de 33.001 € sin colectivo → 0. Teorema: la tabla del art. 6 quater coincide con la del art. 6 ter en la redacción de 2025.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-026",
+    "titulo": "Art. 6 sexties balear: deducción por gastos derivados de la ELA",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 6 sexties"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a6-16",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears"
+    ],
+    "descripcion": "Formalizar el art. 6 sexties: 100 % de los gastos derivados de la esclerosis lateral amiotrófica del contribuyente, de sus descendientes o de sus ascendientes a cargo, con tope de 3.500 € que es conjunto para todos los contribuyentes que puedan aplicar el mínimo por ese mismo sujeto, y base imponible ≤ 52.800 individual y 84.480 conjunta. Casos con decide: 2.000 € de gastos → 2.000 €; 4.500 € → 3.500 €; dos contribuyentes con derecho sobre el mismo sujeto y 5.000 € de gastos → 3.500 € repartidos y no 7.000 €; base de 52.801 € → 0. Teorema: la suma de lo que deducen todos los contribuyentes por un mismo sujeto nunca supera 3.500 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-027",
+    "titulo": "Arts. 7, 7 bis y 7 ter baleares: acciones de nuevas entidades, autoocupación y plazas de difícil cobertura",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 7",
+      "Illes Balears 7 bis",
+      "Illes Balears 7 ter"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a7 a /bloque/a7-14",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears"
+    ],
+    "descripcion": "Formalizar el art. 7 (30 % de la inversión en acciones o participaciones de nuevas entidades, tope de 6.000 € anuales, aplicable el ejercicio de la inversión y los dos siguientes por orden de antigüedad, más el 50 % con tope de 12.000 € en sociedades participadas por universidades o centros de investigación, con el límite del 40 % del capital y sus requisitos), el art. 7 bis (1.000 € por el alta por primera vez en el censo de empresarios, con base ≤ 33.000 / 52.800 €) y el art. 7 ter (40 % de los gastos de vivienda y transporte interinsular por ocupar plazas de difícil o muy difícil cobertura, con los cuatro pares de topes —2.000/1.000 y 2.600/1.400 €— y el prorrateo por días de destino en cada isla). Casos con decide: inversión de 10.000 € → 3.000 €; de 30.000 € → 6.000 €; inversión en sociedad universitaria de 30.000 € → 12.000 €; autoocupación con base de 33.001 € → 0; plaza de difícil cobertura con base de 30.000 € y 8.000 € de gastos → 2.000 €; destino en dos islas 200 y 165 días → topes prorrateados. Teorema: el tope de 12.000 € del art. 7 no es adicional al de 6.000 €, sino su límite conjunto.",
+    "tamano": "M"
+  },
+  {
+    "id": "a2-028",
+    "titulo": "Art. 3 sexties balear: ayudas a las personas afectadas por la talidomida, con efectos desde 2023",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 3 sexties"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a3-17, añadido por la df 67.2 de la Ley 4/2026, https://www.boe.es/buscar/doc.php?id=BOE-A-2026-15579",
+    "depende_de": [
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears",
+      "LeyEspanola.IRPF.CuotaYEscalas"
+    ],
+    "descripcion": "Formalizar el art. 3 sexties: cuando el contribuyente integre en la base imponible general la ayuda pública a las personas afectadas por la talidomida en España entre 1950 y 1985, deduce el resultado de aplicar el tipo medio de gravamen al importe de la ayuda integrado en la base liquidable, «a partir del ejercicio fiscal de 2023». Modelar la regla con un parámetro de ejercicio y dejar constancia en el docstring de que la norma se añadió en junio de 2026 con efectos retroactivos desde 2023, por lo que alcanza al ejercicio 2025 aunque el manual de la AEAT de 2025 no la recoja: es un caso de aplicación retroactiva que debe probarse con el ejercicio como dato. Casos con decide: ayuda de 12.000 € con base liquidable de 50.000 € y tipo medio de 1.600 puntos → 1.920 €; el mismo supuesto con ejercicio 2022 → 0; ayuda de 0 € → 0. Teorema: la deducción nunca supera el importe de la ayuda.",
+    "tamano": "S"
+  },
+  {
+    "id": "a2-029",
+    "titulo": "Integración de Illes Balears: cuota líquida autonómica, orden del art. 6 ter.7 e incompatibilidades",
+    "fichero": "LeyEspanola/Territorial/LiquidacionIRPFIllesBalears.lean",
+    "citas": [
+      "Illes Balears 1",
+      "Illes Balears 2",
+      "Illes Balears 3",
+      "Illes Balears 6 ter.7",
+      "Illes Balears 6 ter.8",
+      "Ley22/2009 46.1.c)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-6925/texto/bloque/a6-13; art. 46.1 de la Ley 22/2009, https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2009-20375/texto/bloque/a46",
+    "depende_de": [
+      "LeyEspanola.Territorial.MinimosIRPFIllesBalears",
+      "LeyEspanola.Territorial.DeduccionesIRPFIllesBalears",
+      "LeyEspanola.Territorial.IRPFAutonomicoSurEspanaInsular",
+      "LeyEspanola.Territorial.DeduccionesIRPFRestoCCAA"
+    ],
+    "descripcion": "Cerrar la unidad con `cuotaLiquidaAutonomaBalears`: bases liquidables, mínimo personal y familiar completo —contribuyente, edad, descendientes con el 10 %, ascendientes y discapacidad del art. 2—, escala del art. 1, cuota íntegra autonómica, deducciones y resta sin negativo. Debe implementar el orden del art. 6 ter.7 —la deducción por nacimiento se aplica en primer lugar—, el límite de cuota líquida no negativa del art. 6 ter.1 y la incompatibilidad del art. 6 ter.8 con las ayudas públicas por nacimiento, devolviendo el desglose y el importe no aplicado. Casos con decide: contribuyente con 30.000 € de base, un hijo nacido y 5.000 € de alquiler → cuota íntegra menos 800 € de nacimiento y 530 € de alquiler; cuota íntegra de 500 € con deducción por nacimiento de 800 € → cuota líquida 0 y 300 € no aplicados; contribuyente que percibió la ayuda balear por nacimiento → 0 por esa deducción; ascendiente de 80 años y grado de discapacidad del 65 % → el mínimo incorpora 2.090 € y 14.520 €. Teorema de integración: el orden del art. 6 ter.7 no altera el total cuando no hay insuficiencia de cuota, y la cuota líquida nunca es negativa.",
+    "tamano": "M"
+  }
+]

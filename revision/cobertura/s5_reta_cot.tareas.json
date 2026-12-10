@@ -1,0 +1,734 @@
+[
+  {
+    "id": "s5-cot-001",
+    "titulo": "Parámetros anuales de cotización: estructura y ejercicio 2025",
+    "norma": "TRLGSS; RDL 13/2022; Orden PJC/178/2025",
+    "fichero": "LeyEspanola/Autonomos/ParametrosCotizacion.lean",
+    "citas": [
+      "TRLGSS 308.1",
+      "TRLGSS 308.1.b)",
+      "RDLEY13/2022 DT1.2",
+      "ORDEN-PJC-178/2025 3",
+      "ORDEN-PJC-178/2025 18.1",
+      "ORDEN-PJC-178/2025 18.2",
+      "ORDEN-PJC-178/2025 18.4",
+      "ORDEN-PJC-178/2025 18.8",
+      "ORDEN-PJC-178/2025 18.11",
+      "ORDEN-PJC-178/2025 37.5",
+      "ORDEN-PJC-178/2025 37.6"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-3780#a1-10",
+    "depende_de": [
+      "LeyEspanola.IRPF.Tipos"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Crear `ParametrosCotizacionAnio` con todos los importes que la ley remite a la LPGE o a la Orden anual: las dos tablas de tramos, la base máxima del régimen (4.909,50 €), la base mínima del grupo 7 del Régimen General (1.381,20 €), los cinco tipos (2.830, 130 con desglose 66 IT y 64 IPMS, 90, 10, 80 pb), el coeficiente reductor de 550 diezmilésimas por IT cubierta en otro régimen, la base mínima de societarios y colaboradores (1.000 €), el SMI anual (16.576 €), la cuota reducida (80 € y 160 €), los meses de cada periodo de reducción (12, 24 y 36), el tope de pluriactividad (16.672,66 €), la base de venta ambulante (77 % de la mínima del tramo 1 reducida), la de artistas de bajos ingresos (526,14 €) con su umbral de 3.000 €, y el tope de 960,60 € de las cooperativas de venta ambulante. Instancia `parametros2025` con los valores verificados del inventario (`revision/cobertura/s5_reta_cot.md` §3). Sin listas hardcodeadas fuera de la instancia. Casos con decide: la tabla general tiene 12 tramos consecutivos y la reducida 3; la base máxima del tramo 12 y la del régimen coinciden en 490.950 céntimos; los cinco tipos suman 3.140 pb; el grupo 7 son 138.120 céntimos.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-002",
+    "titulo": "Refactor de CotizacionRETA para consumir los parámetros y distinguir el colectivo",
+    "norma": "TRLGSS 308; Orden PJC/178/2025",
+    "fichero": "LeyEspanola/Autonomos/CotizacionRETA.lean",
+    "citas": [
+      "TRLGSS 308.1",
+      "TRLGSS 308.1.a).1.ª",
+      "TRLGSS 308.1.a).2.ª",
+      "TRLGSS 308.1.b)",
+      "ORDEN-PJC-178/2025 18.1",
+      "ORDEN-PJC-178/2025 18.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a308",
+    "depende_de": [
+      "s5-cot-001",
+      "LeyEspanola.Autonomos.ParametrosCotizacion"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Sustituir las constantes sueltas (`tablaReducida2025`, `tablaGeneral2025`, `tipos2025`, `baseMinimaGrupo7RG2025`, `limiteInferiorTablaGeneral2025`, `baseMinimaSocietario2025`, `cuotaReducida2025`) por campos de `ParametrosCotizacionAnio` recibidos como argumento, y añadir un eje `Colectivo` (personaFisica, societario, colaboradorFamiliar, institutoVidaConsagrada, cooperativaIntercooperativa, artistaBajosIngresos, ventaAmbulante, pluriactividad, marGrupoPrimero) que determine base mínima, deducción del 7 % o 3 % y sujeción a regularización. Mantener intactas las firmas equivalentes para no romper las 82 comprobaciones existentes, actualizándolas a la instancia de 2025. Casos con decide: la cuota de 950,98 € con los tipos de 2025 sigue siendo 298,60 €/mes; la cuota de la base máxima sigue siendo 1.541,58 €/mes; el tipo total sigue siendo 3.140 pb.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-003",
+    "titulo": "Promedio mensual por días naturales de alta (regla del ×30)",
+    "norma": "RGCot; TRLGSS 308.1.c.3.ª",
+    "fichero": "LeyEspanola/Autonomos/RegularizacionRETA.lean",
+    "citas": [
+      "RGCOT 44.2.a)",
+      "RGCOT 46.2.1.ª",
+      "RGCOT 46.2.2.ª",
+      "TRLGSS 308.1.c.3.ª"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-1579#a44",
+    "depende_de": [
+      "s5-cot-002"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Sustituir el reparto fijo entre doce por la regla legal: el rendimiento neto computable anual, una vez descontada la deducción por gastos genéricos, se divide entre el número de días naturales de alta del año —descontando los periodos no regularizables— y se multiplica por 30. Modelar la lista de intervalos de alta del año y la resta de periodos excluidos. Casos con decide: un año completo de 365 días de alta da computable × 30/365, que no es igual a computable/12 —la diferencia de 1/365 debe quedar documentada como simplificación superada—; un año con 182 días de alta da el doble de promedio mensual que el mismo rendimiento repartido entre 365; un periodo excluido de 60 días no cuenta ni en el numerador ni en el denominador.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-004",
+    "titulo": "Regularización completa: reglas 3.ª a 7.ª del art. 46 RGCot",
+    "norma": "RGCot; TRLGSS 308.1.c)",
+    "fichero": "LeyEspanola/Autonomos/RegularizacionRETA.lean",
+    "citas": [
+      "RGCOT 46.2.3.ª",
+      "RGCOT 46.2.4.ª",
+      "RGCOT 46.2.5.ª",
+      "RGCOT 46.2.5.ª.d)",
+      "RGCOT 46.2.7.ª",
+      "TRLGSS 308.1.c).3.ª",
+      "TRLGSS 308.1.c).4.ª"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-1579#a46",
+    "depende_de": [
+      "s5-cot-003"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Completar `regularizacion` con las cinco reglas que faltan: promedio mensual de las bases provisionales (suma, descuento proporcional de los días excluidos y ×30), determinación del tramo con ese promedio, contraste con la mínima y la máxima del tramo, prorrata de los límites del tramo cuando el mes no está completo (regla 5.ª.d) y aplicación de los tipos de cada periodo de liquidación a las diferencias. Devolver el detalle por mes, no solo el saldo. Casos con decide: un alta el día 20 con base 1.300 € regulariza contra 11/30 de los límites del tramo; dos meses a 900 € y diez a 1.100 € dan el promedio de bases que fija el tramo; la devolución no puede superar la cuota de la base máxima prorrateada.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-005",
+    "titulo": "Supuestos excluidos de la regularización anual (cuatro capas)",
+    "norma": "TRLGSS; RGCot; RDL 13/2022; LETA",
+    "fichero": "LeyEspanola/Autonomos/RegularizacionRETA.lean",
+    "citas": [
+      "TRLGSS 308.1.a).5.ª",
+      "TRLGSS 309.1",
+      "LETA 38ter.6",
+      "RGCOT 46.1",
+      "RGCOT 44.3.c)",
+      "RGCOT 44.3.d)",
+      "RGCOT 44.3.e)",
+      "RDLEY13/2022 DT3.5",
+      "TRLGSS 308.1.c).4.ª"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a309",
+    "depende_de": [
+      "s5-cot-004"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Una sola función `estaExcluidoDeRegularizacion` que reúna los cuatro títulos de exclusión: el alta de oficio y el alta fuera de plazo (308.1.a).5.ª y RGCot 44.3.c y d), con su base mínima del tramo 1 y sin regularización), las bases ya usadas para calcular una prestación y las posteriores hasta el hecho causante, incluidos los periodos de IT, riesgo y cese (309.1), la cuota reducida del primer periodo y la del segundo por debajo del SMI (LETA 38 ter.6), y los periodos de los beneficios residuales de la DT 3.ª del RDL 13/2022, con la prorrata del año en que terminan. Casos con decide: un alta de oficio en marzo no se regulariza en ese tramo aunque los rendimientos sean altos; una IT de 70 días deja la base definitiva de esos meses; el año en que acaba la cuota reducida regulariza solo los meses posteriores.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-006",
+    "titulo": "Base definitiva sin declaración del IRPF dentro del flujo de regularización",
+    "norma": "TRLGSS; RGCot",
+    "fichero": "LeyEspanola/Autonomos/RegularizacionRETA.lean",
+    "citas": [
+      "TRLGSS 308.1.c).5.ª",
+      "RGCOT 44.3.e)",
+      "RGCOT 46.2.4.ª"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a308",
+    "depende_de": [
+      "s5-cot-004"
+    ],
+    "prioridad": "media",
+    "descripcion": "Convertir `baseDefinitivaSinDeclaracion` en un caso del procedimiento: quien no presenta el IRPF, o lo presenta sin ingresos en estimación directa, tiene como base definitiva la mínima del grupo 7 y no la del tramo que saldría de sus rendimientos. Distinguir los dos supuestos (no presentar y presentar sin ingresos) porque el segundo exige que el método sea estimación directa. Casos con decide: 20.000 € de rendimientos con declaración dan el tramo 9 y sin declaración dan 1.381,20 €; con estimación objetiva y sin ingresos declarados no se aplica la regla.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-007",
+    "titulo": "Cuotas no ingresadas en plazo: no devolución y no devolución de recargos",
+    "norma": "TRLGSS",
+    "fichero": "LeyEspanola/Autonomos/RegularizacionRETA.lean",
+    "citas": [
+      "TRLGSS 308.1.c).4.ª"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a308",
+    "depende_de": [
+      "s5-cot-004"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar los párrafos tercero y cuarto de la regla 4.ª: las deudas por cuotas no ingresadas en periodo voluntario, calculadas con las bases provisionales, no se devuelven ni se modifican; si la base definitiva es superior a la provisional por la que se generó deuda, la diferencia se ingresa; y en ningún caso se devuelven recargos ni intereses. Modelar la deuda pendiente como campo de entrada y comprobar que la devolución se limita a lo efectivamente ingresado. Casos con decide: 1.000 € de cuota provisional impagada y base definitiva menor dan devolución cero; la misma base con la cuota pagada da la devolución completa; un recargo de 200 € no se incluye nunca en la devolución.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-008",
+    "titulo": "Modificación posterior de rendimientos y devolución de lo ingresado indebidamente",
+    "norma": "TRLGSS",
+    "fichero": "LeyEspanola/Autonomos/RegularizacionRETA.lean",
+    "citas": [
+      "TRLGSS 308.1.c).6.ª"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a308",
+    "depende_de": [
+      "s5-cot-004",
+      "s5-cot-031"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar la regla 6.ª: si la Administración tributaria modifica después los rendimientos, el trabajador puede pedir la devolución de lo ingresado de más; si la modificación eleva los rendimientos, se comunica a la Inspección para que practique la regularización; y en ningún caso se revisan las prestaciones ya causadas. Modelar las dos direcciones y el límite de la intangibilidad de las prestaciones. Casos con decide: una corrección a la baja de 3.000 € devuelve la diferencia de cuota de un tramo; una corrección al alza no genera ingreso automático sino expediente de Inspección.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-009",
+    "titulo": "Cambios de base: seis al año y tabla de efectos por fecha de solicitud",
+    "norma": "TRLGSS; RGCot",
+    "fichero": "LeyEspanola/Autonomos/BaseCotizacionRETA.lean",
+    "citas": [
+      "TRLGSS 308.1.a).3.ª",
+      "RGCOT 45.1",
+      "ORDEN-PJC-178/2025 18.3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-1579#a45",
+    "depende_de": [
+      "s5-cot-002"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar el derecho a cambiar la base hasta seis veces al año con los efectos del art. 45.1: 1 de marzo, 1 de mayo, 1 de julio, 1 de septiembre, 1 de noviembre y 1 de enero del año siguiente, según la fecha de solicitud, y la base solicitada a 31 de diciembre con efectos 1 de enero del art. 18.3 de la Orden. Añadir el límite de seis solicitudes y el rango de bases elegibles. Casos con decide: una solicitud del 15 de febrero surte efectos el 1 de marzo y una del 1 de marzo el 1 de mayo; la séptima solicitud del año se rechaza; una solicitud del 30 de diciembre surte efectos el 1 de enero siguiente.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-010",
+    "titulo": "Declaración de previsión de rendimientos y elección de base al alta",
+    "norma": "RGCot",
+    "fichero": "LeyEspanola/Autonomos/BaseCotizacionRETA.lean",
+    "citas": [
+      "RGCOT 44.4",
+      "RGCOT 44.5",
+      "RGCOT 45.2",
+      "TRLGSS 308.1.a).1.ª",
+      "TRLGSS 308.1.a).6.ª"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-1579#a44",
+    "depende_de": [
+      "s5-cot-009"
+    ],
+    "prioridad": "media",
+    "descripcion": "Modelar la base provisional única elegida al alta a partir de la declaración del promedio mensual de rendimientos previstos, con el rango entre la mínima del tramo 1 de la tabla reducida y la máxima del tramo superior de la general, y el carácter provisional de esa base hasta la regularización. Incluir la declaración que acompaña a cada cambio de base. Casos con decide: una previsión de 1.500 €/mes permite elegir entre 653,59 € y 4.909,50 €; una base de 500 € se rechaza por debajo de la mínima del tramo 1 reducida; la base elegida es provisional hasta la regularización del año siguiente.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-011",
+    "titulo": "Base mínima de societarios, colaboradores y regla 5.ª con los noventa días",
+    "norma": "TRLGSS; RGCot; RDL 13/2022; Orden PJC/178/2025",
+    "fichero": "LeyEspanola/Autonomos/BaseCotizacionRETA.lean",
+    "citas": [
+      "TRLGSS 308.1.a).4.ª",
+      "TRLGSS 308.1.c).5.ª",
+      "RGCOT 44.3.b)",
+      "RGCOT 46.2.4.ª",
+      "RDLEY13/2022 DT7",
+      "ORDEN-PJC-178/2025 18.4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-3780#a1-10",
+    "depende_de": [
+      "s5-cot-002"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Completar la regla de la base mínima de los societarios b) y e), de los familiares del 305.2.k) y de los de la regla 5.ª: 1.000 €/mes en 2025 desde que se acreditan noventa días en alta en el periodo a regularizar, con la base definitiva de la regularización no inferior a esa cifra, y la corrección de la cita (la DT 7.ª del RDL 13/2022 remite 2024 y 2025 a la LPGE; el importe lo pone el art. 18.4 de la Orden). Añadir la regla del art. 46.2 regla 4.ª: si el tramo del societario cae en la tabla reducida, se aplica en todo caso la base mínima del grupo 7. Casos con decide: 89 días de alta permiten 800 € y 90 exigen 1.000 €; un societario con 700 €/mes de rendimientos cotiza sobre 1.381,20 € por la regla 4.ª del art. 46.2 y no sobre 653,59 €; la base definitiva de la regularización no baja nunca de 1.000 €.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-012",
+    "titulo": "Encuadramiento en el RETA: campo de aplicación, letras del 305.2 y control efectivo",
+    "norma": "TRLGSS",
+    "fichero": "LeyEspanola/Autonomos/EncuadramientoRETA.lean",
+    "citas": [
+      "TRLGSS 305.1",
+      "TRLGSS 305.2.a)",
+      "TRLGSS 305.2.b)",
+      "TRLGSS 305.2.c)",
+      "TRLGSS 305.2.d)",
+      "TRLGSS 305.2.e)",
+      "TRLGSS 305.2.g)",
+      "TRLGSS 305.2.h)",
+      "TRLGSS 305.2.i)",
+      "TRLGSS 305.2.j)",
+      "TRLGSS 305.2.k)",
+      "TRLGSS 305.2.l)",
+      "TRLGSS 305.2.m)",
+      "TRLGSS 305.2.n)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a305",
+    "depende_de": [
+      "LeyEspanola.Autonomos.ParametrosCotizacion"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Predicado decidible de inclusión en el RETA: los requisitos del apartado 1 (mayor de dieciocho años, habitualidad, personal, directa, por cuenta propia, fuera del ámbito de dirección de otro, a título lucrativo, con o sin trabajadores) y las catorce letras del apartado 2 como casos de inclusión expresa, con las tres presunciones de control efectivo de la letra b) —mitad del capital repartida entre convivientes, un tercio, un cuarto con funciones de dirección— y la distribución del 50 % de la letra e) con cónyuge y parientes hasta el segundo grado. Dejar como campo el número de trabajadores y los grados de parentesco. Casos con decide: un socio con el 34 % sin funciones de dirección se presume con control efectivo y con el 24 % no; un socio de laboral con el 50 % junto con su cónyuge está incluido y con el 49 % no; un comunero que solo administra los bienes puestos en común no está incluido (letra d).",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-013",
+    "titulo": "Exclusiones del RETA y obligaciones de afiliación, alta, baja y variación",
+    "norma": "TRLGSS",
+    "fichero": "LeyEspanola/Autonomos/EncuadramientoRETA.lean",
+    "citas": [
+      "TRLGSS 306.1",
+      "TRLGSS 306.2",
+      "TRLGSS 307"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a306",
+    "depende_de": [
+      "s5-cot-012"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar las dos exclusiones del art. 306 —quien por su actividad marítimo-pesquera debe estar en el Régimen del Mar, y los socios de sociedades cuyo objeto es la mera administración del patrimonio— y la obligación del art. 307 de solicitar afiliación y comunicar altas, bajas y variaciones, como obligación con plazo reglamentario delegado. La exclusión del 306.1 es la que decide si el motor de cotización es el del RETA o el del Mar. Casos con decide: un armador de buque de pesca está excluido del RETA; un socio de una sociedad de mera administración no está en ningún régimen; la misma persona no puede estar en alta simultánea en RETA y Mar por la misma actividad.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-014",
+    "titulo": "Pluriactividad: reintegro del 50 % del exceso con tope y plazo de cuatro meses",
+    "norma": "TRLGSS; Orden PJC/178/2025; LTMAR",
+    "fichero": "LeyEspanola/Autonomos/PluriactividadRETA.lean",
+    "citas": [
+      "TRLGSS 313",
+      "ORDEN-PJC-178/2025 18.8",
+      "LTMAR 8.4",
+      "RGCOT 44.4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a313",
+    "depende_de": [
+      "s5-cot-002"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar el derecho al reintegro del 50 % del exceso en que las cotizaciones por contingencias comunes —sumando las del RETA y las del régimen de la actividad por cuenta ajena, incluidas las aportaciones empresariales— superen 16.672,66 € en 2025, con el tope del 50 % de las cuotas ingresadas en el RETA por contingencias comunes, y el plazo de cuatro meses desde la regularización. Modelar como función de dos bases y del tope, con el cálculo de la cuantía a devolver. Casos con decide: cotizaciones de CC de 20.000 € y 10.000 € de cuotas en el RETA dan 1.664 € de reintegro (50 % de 3.327,34) y no 5.000 €; el tope recorta el reintegro cuando las cuotas del RETA son pequeñas; con 16.000 € de cotizaciones no hay reintegro.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-015",
+    "titulo": "Mar, grupo primero: aplicación del art. 308 y de los tipos de la Orden",
+    "norma": "LTMAR; TRLGSS; Orden PJC/178/2025",
+    "fichero": "LeyEspanola/Autonomos/RegimenMarCuentaPropia.lean",
+    "citas": [
+      "LTMAR 8.1",
+      "LTMAR 8.2",
+      "LTMAR 8.3",
+      "LTMAR 8.4",
+      "ORDEN-PJC-178/2025 20.3",
+      "ORDEN-PJC-178/2025 20.4",
+      "ORDEN-PJC-178/2025 37.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11346#a8",
+    "depende_de": [
+      "s5-cot-002",
+      "s5-cot-014"
+    ],
+    "prioridad": "media",
+    "descripcion": "Extender el motor de cotización por ingresos reales al grupo primero del Régimen del Mar: el art. 8.2 de la LTMAR hace aplicable el art. 308, el 8.3 el 309 con el Instituto Social de la Marina en lugar del SEPE y el 8.4 el 313; el art. 20.3 de la Orden aplica los apartados 1 a 5 y 8 del art. 18 y el 20.4 fija CC 28,30 % y CP 1,30 %, con la tarifa de primas más alta cuando proceda un coeficiente reductor de la edad de jubilación. Parametrizar el régimen en lugar de duplicar el módulo. Casos con decide: un autónomo del grupo 1.º con 2.000 €/mes usa la misma tabla que el RETA; su pluriactividad da el mismo 50 % del exceso; si tiene coeficiente reductor, la CP no es 1,30 %.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-016",
+    "titulo": "Mar: grupos segundo A y B y tercero, bases y coeficientes correctores",
+    "norma": "LTMAR; Orden PJC/178/2025",
+    "fichero": "LeyEspanola/Autonomos/RegimenMarCuentaPropia.lean",
+    "citas": [
+      "LTMAR 9.1",
+      "LTMAR 9.1.c)",
+      "LTMAR 10.1",
+      "LTMAR 10.2",
+      "LTMAR 11.1",
+      "LTMAR 11.2",
+      "LTMAR 11.3",
+      "LTMAR 11.5",
+      "ORDEN-PJC-178/2025 20.2",
+      "ORDEN-PJC-178/2025 37.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11346#a10",
+    "depende_de": [
+      "s5-cot-015",
+      "LeyEspanola.Autonomos.RegimenMarCuentaPropia"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la clasificación en grupos por toneladas de registro bruto —2.º A entre 50,01 y 150 TRB, 2.º B entre 10,01 y 50, 3.º hasta 10— con el requisito del medio fundamental de vida del art. 10.2, y los coeficientes correctores del art. 11 —dos tercios y un medio para el 2.º A y 2.º B, un tercio para el 3.º— aplicados a la base de contingencias comunes, desempleo y cese de actividad pero no a la base reguladora de las prestaciones, con la incompatibilidad del apartado 5. Las bases de estos grupos se remiten a la Orden ISM/87/2025 y se dejan como parámetro. Casos con decide: 120 TRB aplica dos tercios y 150 TRB también, mientras 150,01 sale del grupo; la base reguladora de la pensión no se corrige; un coeficiente corrector impide aplicar una bonificación salvo previsión expresa.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-017",
+    "titulo": "Mar: encuadramiento de los trabajadores por cuenta propia y familiares colaboradores",
+    "norma": "LTMAR",
+    "fichero": "LeyEspanola/Autonomos/RegimenMarCuentaPropia.lean",
+    "citas": [
+      "LTMAR 4.1",
+      "LTMAR 4.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11346#a4",
+    "depende_de": [
+      "s5-cot-016"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Predicado de encuadramiento por cuenta propia en el Régimen del Mar con las siete actividades del art. 4.1 —marina mercante, pesca, tráfico interior de puertos, deportivas, acuicultura, mariscadores y percebeiros, buceadores extractores, buceadores con titulación profesional, rederos y prácticos de puerto—, la exclusión expresa de los buceadores con titulaciones deportivo-recreativas y la regla de los familiares colaboradores del art. 4.2 (consanguinidad o afinidad hasta el segundo grado, trabajo habitual, convivencia y dependencia económica, y la exigencia de idéntica actividad que el titular en los grupos 2.º y 3.º). Casos con decide: un buceador con título deportivo no está incluido; un redero sí; el cónyuge que trabaja en la explotación es colaborador salvo prueba de relación laboral.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-018",
+    "titulo": "MEI: escala de la DT 43.ª, tipo del ejercicio y no bonificabilidad",
+    "norma": "TRLGSS; Orden PJC/178/2025; LTMAR",
+    "fichero": "LeyEspanola/Autonomos/ParametrosCotizacion.lean",
+    "citas": [
+      "TRLGSS 127 bis.1",
+      "TRLGSS 127 bis.2",
+      "TRLGSS DT43",
+      "ORDEN-PJC-178/2025 18.2.c)",
+      "ORDEN-PJC-178/2025 16",
+      "LTMAR DA5"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a127bis",
+    "depende_de": [
+      "s5-cot-001"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la escala completa del MEI de la DT 43.ª (0,60 en 2023 creciendo 0,10 al año hasta 1,20 en 2029 y estable hasta 2050), con el tipo del ejercicio como función del año y el reparto empresa/trabajador donde proceda, la regla del art. 127 bis.2 de que la cotización finalista no admite bonificación, reducción, exención ni deducción, y la excepción de cálculo de la DA 5.ª de la LTMAR para los grupos 2.º y 3.º del Mar (base corregida por los coeficientes). El tipo del autónomo es el 0,80 % íntegro a su cargo en 2025. Casos con decide: el tipo de 2025 es 80 pb y el de 2026, 90; el de 2030 y el de 2050 son 120; una bonificación del 100 % de la cuota de CC no reduce el MEI.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-019",
+    "titulo": "Cuota reducida reforzada: discapacidad, violencia de género y terrorismo (24 y 36 meses)",
+    "norma": "LETA; RDL 13/2022",
+    "fichero": "LeyEspanola/Autonomos/TarifaPlanaRETA.lean",
+    "citas": [
+      "LETA 38ter.1",
+      "LETA 38ter.2",
+      "LETA 38ter.10",
+      "RDLEY13/2022 DT5"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a38ter",
+    "depende_de": [
+      "s5-cot-002"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar el apartado 10 del art. 38 ter, hoy declarado no formalizado: con un grado de discapacidad igual o superior al 33 %, o para las víctimas de violencia de género o de terrorismo, el primer periodo pasa de 12 a 24 meses naturales completos y el segundo de 12 a 36, y la cuantía es de 80 € al mes hasta el mes 24 y de 160 € a partir del 25 (DT 5.ª, párrafo segundo). Añadir el colectivo al eje de `Colectivo` y la función de cuantía por mes. Casos con decide: un autónomo con el 32 % de discapacidad tiene 12 + 12 meses a 80 €; con el 33 % tiene 80 € hasta el mes 24 y 160 € en el 25; una víctima de terrorismo agota 24 + 36 meses y paga 160 € del mes 25 al 60.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-020",
+    "titulo": "Cuota reducida: extinción por baja, renuncia, vuelta a la ordinaria y exoneración de cese y FP",
+    "norma": "LETA",
+    "fichero": "LeyEspanola/Autonomos/TarifaPlanaRETA.lean",
+    "citas": [
+      "LETA 38ter.1",
+      "LETA 38ter.3",
+      "LETA 38ter.4",
+      "LETA 38ter.8"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a38ter",
+    "depende_de": [
+      "s5-cot-019"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar las reglas de la cuota reducida que hoy están en el limbo del docstring: la exoneración de cotizar por cese de actividad y por formación profesional durante el periodo reducido, como exoneración explícita y no como consecuencia del importe de 80 €; la extinción del derecho por baja durante cualquiera de los periodos; la renuncia expresa con efectos desde el día primero del mes siguiente a la comunicación; y la vuelta a la cotización por todas las contingencias desde el día primero del mes siguiente a la finalización del periodo máximo. Casos con decide: la cuota de un mes reducido no incluye 0,90 % de cese ni 0,10 % de FP; una baja en el mes 7 extingue el derecho y no se reanuda al volver; la renuncia comunicada el 10 de junio surte efectos el 1 de julio.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-021",
+    "titulo": "Cuota reducida: ámbito subjetivo (Mar, socios) y exclusiones de familiares e IVC",
+    "norma": "LETA",
+    "fichero": "LeyEspanola/Autonomos/TarifaPlanaRETA.lean",
+    "citas": [
+      "LETA 38ter.9",
+      "LETA 38ter.11"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a38ter",
+    "depende_de": [
+      "s5-cot-019"
+    ],
+    "prioridad": "media",
+    "descripcion": "Convertir en predicados decidibles los dos apartados de ámbito: el 9, que extiende la reducción a los autónomos del grupo primero del Mar y a los socios de sociedades de capital, sociedades laborales y cooperativas de trabajo asociado encuadrados en el RETA o en aquel grupo; y el 11, que la excluye para los familiares por consanguinidad o afinidad hasta el segundo grado que se incorporen al RETA o al grupo primero del Mar y para los miembros de institutos de vida consagrada. Casos con decide: el cónyuge del titular que se da de alta como colaborador no tiene cuota reducida; el socio de una sociedad laboral sí; el miembro de un instituto de vida consagrada no.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-022",
+    "titulo": "Bonificación por conciliación vinculada a la contratación (art. 30 LETA)",
+    "norma": "LETA",
+    "fichero": "LeyEspanola/Autonomos/BonificacionesRETA.lean",
+    "citas": [
+      "LETA 30.1",
+      "LETA 30.2",
+      "LETA 30.3",
+      "LETA 30.4",
+      "LETA 30.5",
+      "LETA 30.8"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a30",
+    "depende_de": [
+      "s5-cot-002"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar la bonificación del 100 % de la cuota por contingencias comunes durante hasta doce meses por cuidado de menor de doce años, de familiar en situación de dependencia o de familiar con discapacidad (33 % intelectual o 65 % física o sensorial), calculada sobre la base media de los doce meses anteriores con el tipo de CC excluido el de IT, y con la regla de cálculo de la base media para quien lleva menos de doce meses de alta (suma de bases ÷ días de alta × 30). Añadir las condiciones: contratación de un trabajador durante todo el periodo con un mínimo de tres meses, bonificación del 50 % si el contrato es a tiempo parcial de al menos el 50 % de jornada, sustitución en 30 días si se extingue, reintegro si se incumple con las excepciones del apartado 3, y el requisito de carecer de asalariados en los doce meses anteriores. Casos con decide: base media de 1.200 € y tipo de CC del 28,30 % dan 339,60 €/mes de bonificación; un contrato a media jornada la reduce al 50 %; una extinción a los dos meses obliga al reintegro salvo nueva contratación en 30 días.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-023",
+    "titulo": "Bonificación de familiares colaboradores (art. 35 LETA)",
+    "norma": "LETA",
+    "fichero": "LeyEspanola/Autonomos/BonificacionesRETA.lean",
+    "citas": [
+      "LETA 35"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a35",
+    "depende_de": [
+      "s5-cot-022"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar la bonificación del art. 35: cónyuge, pareja de hecho y familiares por consanguinidad o afinidad hasta el segundo grado, incluidos por adopción, que se incorporen al RETA o al grupo primero del Mar sin haber estado de alta en los cinco años anteriores y colaboren en la actividad, con el 50 % de la cuota de contingencias comunes de la base mínima del tramo 1 de la tabla general durante los primeros dieciocho meses y el 25 % durante los seis siguientes. Incluir el concepto de pareja de hecho del párrafo segundo (certificado de empadronamiento y convivencia de cinco años) como campo. Casos con decide: a los 18 meses la bonificación cae del 50 % al 25 %; un alta 4 años después de la anterior no bonifica y 6 sí; la base sobre la que se calcula es la mínima del tramo 1 general y no la base elegida.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-024",
+    "titulo": "Bonificación de Ceuta y Melilla (art. 36 LETA)",
+    "norma": "LETA",
+    "fichero": "LeyEspanola/Autonomos/BonificacionesRETA.lean",
+    "citas": [
+      "LETA 36"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a36",
+    "depende_de": [
+      "s5-cot-022"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la bonificación del 50 % de la cuota por contingencias comunes de Ceuta y Melilla, con dos requisitos acumulativos —residir y ejercer la actividad en la ciudad— y una lista cerrada de sectores incluidos con sus exclusiones (energía y agua, transporte aéreo de ala fija, construcción de edificios, actividades financieras y de seguros y actividades inmobiliarias). La base es la provisional o la definitiva que resulte del art. 308.1, lo que enlaza con la regularización. Casos con decide: un comercio en Melilla bonifica y una inmobiliaria no; un residente en Ceuta que ejerce en Málaga no bonifica; la bonificación se recalcula si la regularización cambia la base.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-025",
+    "titulo": "Bonificación por descanso (art. 38) y por reincorporación de la trabajadora autónoma (art. 38 bis)",
+    "norma": "LETA",
+    "fichero": "LeyEspanola/Autonomos/BonificacionesRETA.lean",
+    "citas": [
+      "LETA 38",
+      "LETA 38bis"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a38",
+    "depende_de": [
+      "s5-cot-022"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar el art. 38 (100 % de la cuota de CC durante los periodos de descanso por nacimiento, adopción, guarda, acogimiento, riesgo durante el embarazo y riesgo durante la lactancia, sobre la base media de los doce meses anteriores con el tipo de CC excluido el de IT, con la regla de los menos de doce meses de alta y la intangibilidad de la base media frente a la regularización) y el art. 38 bis (80 % de la cuota de CC durante veinticuatro meses para la trabajadora que cesó por nacimiento, adopción, guarda, acogimiento o tutela y vuelve a la actividad por cuenta propia dentro de los dos años siguientes, sobre la base media anterior al cese). Casos con decide: con base media de 1.000 € y tipo de CC del 28,30 %, el art. 38 bonifica 283 € al mes y el 38 bis, 226,40 €; una reincorporación a los 25 meses del cese no bonifica; el art. 38 bis no alcanza al progenitor distinto de la madre gestante en su literalidad.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-026",
+    "titulo": "Bonificación por cuidado de menor con cáncer (art. 38 quater) y de empresas emergentes (art. 38 quinquies)",
+    "norma": "LETA",
+    "fichero": "LeyEspanola/Autonomos/BonificacionesRETA.lean",
+    "citas": [
+      "LETA 38quater",
+      "LETA 38quinquies.1",
+      "LETA 38quinquies.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a38quater",
+    "depende_de": [
+      "s5-cot-022"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el art. 38 quater —bonificación del 75 % de la cuota de CC durante la percepción de la prestación por cuidado de menor afectado por cáncer u otra enfermedad grave, sobre la base media de doce meses con el tipo de CC sin IT— y el art. 38 quinquies —bonificación del 100 % de la cuota correspondiente a la base mínima general durante los tres primeros años para quien controla una empresa emergente de la Ley 28/2022 y trabaja además por cuenta ajena, incompatible con los arts. 31 y 32, que se extingue al cesar la pluriactividad y no se reinicia. Casos con decide: 1.200 € de base media al 75 % dan 254,70 €/mes; la bonificación del 38 quinquies se calcula sobre la base mínima y no sobre la elegida; al volver a la pluriactividad tras un paréntesis no se reabre el periodo de tres años.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-027",
+    "titulo": "Familiares del titular agrario (art. 37) y beneficios residuales de los arts. 31, 31 bis, 32 y 32 bis",
+    "norma": "LETA; RDL 13/2022",
+    "fichero": "LeyEspanola/Autonomos/BonificacionesRETA.lean",
+    "citas": [
+      "LETA 37.1",
+      "LETA 37.2",
+      "LETA 31",
+      "LETA 31bis",
+      "LETA 32",
+      "LETA 32bis",
+      "RDLEY13/2022 DT3.1",
+      "RDLEY13/2022 DT3.2",
+      "RDLEY13/2022 DT3.4"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409#a37",
+    "depende_de": [
+      "s5-cot-022"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar el art. 37 (bonificación del 40 % de la cuota de CC de la base mínima del tramo 1 general del SETA durante cinco años para cónyuges y descendientes del titular de la explotación agraria menores de cincuenta años, extensible al cónyuge en titularidad compartida) y los beneficios residuales de los arts. 31, 31 bis, 32 y 32 bis, que la DT 3.ª del RDL 13/2022 mantiene para quienes los disfrutaban antes de 2023 hasta agotar sus periodos, con la base de referencia congelada en 960,60 € y la regla de la DT 3.ª.4 y 3.ª.5 (vuelta a la cotización ordinaria y regularización del año en que terminan). Casos con decide: un descendiente de 51 años no bonifica; el beneficio residual se calcula sobre 960,60 € y no sobre la mínima de 2025; el año en que se agota el periodo regulariza solo los meses posteriores, con prorrata de rendimientos.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-028",
+    "titulo": "Recargos por ingreso fuera de plazo en el RETA: las dos ramas del art. 30",
+    "norma": "TRLGSS; RGRec",
+    "fichero": "LeyEspanola/Autonomos/RecaudacionRETA.lean",
+    "citas": [
+      "TRLGSS 28",
+      "TRLGSS 29.3",
+      "TRLGSS 29.4",
+      "TRLGSS 30.1.a)",
+      "TRLGSS 30.1.b)",
+      "TRLGSS 30.2",
+      "RGREC 10.1",
+      "RGREC 10.2"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-11836#a10",
+    "depende_de": [
+      "s5-cot-030"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar los recargos de los arts. 30.1.a) y b) y 30.2 con la llave que decide la rama: en el RETA las cuotas se liquidan por el sistema de liquidación simplificada, en el que el art. 29.4 declara no exigibles las obligaciones de los apartados 1 y 2, de modo que quien paga sin reclamación previa cae en la letra a) —10 % dentro del primer mes natural siguiente al vencimiento y 20 % a partir del segundo— y solo si media reclamación de deuda o acta de liquidación se aplica la letra b) —20 % antes de terminar el plazo de ingreso y 35 % después—. Añadir el recargo del 20 % del apartado 2 para recursos distintos de cuotas. Casos con decide: pagar el día 3 del mes siguiente al vencimiento da 10 % y el día 1 del segundo mes, 20 %; con acta de liquidación, antes de su plazo son 20 % y después 35 %; un recargo del 100 % no existe.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-029",
+    "titulo": "Intereses de demora: devengo, exigibilidad y tipo",
+    "norma": "RGRec; TRLGSS",
+    "fichero": "LeyEspanola/Autonomos/RecaudacionRETA.lean",
+    "citas": [
+      "RGREC 11.1",
+      "RGREC 11.2",
+      "RGREC 11.3",
+      "TRLGSS 28"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-11836#a11",
+    "depende_de": [
+      "s5-cot-028"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar los intereses de demora de la Seguridad Social: devengo desde el día siguiente al vencimiento del plazo reglamentario sobre el principal, y sobre el recargo solo desde el transcurso de los quince días naturales siguientes a la notificación de la providencia de apremio; exigibilidad tras esos quince días o tras la suspensión en vía contencioso-administrativa; tipo igual al interés legal del dinero vigente incrementado en un 25 %, salvo que la LPGE fije otro; y no acumulación de intereses al principal o al recargo para calcular nuevos intereses. El tipo se toma de un parámetro, no de una constante. Casos con decide: un principal de 1.000 € impagado tres meses al 4,0625 % devenga 10,16 €; el recargo de 200 € empieza a devengar solo a los 15 días del apremio; los intereses de intereses no se computan.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-030",
+    "titulo": "Plazo reglamentario de ingreso del RETA y medios de pago",
+    "norma": "RGRec",
+    "fichero": "LeyEspanola/Autonomos/RecaudacionRETA.lean",
+    "citas": [
+      "RGREC 56.1",
+      "RGREC 56.1.b).1.º",
+      "RGREC 21"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-11836#a56",
+    "depende_de": [
+      "s5-cot-002"
+    ],
+    "prioridad": "alta",
+    "descripcion": "Formalizar que las cuotas del RETA se ingresan dentro del mismo mes al que corresponden —regla especial frente a la general del mes siguiente— y que el pago se realiza en efectivo, cheque, transferencia o domiciliación bancaria, con el procedimiento que determine la Tesorería. Es el plazo del que depende todo el sistema de recargos e intereses, y hoy el módulo no lo tiene: solo conoce el plazo de la diferencia de regularización. Casos con decide: la cuota de marzo se ingresa hasta el 31 de marzo y no hasta el 30 de abril; un ingreso el 1 de abril ya está fuera de plazo y devenga el 10 %; la domiciliación no añade días de gracia.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-031",
+    "titulo": "Prescripción de cuotas y devolución de ingresos indebidos",
+    "norma": "RGRec",
+    "fichero": "LeyEspanola/Autonomos/RecaudacionRETA.lean",
+    "citas": [
+      "RGREC 42.1",
+      "RGREC 42.4",
+      "RGREC 43",
+      "RGREC 44.1",
+      "RGREC 44.3"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-11836#a42",
+    "depende_de": [
+      "s5-cot-028",
+      "s5-cot-030"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar la prescripción a los cuatro años de la obligación de pago de cuotas, recargos y conceptos de recaudación conjunta, contada desde la finalización del plazo reglamentario de ingreso y declarada de oficio; la interrupción del art. 43; y la devolución de ingresos indebidos del art. 44 —derecho desde cualquier ingreso erróneo, con el interés de demora del art. 28.3, salvo deuda pendiente o aplazamiento, en cuyo caso se aplica a la deuda, y con cuatro años desde el día siguiente al ingreso—. Añadir el plazo de caducidad de cuatro años para exigir el pago una vez reconocida la devolución. Casos con decide: una cuota de 2020 prescribe el 31 de enero de 2025 si venció el 31 de enero de 2021; un ingreso indebido de hace tres años y once meses aún se devuelve; el que era deudor no recibe el dinero sino que se le aplica a la deuda.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-032",
+    "titulo": "Aplazamiento y moratoria de cuotas del RETA",
+    "norma": "RGRec",
+    "fichero": "LeyEspanola/Autonomos/RecaudacionRETA.lean",
+    "citas": [
+      "RGREC 31",
+      "RGREC 32",
+      "RGREC 33",
+      "RGREC 34",
+      "RGREC 35",
+      "RGREC 36",
+      "RGREC 37"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-11836#a32",
+    "depende_de": [
+      "s5-cot-030"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar qué deudas son aplazables, las garantías exigibles, el interés del aplazamiento, el procedimiento y las consecuencias del incumplimiento, además de la moratoria como figura distinta. El aplazamiento suspende el devengo de recargos pero no el del interés, lo que enlaza con s5-cot-029. Casos con decide: un aplazamiento concedido impide el recargo del 20 % pero no el interés; el impago de una cuota del aplazamiento vence el beneficio; la moratoria no exige garantía y el aplazamiento puede exigirla.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-033",
+    "titulo": "Compatibilidad con la jubilación, cotización tras la edad de jubilación y artistas perceptores",
+    "norma": "TRLGSS",
+    "fichero": "LeyEspanola/Autonomos/BaseCotizacionRETA.lean",
+    "citas": [
+      "TRLGSS 310.1",
+      "TRLGSS 310.2",
+      "TRLGSS 310bis",
+      "TRLGSS 311"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a310",
+    "depende_de": [
+      "s5-cot-002"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar el art. 310 (jubilación activa: cotización solo por IT y contingencias profesionales más una cotización de solidaridad del 9 % sobre la base de contingencias comunes, no computable a efectos de prestaciones; y el 9 % sobre la base mínima del tramo 1 general para el pensionista en mutualidad alternativa, con deducción mensual de la pensión), el art. 310 bis para artistas perceptores de jubilación y el art. 311 (exención de cotizar desde la edad de acceso a la pensión, salvo IT y contingencias profesionales). Casos con decide: un jubilado activo con base de 1.500 € paga 135 € de solidaridad; el mismo jubilado en mutualidad alternativa paga el 9 % de 950,98 €; quien ha alcanzado la edad ordinaria no cotiza por CC.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-034",
+    "titulo": "Artistas de bajos ingresos y venta ambulante: bases especiales y no regularización",
+    "norma": "TRLGSS; Orden PJC/178/2025; RGCot",
+    "fichero": "LeyEspanola/Autonomos/BaseCotizacionRETA.lean",
+    "citas": [
+      "TRLGSS 313bis.1",
+      "TRLGSS 313bis.2",
+      "TRLGSS 313bis.3",
+      "ORDEN-PJC-178/2025 18.6",
+      "ORDEN-PJC-178/2025 18.7",
+      "ORDEN-PJC-178/2025 18.11",
+      "RGCOT 46.4",
+      "RGCOT 46.5"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a313bis",
+    "depende_de": [
+      "s5-cot-011",
+      "s5-cot-004"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar las dos bases especiales: la del artista de bajos ingresos (526,14 €/mes si los rendimientos computables son iguales o inferiores a 3.000 €, solicitada expresamente, con los mismos efectos temporales que un cambio de base, y con el juego de los apartados 2 y 3 —no regularización si el promedio no supera el umbral, regularización hasta la mínima del tramo 1 reducida si la Inspección niega la condición, e ingreso trimestral optativo) y la de venta ambulante (77 % de la base mínima del tramo 1 reducida, y la reducción del 50 % de la cuota de CC para los socios de cooperativas de venta ambulante con base no superior a 960,60 €), con la regla del art. 46.5 de no regularización cuando el promedio no llega al tramo 1 reducida. Casos con decide: 2.999 € de rendimientos permiten la base de 526,14 € y 3.001 no; un venta ambulante con 400 €/mes de rendimientos no se regulariza; si en el año alterna venta ambulante y otra actividad, la no regularización solo alcanza a los meses de venta ambulante.",
+    "tamano": "M"
+  },
+  {
+    "id": "s5-cot-035",
+    "titulo": "Institutos de vida consagrada y cooperativas con sistema intercooperativo",
+    "norma": "Orden PJC/178/2025; RDL 13/2022; RGCot",
+    "fichero": "LeyEspanola/Autonomos/BaseCotizacionRETA.lean",
+    "citas": [
+      "RDLEY13/2022 DA2",
+      "RDLEY13/2022 DA4",
+      "ORDEN-PJC-178/2025 18.9",
+      "ORDEN-PJC-178/2025 18.10",
+      "RGCOT 44.3.a)"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-3780#a1-10",
+    "depende_de": [
+      "s5-cot-011"
+    ],
+    "prioridad": "baja",
+    "descripcion": "Formalizar los dos colectivos que no cotizan por rendimientos: los miembros de institutos de vida consagrada (base elegida no inferior a la mínima del tramo 3 de la tabla reducida, sin regularización, sin IT, AT, EP, cese ni FP) y los socios de cooperativas con sistema intercooperativo de prestaciones sociales (base no inferior a la mínima del tramo 1 general, sin regularización). Dejar anotada la fragilidad de la DA 4.ª, añadida por el RDL 9/2024, dejada sin efecto en enero de 2025 y reañadida por el art. 70 del RDL 1/2025, y marcar la convalidación de este último como pendiente de verificar. Casos con decide: un miembro de instituto puede elegir 900 € y no 800 €; el socio de cooperativa con sistema intercooperativo tiene como suelo 950,98 € en 2025; ninguno de los dos se regulariza aunque sus rendimientos sean altos.",
+    "tamano": "S"
+  },
+  {
+    "id": "s5-cot-036",
+    "titulo": "Cobertura de IT y de contingencias profesionales y reducción del 0,055",
+    "norma": "TRLGSS; Orden PJC/178/2025; RGCot",
+    "fichero": "LeyEspanola/Autonomos/BaseCotizacionRETA.lean",
+    "citas": [
+      "TRLGSS 314",
+      "TRLGSS 315",
+      "TRLGSS 316.1",
+      "TRLGSS 316.2",
+      "ORDEN-PJC-178/2025 18.2.a)",
+      "ORDEN-PJC-178/2025 18.2.b)",
+      "RGCOT 45.4",
+      "RGCOT 45.5"
+    ],
+    "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724#a315",
+    "depende_de": [
+      "s5-cot-002"
+    ],
+    "prioridad": "media",
+    "descripcion": "Formalizar la cobertura obligatoria de la IT con la excepción de quien la tiene cubierta en otro régimen, la posibilidad de acogerse voluntariamente y de renunciar, con el mínimo de un año natural prorrogable, la cobertura obligatoria de las contingencias profesionales y el concepto de accidente de trabajo y de enfermedad profesional del art. 316.2, y la reducción de la cuota de contingencias comunes equivalente al coeficiente del 0,055 cuando no se cubre la IT y no se opta por ella. Añadir la cotización adicional del 0,10 % de quien no cubre AT y EP. Casos con decide: con base de 1.000 € y sin IT, la cuota de CC baja un 5,5 % (28,30 % → 26,7435 % efectivo); el que renuncia a la IT no puede volver a cubrirla hasta el año siguiente; el 0,10 % adicional solo se aplica a quien no cubre las contingencias profesionales.",
+    "tamano": "M"
+  }
+]

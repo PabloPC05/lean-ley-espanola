@@ -1,0 +1,437 @@
+[
+  {
+    "id": "a4-001",
+    "titulo": "CLM: vocabulario de la capa de deducciones autonómicas (sujeto, base y orden de aplicación)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 1",
+      "Ley 8/2013 CLM 9.3",
+      "Ley 8/2013 CLM 11 bis.4",
+      "Ley 8/2013 CLM 12 bis.1",
+      "Ley 8/2013 CLM 13.1"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a13",
+    "depende_de": [],
+    "descripcion": "Módulo nuevo con el vocabulario que necesitan las deducciones castellano-manchegas que faltan: `SujetoCLM` (edad, base imponible general y del ahorro, mínimo por descendientes, tributación conjunta, grado de discapacidad, categoría de familia numerosa, familia monoparental, residencia en municipio de menos de 2.500 o de 10.000 habitantes, zona de despoblación, días de acogimiento, importe satisfecho por cada concepto), `BaseDeduccion` (cuantía fija por unidad, porcentaje de un gasto con tope, porcentaje de la cuota íntegra autonómica) y `DeduccionCLM` con `cumple`, `importe` y sus instancias `Decidable`. Añadir `aplicarEnOrden`, que reproduce el art. 13.1 aplicando las deducciones en el orden en que se regulan y sin que el total exceda de la cuota íntegra autonómica. Casos con `decide`: 3.000 € de gasto al 15 % con tope de 450 € dan 450 €; una deducción del 20 % sobre una cuota de 1.000 € da 200 €; dos deducciones de 600 € sobre una cuota de 900 € dejan 900 €, no 1.200 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-002",
+    "titulo": "CLM art. 2 bis: deducción por familia monoparental",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 2 bis.1",
+      "Ley 8/2013 CLM 2 bis.2",
+      "Ley 8/2013 CLM 2 bis.3"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a2-2",
+    "depende_de": [
+      "a4-001"
+    ],
+    "descripcion": "Formalizar la cuantía de 200 € y el concepto legal de familia monoparental: padre o madre sin vínculo matrimonial o separado legalmente con hijos que convivan y dependan económicamente de forma exclusiva, con los requisitos de las letras a) y b) del apartado 2, la dependencia económica ligada al 100 % del mínimo por descendiente y la exclusión del apartado 3 (viudo condenado por homicidio doloso). Casos con `decide`: una familia monoparental con dos hijos menores deduce 200 €; la misma persona casada no deduce; el viudo con condena firme no deduce aunque cumpla el resto.",
+    "tamano": "S"
+  },
+  {
+    "id": "a4-003",
+    "titulo": "CLM art. 3: libros de texto, idiomas y otros gastos de educación con sus tramos de tope",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 3.1.a)",
+      "Ley 8/2013 CLM 3.1.b).1.º",
+      "Ley 8/2013 CLM 3.1.b).4.º",
+      "Ley 8/2013 CLM 3.2.a)",
+      "Ley 8/2013 CLM 3.2.b)",
+      "Ley 8/2013 CLM 3.3",
+      "Ley 8/2013 CLM 3.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a3",
+    "depende_de": [
+      "a4-001"
+    ],
+    "descripcion": "Formalizar el 100 % de los libros de texto y el 15 % de los cuatro conceptos del apartado 1.b), con la tabla de topes por hijo del apartado 2 según tributación (conjunta 200/100/75 € hasta 12.000/20.000/25.000; individual 100/75/50 € hasta 6.500/10.000/12.500) y la tabla de familia numerosa (300 € en conjunta hasta 40.000 y 150 € en individual hasta 30.000), sobre la base imponible menos el mínimo por descendientes. Añadir la minoración por becas del apartado 3 y la exigencia del apartado 4. Casos con `decide`: 250 € de libros dan 250 €; 1.000 € de idiomas dan 150 €; en individual con base de 11.000 € el tope es 75 €; con base de 13.000 € y sin familia numerosa no hay tope aplicable, luego la deducción es 0 €; una beca de 300 € con 150 € de gasto deja la deducción en 0 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-004",
+    "titulo": "CLM arts. 4, 5 y 6: discapacidad del contribuyente y de ascendientes o descendientes, y mayores de 75 años",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 4",
+      "Ley 8/2013 CLM 5",
+      "Ley 8/2013 CLM 6.1",
+      "Ley 8/2013 CLM 6.2",
+      "Ley 8/2013 CLM 6.3",
+      "Ley 8/2013 CLM 13.3.c)",
+      "Ley 8/2013 CLM 13.3.d)",
+      "Ley 8/2013 CLM 13.3.e)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a6",
+    "depende_de": [
+      "a4-001"
+    ],
+    "descripcion": "Formalizar los 300 € del art. 4 con el requisito del grado ≥ 65 % y del mínimo por discapacidad del art. 60 LIRPF; los 300 € por cada ascendiente o descendiente del art. 5; y los dos tramos de 150 € del art. 6, con la exclusión del apartado 3 por residencia en centro de mayores más de 30 días. Modelar además las incompatibilidades del art. 13.3.c), d) y e) como predicados de exclusión mutua. Casos con `decide`: contribuyente con grado 65 % y dos ascendientes con grado 70 %: 300 € del art. 4 y 600 € del art. 5, pero el art. 13.3.d) impide sumar el 4 y el 5 por la misma persona; un mayor de 75 años con grado 66 % toma el art. 4 o el 5 y no el art. 6.1; quien reside 31 días en un centro de la Junta no deduce el art. 6.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-005",
+    "titulo": "CLM arts. 7 y 8: acogimiento familiar no remunerado de menores y de mayores de 65 o discapacitados",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 7.1",
+      "Ley 8/2013 CLM 7.2",
+      "Ley 8/2013 CLM 7.3",
+      "Ley 8/2013 CLM 7.5",
+      "Ley 8/2013 CLM 8.1",
+      "Ley 8/2013 CLM 8.2",
+      "Ley 8/2013 CLM 8.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a8",
+    "depende_de": [
+      "a4-001"
+    ],
+    "descripcion": "Formalizar los 500 € del primer menor acogido y 600 € del segundo y sucesivos, con el cómputo de orden del apartado 2 (sólo menores con más de 183 días), la exclusión por adopción del apartado 3 y el límite de base de 12.500/25.000 € del apartado 5.a); y los 600 € del art. 8 por mayor de 65 o discapacitado ≥ 33 %, con la exclusión por parentesco hasta el cuarto grado y el mismo límite de base. Casos con `decide`: dos menores acogidos 200 días deducen 1.100 €; con 180 días de convivencia no deducen; el acogido que es sobrino del contribuyente no da derecho al art. 8; con base de 26.000 € en conjunta se deduce y con 25.001 € en individual no.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-006",
+    "titulo": "CLM arts. 9 bis a 9 quinquies: las otras cuatro modalidades de deducción por arrendamiento",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 9 bis",
+      "Ley 8/2013 CLM 9 ter",
+      "Ley 8/2013 CLM 9 quater",
+      "Ley 8/2013 CLM 9 quinquies",
+      "Ley 8/2013 CLM 13.3.f)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a9-5",
+    "depende_de": [
+      "a4-001"
+    ],
+    "descripcion": "Formalizar las cuatro deducciones del 15 % con tope de 450 € (dación en pago, familia numerosa, familia monoparental y discapacidad ≥ 65 %), todas con el límite de base de 12.500/25.000 € menos el mínimo por descendientes y con el prorrateo del tope por días de vigencia del arrendamiento y entre los cotitulares. Añadir la incompatibilidad del art. 13.3.f) con la deducción del art. 9 y entre las cinco modalidades. Casos con `decide`: 3.000 € de alquiler por dación en pago dan 450 €; el mismo contribuyente no puede sumar el art. 9 y el 9 bis; un arrendamiento vigente 182 días deja el tope en 225 €; dos titulares al 50 % deducen 225 € cada uno.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-007",
+    "titulo": "CLM arts. 10, 11 y 11 bis: donaciones a la cooperación, a la I+D+i y al patrimonio cultural",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 10.1",
+      "Ley 8/2013 CLM 10.4",
+      "Ley 8/2013 CLM 11.1",
+      "Ley 8/2013 CLM 11 bis.1",
+      "Ley 8/2013 CLM 11 bis.2",
+      "Ley 8/2013 CLM 11 bis.3",
+      "Ley 8/2013 CLM 11 bis.4",
+      "Ley 8/2013 CLM 11 bis.5"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a1-2",
+    "depende_de": [
+      "a4-001"
+    ],
+    "descripcion": "Formalizar el 15 % de las donaciones del art. 10 con el límite del 10 % de la base liquidable; el 15 % del art. 11 con el límite del 10 % de la cuota íntegra autonómica (límite sobre la cuota, no sobre la base); y los tres tramos del 15 % del art. 11 bis con su base conjunta limitada al 10 % de la base liquidable y la incompatibilidad con el crédito fiscal de la Ley de Mecenazgo Cultural. Casos con `decide`: 1.000 € donados con base liquidable de 20.000 € dan 150 €; 5.000 € donados a I+D con cuota de 600 € dan 60 €, no 750 €; la misma donación no puede acogerse al art. 11 bis y al crédito fiscal a la vez.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-008",
+    "titulo": "CLM arts. 12, 12 bis y 12 ter: intereses de primera vivienda, residencia rural y adquisición rural",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 12",
+      "Ley 8/2013 CLM 12 bis.1",
+      "Ley 8/2013 CLM 12 bis.2",
+      "Ley 8/2013 CLM 12 ter.1",
+      "Ley 8/2013 CLM 12 ter.2",
+      "Ley 8/2013 CLM 12 ter.3",
+      "Ley 8/2013 CLM 13.3.g)",
+      "Ley 8/2013 CLM DA 2.ª"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a1-5",
+    "depende_de": [
+      "a4-001"
+    ],
+    "descripcion": "Formalizar los 150 € y 100 € del art. 12 por intereses de primera vivienda de menores de 40 años, con sus dos tramos de base; la deducción del art. 12 bis como porcentaje de la cuota íntegra autonómica (20/15 % en intensa despoblación, 25/20 % en extrema, 15/10 % en riesgo, más el 15 % de las zonas rurales intermedias de la DA 6.ª de la Ley 2/2021, según población inferior o no a 2.000 habitantes) con la regularización del apartado 2; y el 15 % del art. 12 ter con base máxima total de 180.000 € y 12.000 € por ejercicio, más la minoración por subvenciones y la regla de los apartados 3 y 4. Añadir la incompatibilidad del art. 13.3.g) y el suelo del padrón de 2021 de la DA 2.ª. Casos con `decide`: cuota de 2.000 € en zona de extrema despoblación de 1.500 habitantes: 500 €; la misma cuota en zona en riesgo con 3.000 habitantes: 200 €; en una zona rural intermedia de 1.800 habitantes que perdió población: 300 €; 12.500 € invertidos en 2025 dan 1.875 € y el ejercicio siguiente la base se reduce a lo que reste de los 180.000 €; quien aplica el art. 12 no aplica el 12 ter.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-009",
+    "titulo": "CLM arts. 12 quater, 12 sexies y 12 septies: traslado de residencia, inversión en sociedades y economía social",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 12 quater.1",
+      "Ley 8/2013 CLM 12 quater.2",
+      "Ley 8/2013 CLM 12 sexies.1",
+      "Ley 8/2013 CLM 12 sexies.2",
+      "Ley 8/2013 CLM 12 septies.1",
+      "Ley 8/2013 CLM 12 septies.2",
+      "Ley 8/2013 CLM 12 septies.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a1-9",
+    "depende_de": [
+      "a4-001"
+    ],
+    "descripcion": "Formalizar los 500 € del art. 12 quater por traslado a municipios de las zonas de despoblación, con el límite de base liquidable de 22.946/31.485 €, el límite de la parte autonómica de la cuota de trabajo y actividades económicas, la aplicación en dos ejercicios y la devolución con intereses si no se permanece cuatro años; el 20 % del art. 12 sexies con tope de 4.000 € y sus requisitos de capital, permanencia y plantilla; y el 20 % del art. 12 septies con tope de 4.000 €, permanencia de cinco años e incompatibilidad con el art. 12 sexies. Casos con `decide`: 10.000 € invertidos en una sociedad dan 2.000 €; 30.000 € dan 4.000 € y no 6.000 €; la misma aportación no da el art. 12 sexies y el 12 septies; el traslado con base liquidable de 23.000 € en individual no deduce.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-010",
+    "titulo": "CLM arts. 12 octies y 12 nonies: ahorro-inversión para la primera vivienda y perros de asistencia",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 12 octies.1",
+      "Ley 8/2013 CLM 12 octies.2",
+      "Ley 8/2013 CLM 12 octies.3",
+      "Ley 8/2013 CLM 12 octies.5",
+      "Ley 8/2013 CLM 12 nonies.1",
+      "Ley 8/2013 CLM 12 nonies.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a1-11",
+    "depende_de": [
+      "a4-001"
+    ],
+    "descripcion": "Formalizar las dos deducciones que la Ley 1/2026, de 26 de marzo, añade con efectos desde el periodo impositivo iniciado el 1 de enero de 2025: el 15 % de las cantidades depositadas en cuentas de ahorro-vivienda, con tope anual de 750 € y total de 3.000 €, el requisito de base imponible no superior a 27.000/36.000 € y las condiciones del apartado 3 (única cuenta, incremento de saldo, prorrateo en conjunta); y el 30 % de los gastos veterinarios y de vacunación de perros de asistencia con tope de 100 € anuales. Documentar que la vigencia en 2025 se apoya en la disposición final 6 de la Ley 1/2026. Casos con `decide`: 4.000 € depositados dan 600 €; 12.000 € depositados dan 750 €; 600 € de gastos veterinarios dan 100 €; con base imponible de 28.000 € no se deduce nada.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-011",
+    "titulo": "CLM art. 13: límite de base del apartado 2, incompatibilidades del apartado 3 y prorrateo del apartado 4",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaLaMancha.lean",
+    "citas": [
+      "Ley 8/2013 CLM 13.2",
+      "Ley 8/2013 CLM 13.3.a)",
+      "Ley 8/2013 CLM 13.3.b)",
+      "Ley 8/2013 CLM 13.3.g)",
+      "Ley 8/2013 CLM 13.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a13",
+    "depende_de": [
+      "a4-001",
+      "a4-002",
+      "a4-004",
+      "a4-006"
+    ],
+    "descripcion": "Formalizar el límite común del art. 13.2 (base imponible general más la del ahorro no superior a 27.000 € individual o 36.000 € conjunta) aplicable a las deducciones de los arts. 1, 2, 2 bis, 3 bis, 4, 5 y 6, como predicado que se compone con cada deducción ya formalizada; las incompatibilidades del apartado 3 que no cubren otras tareas (2 con 9 ter, 2 bis con 9 quáter y 12 con 12 ter) y el prorrateo del apartado 4 cuando otro contribuyente con derecho a la misma deducción no cumple el límite. Casos con `decide`: con base de 27.000 € justos se deduce la familia numerosa y con 27.001 € no; con base de 36.000 € en conjunta sí; dos contribuyentes con derecho al mismo descendiente, uno con base de 30.000 €, reducen la deducción del otro a la mitad.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-012",
+    "titulo": "CLM: cerrar el límite del art. 13.2 y la resta del mínimo por descendientes en la instancia ya formalizada",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean",
+    "citas": [
+      "Ley 8/2013 CLM 13.2",
+      "Ley 8/2013 CLM 9.3.b)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOE-A-2014-1368/texto/bloque/a13",
+    "depende_de": [
+      "a4-011"
+    ],
+    "descripcion": "Edición corta de la instancia `castillaLaMancha` (líneas 1229-1250 del módulo, estado del worktree a 9 de diciembre de 2026): añadir `baseMaximaIndividual := some (euros 27000)` y `baseMaximaConjunta := some (euros 36000)` a la tabla de nacimiento y a las variantes de familia numerosa y guardería, campos que `Variante` y `TablaNacimiento` ya tienen, y dejar constancia en el docstring de que la deducción por arrendamiento del art. 9 no está sujeta a ese límite porque tiene el suyo propio. Añadir ejemplos con `decide` en el bloque de pruebas de la comunidad: con base imponible de 27.500 € la familia numerosa general deduce 0 € y con 26.000 € deduce 200 €; el alquiler sigue deduciendo 500 € con base de 30.000 €. Coordinar con quien edite ese módulo, que es compartido por las diez comunidades.",
+    "tamano": "S"
+  },
+  {
+    "id": "a4-013",
+    "titulo": "CyL: vocabulario de la capa de deducciones y enumeración del art. 2",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL 2.1",
+      "Ley 1/2013 CyL 2.2",
+      "Ley 1/2013 CyL 10.2",
+      "Ley 1/2013 CyL 10.3.a)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a2",
+    "depende_de": [],
+    "descripcion": "Módulo nuevo con `SujetoCyL` (número de descendientes con derecho al mínimo y su orden, edad, grado de discapacidad, base imponible total, mínimo personal y familiar, tributación conjunta, residencia en municipio de hasta 5.000 o 10.000 habitantes, gastos de guardería y de empleada del hogar, donaciones, inversión) y `DeduccionCyL` con `cumple`/`importe` y `Decidable`, más el tipo `ClaseDeduccionCyL` que enumera las siete familias del art. 2.1 y las liga a su artículo. Incluir `prorrateo` del art. 10.3.a) y la base imponible total del art. 10.2.h). Casos con `decide`: la enumeración tiene siete elementos; el prorrateo entre dos contribuyentes de una deducción de 600 € da 300 € cada uno; la base imponible total de 20.000 € de general y 3.000 € de ahorro es 23.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-014",
+    "titulo": "CyL art. 3: deducción por familia numerosa con escala por número de descendientes",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL 3.1.a)",
+      "Ley 1/2013 CyL 3.1.b)",
+      "Ley 1/2013 CyL 3.1.c)",
+      "Ley 1/2013 CyL 3.1.d)",
+      "Ley 1/2013 CyL 3.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a3",
+    "depende_de": [
+      "a4-013"
+    ],
+    "descripcion": "Formalizar la deducción de 600 € general, 1.500 € con cuatro descendientes con derecho al mínimo, 2.500 € con cinco y 1.000 € más a partir del sexto, con el incremento de 600 € del apartado 2 cuando un cónyuge o descendiente tiene discapacidad ≥ 65 %. La cuantía no depende de la categoría general o especial de la Ley 40/2003 sino del número de descendientes, de modo que no encaja en `CategoriaFamiliaNumerosa` y necesita una función propia. Casos con `decide`: tres descendientes dan 600 €; cuatro dan 1.500 €; seis dan 3.500 €; cinco con un descendiente con discapacidad del 70 % dan 3.100 €; quien no convive con los restantes miembros no deduce.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-015",
+    "titulo": "CyL art. 4: deducciones por nacimiento o adopción en todas sus modalidades",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL 4.1",
+      "Ley 1/2013 CyL 4.2",
+      "Ley 1/2013 CyL 4.3",
+      "Ley 1/2013 CyL 4.4",
+      "Ley 1/2013 CyL 4.5",
+      "Ley 1/2013 CyL 4.6"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a4",
+    "depende_de": [
+      "a4-013"
+    ],
+    "descripcion": "Completar la escala general ya formalizada (1.010/1.475/2.351 €) con las cuantías del medio rural (1.420/2.070/3.300 € para municipios o entidades locales menores de hasta 5.000 habitantes), la duplicación por discapacidad ≥ 33 % del nacido, el 50 % o el 100 % de los partos o adopciones múltiples más 901 € durante los dos ejercicios siguientes, los gastos de adopción (784 € y 3.625 € si es internacional) y la compatibilidad del apartado 6. Casos con `decide`: un primer hijo en un municipio de 4.000 habitantes da 1.420 € y el mismo hijo en Valladolid 1.010 €; un segundo hijo con discapacidad del 40 % en el medio rural da 4.140 €; un parto de gemelos en el medio rural suma 1.420 + 2.070 + 1.745 € y 901 € cada uno de los dos años siguientes; una adopción internacional da 3.625 € y se acumula con el 4.1.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-016",
+    "titulo": "CyL art. 5: cuidado de hijos menores, empleada del hogar y cuotas a la Seguridad Social",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL 5.1.a)",
+      "Ley 1/2013 CyL 5.1.b)",
+      "Ley 1/2013 CyL 5.1 (requisitos)",
+      "Ley 1/2013 CyL 5.1 (minoración)",
+      "Ley 1/2013 CyL 5.2"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a5",
+    "depende_de": [
+      "a4-013"
+    ],
+    "descripcion": "Formalizar la opción entre el 30 % de lo satisfecho a la persona empleada del hogar con tope de 322 € y el 100 % de guardería con tope de 1.320 € (este último ya parametrizado en `DeduccionesIRPFRestoCCAA`), los tres requisitos (hijos menores de 4 años, ambos progenitores de alta y empleada del hogar dada de alta en el sistema especial) y la minoración recíproca con el incremento de la deducción estatal por maternidad del art. 81.2 LIRPF y con las ayudas públicas, con la regla de que la suma de deducciones y ayudas no supere el gasto efectivo. Añadir el 15 % de las cuotas a la Seguridad Social con tope de 300 € del apartado 2. Casos con `decide`: 1.000 € pagados a la empleada del hogar dan 300 €; 1.500 € dan 322 €; un gasto de guardería de 1.500 € con una ayuda de 400 € deja la base en 1.100 € y la deducción en 1.100 €; 2.000 € de cuotas dan 300 €; el contribuyente elige una de las dos letras y no las dos.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-017",
+    "titulo": "CyL art. 6: deducción por discapacidad del contribuyente",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL 6.a)",
+      "Ley 1/2013 CyL 6.b)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a6",
+    "depende_de": [
+      "a4-013"
+    ],
+    "descripcion": "Formalizar los 300 € y los 656 € con los dos ejes del precepto (edad de 65 años y grado de 33 % o de 65 %) y la exclusión de quien es usuario de residencias públicas o concertadas de la Comunidad. Casos con `decide`: 50 años con grado 65 % dan 300 €; 50 años con grado 64 % no dan nada; 70 años con grado 40 % dan 300 €; 70 años con grado 70 % dan 656 €; el usuario de una residencia pública no deduce.",
+    "tamano": "S"
+  },
+  {
+    "id": "a4-018",
+    "titulo": "CyL art. 7.1 a 7.3: vivienda habitual de jóvenes en el medio rural, rehabilitación subvencionada y rehabilitación para alquiler",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL 7.1",
+      "Ley 1/2013 CyL 7.2",
+      "Ley 1/2013 CyL 7.3",
+      "Ley 1/2013 CyL 7.6"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a7",
+    "depende_de": [
+      "a4-013"
+    ],
+    "descripcion": "Formalizar el 15 % de la adquisición o rehabilitación de primera vivienda por menores de 36 años en municipios de hasta 10.000 habitantes (o 3.000 a menos de 30 km de la capital) con valor inferior a 150.000 €, base máxima de 10.000 € anuales y exigencia de incremento patrimonial; el 15 % de las actuaciones de rehabilitación subvencionadas por eficiencia energética o accesibilidad, con base máxima de 20.000 € y práctica en el ejercicio del cobro de la subvención; y el 15 % de la rehabilitación de viviendas rurales destinadas al alquiler, con base máxima de 20.000 €, alquiler mensual no superior a 300 € y cinco años de mantenimiento. Dejar como entrada el concepto de rehabilitación del apartado 6. Casos con `decide`: 12.000 € invertidos dan 1.500 € por el tope de 10.000 €; la misma inversión en un municipio de 12.000 habitantes no deduce; 25.000 € de rehabilitación subvencionada dan 3.000 €; una vivienda alquilada por 350 € al mes no da derecho al 7.3.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-019",
+    "titulo": "CyL art. 8: deducción para el fomento del emprendimiento",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL 8.1",
+      "Ley 1/2013 CyL 8.2",
+      "Ley 1/2013 CyL 8.3",
+      "Ley 1/2013 CyL 8.4",
+      "Ley 1/2013 CyL 8.5"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a8",
+    "depende_de": [
+      "a4-013"
+    ],
+    "descripcion": "Formalizar el 20 % de lo invertido en acciones o participaciones de sociedades anónimas, limitadas o laborales que destinen la financiación a proyectos de inversión en Castilla y León, con tope de 10.000 €, adquisición de entre el 0,5 % y el 45 % del capital, permanencia de tres años y los tres requisitos de creación de empleo del apartado 3, con sus importes computables de 100.000 € por persona/año de plantilla y 50.000 € por contrato o alta de familiar colaborador. Casos con `decide`: 20.000 € invertidos dan 4.000 €; 60.000 € dan 10.000 €; una adquisición del 0,4 % del capital no deduce; un proyecto que sólo crea un contrato de familiar colaborador computa 50.000 € de inversión máxima y da 10.000 € sobre 50.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-020",
+    "titulo": "CyL art. 9: patrimonio cultural y natural, donaciones, I+D+i y movilidad sostenible",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL 9.a)",
+      "Ley 1/2013 CyL 9.c)",
+      "Ley 1/2013 CyL 9.e)",
+      "Ley 1/2013 CyL 9.f)",
+      "Ley 1/2013 CyL 9.g)",
+      "Ley 1/2013 CyL 10.3.b)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a9",
+    "depende_de": [
+      "a4-013"
+    ],
+    "descripcion": "Formalizar el 15 % de las siete letras del art. 9 como una lista de conceptos con la misma cuantía y distinta base, con el límite conjunto del 10 % de la base liquidable para las letras a) a f) del art. 10.3.b) y la exclusión de ese límite para la letra f) según el art. 10.1; y el caso especial de la letra g) con tope de 4.000 € por vehículo, valor de adquisición no superior a 40.000 €, prorrateo entre adquirentes y minoración por la deducción de la disposición adicional 58.ª de la LIRPF. Casos con `decide`: 2.000 € donados a una fundación dan 300 €; con base liquidable de 1.000 € el límite del 10.3.b) deja la deducción en 100 €; una donación a la universidad pública no consume ese límite; 35.000 € de vehículo eléctrico dan 4.000 € y 30.000 € dan 4.000 € también, pero 45.000 € no dan nada.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-021",
+    "titulo": "CyL art. 10: normas comunes de las deducciones (límite de base, definiciones y regularización)",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL 10.1",
+      "Ley 1/2013 CyL 10.2.b)",
+      "Ley 1/2013 CyL 10.2.f)",
+      "Ley 1/2013 CyL 10.2.g)",
+      "Ley 1/2013 CyL 10.3.a)",
+      "Ley 1/2013 CyL 10.3.c)",
+      "Ley 1/2013 CyL 10.3.d)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a10",
+    "depende_de": [
+      "a4-013",
+      "a4-014",
+      "a4-016"
+    ],
+    "descripcion": "Formalizar el límite del art. 10.1 (base imponible total menos el mínimo personal y familiar no superior a 18.900 € individual o 31.500 € conjunta) aplicable a los arts. 5, 6, 7.1, 7.4 y 7.5 y no aplicable a los arts. 3, 4, 7.2, 7.3, 8 y 9.f) y 9.g), como predicado que se compone con cada deducción; las definiciones del apartado 2 que son reglas (orden del hijo nacido o adoptado, vivienda de nueva construcción con su plazo de tres años, primera vivienda con el umbral del 50 %); el prorrateo del apartado 3.a); la incompatibilidad del apartado 3.c) con las ayudas de la Junta; y la regularización del apartado 3.d). Casos con `decide`: con base de 20.000 € y mínimo de 5.550 € no se aplica la guardería del art. 5 y sí la familia numerosa del art. 3; con base de 18.000 € y mínimo de 5.550 € la guardería sí se aplica; quien recibe la ayuda de la Junta por nacimiento no aplica el art. 4.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-022",
+    "titulo": "CyL art. 1 bis: mínimos personales y familiares completos de Castilla y León",
+    "fichero": "LeyEspanola/Territorial/MinimosAutonomicosCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL 1 bis.1",
+      "Ley 1/2013 CyL 1 bis.2",
+      "Ley 1/2013 CyL 1 bis.3",
+      "Ley 1/2013 CyL 1 bis.4"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a1bis",
+    "depende_de": [],
+    "descripcion": "Módulo nuevo que formaliza el art. 1 bis completo como estructura propia (`MinimosCyL`) con los cuatro mínimos y sus incrementos: contribuyente 5.550 € con +1.150 € a partir de 65 años y +1.400 € más a partir de 75; descendientes 2.400/2.700/4.000/4.500 € con +2.800 € por menor de tres años; ascendientes 1.150 € con +1.400 € si es mayor de 75; y discapacidad 3.000 €, 9.000 € con grado ≥ 65 % y +3.000 € por gastos de asistencia, en las dos variantes de contribuyente y de ascendientes o descendientes. `ParametrosIRPFAutonomico` no tiene campos de ascendientes ni de discapacidad, de modo que hoy esos tres mínimos no se comprueban en la capa autonómica: este módulo los cubre sin tocar el vocabulario compartido y demuestra con teoremas que coinciden con los del art. 59 y el art. 60 de la LIRPF. Casos con `decide`: 80 años y un descendiente de dos años dan 5.550 + 1.150 + 1.400 + 2.400 + 2.800 €; un ascendiente de 80 años da 1.150 + 1.400 €; grado 70 % del contribuyente da 9.000 €.",
+    "tamano": "M"
+  },
+  {
+    "id": "a4-023",
+    "titulo": "CyL DT 5.ª: deducción por adquisición de vivienda de nueva construcción para residencia habitual",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFCastillaYLeon.lean",
+    "citas": [
+      "Ley 1/2013 CyL DT 5.ª"
+    ],
+    "fuente": "https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025-deducciones-autonomicas/comunidad-autonoma-castilla-leon/adquisicion-vivienda-nueva-construccion-residencia-habitual.html",
+    "depende_de": [
+      "a4-018"
+    ],
+    "descripcion": "Formalizar el 7,5 % de las cantidades satisfechas durante cinco ejercicios por la adquisición de la primera vivienda de nueva construcción con visado del proyecto entre el 1 de septiembre de 2011 y el 31 de diciembre de 2012, con base máxima de 9.040 € anuales y las reglas de minoración por deducciones anteriores y por ganancia exenta por reinversión. Marcar el módulo como SIN VERIFICAR contra el texto consolidado: la API de legislación consolidada del BOE no reproduce las disposiciones transitorias 1.ª a 5.ª del texto refundido y la cuantía procede del manual de renta 2025 de la AEAT; si aparece el BOCYL de 20 de septiembre de 2013, citarlo y confirmar los importes. Casos con `decide`: 9.040 € de base dan 678 €; 20.000 € de base dan 678 € por el tope; quien ya dedujo por una vivienda anterior no deduce hasta superar lo invertido en ella.",
+    "tamano": "S"
+  },
+  {
+    "id": "a4-024",
+    "titulo": "CyL: cerrar el límite del art. 10.1 y la minoración del art. 7.5 en la instancia ya formalizada",
+    "fichero": "LeyEspanola/Territorial/DeduccionesIRPFRestoCCAA.lean",
+    "citas": [
+      "Ley 1/2013 CyL 10.1",
+      "Ley 1/2013 CyL 7.4",
+      "Ley 1/2013 CyL 7.5",
+      "Ley 1/2013 CyL 5.1.b)"
+    ],
+    "fuente": "https://www.boe.es/datosabiertos/api/legislacion-consolidada/id/BOCL-h-2013-90254/texto/bloque/a10",
+    "depende_de": [
+      "a4-021"
+    ],
+    "descripcion": "Edición corta de la instancia `castillaYLeon` (líneas 1288-1300 del módulo, estado del worktree a 9 de diciembre de 2026): añadir `baseMaximaIndividual` y `baseMaximaConjunta` a las dos variantes de alquiler y a la de guardería. El límite del art. 10.1 es de 18.900 € individuales y 31.500 € conjuntos, pero se calcula sobre la base imponible total menos el mínimo personal y familiar, que el sujeto no lleva; documentar la simplificación y dejar el parámetro explícito para poder afinarlo. Añadir ejemplos con `decide`: con base imponible de 18.000 € el alquiler deduce 459 € y con 19.000 € deduce 0 €; la familia numerosa del art. 3 no queda afectada por ese límite. Coordinar con quien edite ese módulo, que es compartido por las diez comunidades.",
+    "tamano": "S"
+  }
+]
