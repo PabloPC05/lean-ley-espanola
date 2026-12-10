@@ -111,6 +111,8 @@ Fuera del bloque tributario:
 - **Estatuto de los Trabajadores aparcado:** la rama `estatuto-trabajadores` se conserva.
 - **Candado `flock`** en `pipeline/ejecutar.sh` (commit `18621dd` de la rama `pipeline-piloto`),
   para que dos agentes no ejecuten el pipeline a la vez.
+- **Legálitas: contraste archivado.** No se vuelven a pasar las auditorías por Legálitas; el
+  contraste con el Manual de la AEAT y con el segundo modelo cumple esa función.
 
 ## Orden de lo pendiente
 
